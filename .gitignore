@@ -1,0 +1,22 @@
+# Only project source, its runtime configuration, and upstream provenance.
+/*
+!/.gitignore
+!/README.md
+!/download_openwam.sh
+!/tests/
+/tests/*
+!/tests/*.py
+!/tests/*.sh
+!/watchdog/
+/watchdog/*
+!/watchdog/*.py
+!/watchdog/*.sh
+!/watchdog/storage.json
+!/watchdog/README.md
+!/upstream/
+/upstream/*
+!/upstream/revisions.lock
+!/upstream/patches/
+/upstream/patches/*
+!/upstream/patches/*.patch
+!/upstream/notices/
