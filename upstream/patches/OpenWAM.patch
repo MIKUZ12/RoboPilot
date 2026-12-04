@@ -1,0 +1,1372 @@
+diff --git a/scripts/finetune_asymmetric_libero_idm.py b/scripts/finetune_asymmetric_libero_idm.py
+new file mode 100644
+index 0000000..b519798
+--- /dev/null
++++ b/scripts/finetune_asymmetric_libero_idm.py
+@@ -0,0 +1,472 @@
++"""Train the local action expert on raw paired CF and LIBERO expert windows."""
++
++from dataclasses import dataclass, replace
++import argparse
++import json
++import math
++from pathlib import Path
++import tarfile
++import time
++
++import h5py
++import numpy as np
++import torch
++from torch.nn.utils import parametrize
++
++from open_wam.configs import load_experiment_config
++from open_wam.contracts import ConditionalDynamicsSequenceLayout
++from open_wam.data.raw_video import build_canonical_video_preprocessor
++from open_wam.evals.libero_policy_runtime import (
++    CURRENT_FRONTEND_ENCODE_MODE, LiberoPolicyLoadOptions, LiberoPolicyRuntimeRole, load_libero_policy_runtime,
++)
++from open_wam.models.policy_variants import PolicyInferContext, PolicyOutputModality, PolicyTrainBatch
++from open_wam.models.policy_variants.contracts import PolicyGeneratedVideo, PolicyTemporalGeometry
++from open_wam.models.training_provenance import PolicyTrainingProvenance
++from open_wam.models.visual_tower.reference_assets import LingbotReferenceAssets
++from open_wam.pipelines.video_action_composition import resolve_policy_video_action_consumer_plan
++
++
++VIEWS = ("agentview_rgb", "eye_in_hand_rgb")
++HORIZON = 16
++
++
++@dataclass
++class Window:
++    views: dict
++    state: np.ndarray
++    actions: np.ndarray
++    source: str
++
++
++class LiberoWindows:
++    def __init__(self, dataset_dir, manifest):
++        self.root = Path(dataset_dir)
++        self.cf = self.root/"LIBERO-CF64k"
++        self.splits = json.loads(Path(manifest).read_text())["splits"]
++        tasks = json.loads((self.cf/"dataset.json").read_text())["tasks"]
++        self.paths = {}
++        for task in tasks:
++            path, = (self.root/"libero_10").glob("*_"+task["prompt"].replace(" ","_")+"_demo.hdf5")
++            self.paths[task["task_id"]] = path
++        self.samples = {r["sample_id"]:r for r in map(json.loads,(self.cf/"samples.jsonl").read_text().splitlines())}
++        self.archives = {}
++        self.lengths = {}
++
++    def expert_length(self, task, demo):
++        key = task, demo
++        if key not in self.lengths:
++            with h5py.File(self.paths[task], "r") as f:
++                self.lengths[key] = len(f[f"data/demo_{demo}/actions"])
++        return self.lengths[key]
++
++    def sample_member(self, sample):
++        row = self.samples[sample]
++        shard = row["shard"]
++        if shard not in self.archives:
++            self.archives[shard] = tarfile.open(self.cf/shard, "r:")
++        return self.archives[shard].extractfile(row["path"])
++
++    def action_sequence(self, source, task, episode):
++        """All aligned control labels, indexed by the window's observation start."""
++        if source == "real_demo":
++            with h5py.File(self.paths[task], "r") as f:
++                return f[f"data/demo_{episode}/actions"][1:].astype("float32")
++        if source == "counterfactual_dynamics":
++            with self.sample_member(episode) as member, np.load(member,allow_pickle=False) as clip:
++                return clip["future_actions"].astype("float32")
++        raise ValueError(f"Unknown supervision source {source}")
++
++    def expert(self, task, demo, index):
++        with h5py.File(self.paths[task], "r") as f:
++            group = f[f"data/demo_{demo}"]
++            if not 0 <= index < len(group["actions"])-HORIZON:
++                raise IndexError(index)
++            obs = group["obs"]
++            views = {k:np.ascontiguousarray(obs[k][index:index+17][:,::-1]) for k in VIEWS}
++            state = np.concatenate([obs[k][index] for k in ("ee_pos","ee_ori","gripper_states")])
++            actions = group["actions"][index+1:index+1+HORIZON]
++        return Window(views,state.astype("float32"),actions.astype("float32"),"real_demo")
++
++    def counterfactual(self, sample, index):
++        if not 0 <= index <= 128-HORIZON:
++            raise IndexError(index)
++        with self.sample_member(sample) as member, np.load(member,allow_pickle=False) as clip:
++            # Published CF camera frames already have the renderer's vertical flip.
++            views = {k:clip["observation.images."+k][index:index+17].copy() for k in VIEWS}
++            state = clip["observation.state"][index].copy()
++            actions = clip["future_actions"][index:index+HORIZON].copy()
++        return Window(views,state,actions,"counterfactual_dynamics")
++
++    def close(self):
++        for archive in self.archives.values():
++            archive.close()
++
++
++class VideoProjectionLoRA(torch.nn.Module):
++    """Expose the same effective attention weight to packed training and KV-cache inference."""
++
++    def __init__(self, weight, rank):
++        super().__init__()
++        out_features,in_features=weight.shape
++        self.down=torch.nn.Parameter(torch.empty(rank,in_features,device=weight.device,dtype=torch.float32))
++        self.up=torch.nn.Parameter(torch.zeros(out_features,rank,device=weight.device,dtype=torch.float32))
++        torch.nn.init.kaiming_uniform_(self.down,a=math.sqrt(5))
++
++    def forward(self, original):
++        # alpha equals rank. Suppress autocast while forming the low-rank update.
++        with torch.autocast(device_type=original.device.type,enabled=False):
++            return (original.float()+self.up@self.down).to(original.dtype)
++
++
++class AsymmetricIDM:
++    def __init__(self, checkpoint, device="cuda:0"):
++        ckpt = Path(checkpoint)
++        self.runtime = load_libero_policy_runtime(LiberoPolicyLoadOptions(
++            config=ckpt/"resolved_config.yaml", checkpoint=ckpt/"model_state.pt",
++            set_overrides=("backbone.load_text_conditioning=false", "training.enabled_objectives=[action]"),
++            merge_checkpoint_runtime_config=False, source="asymmetric local IDM",
++            checkpoint_error="A mixed IDM checkpoint is required", raw_window_frames=None,
++            startup_model_obs_frames=1, startup_env_init_steps=1, inference_window_size=None,
++            rollout_frame_chunk_size=4, action_only_rollout=False, policy_action_route="generated_video_then_action",
++            execute_action_steps=HORIZON, execute_frame_chunk_size=None, frontend_encode_mode=CURRENT_FRONTEND_ENCODE_MODE,
++            reset_policy_state_each_chunk=False, runtime_device=device, action_device=device,
++            frontend_device=device, decode_device=device, allow_deprecated_libero_config=False,
++            allow_deprecated_frontend_encode_mode=False, runtime_role=LiberoPolicyRuntimeRole.VIDEO_CONDITIONED_ACTION_CONSUMER,
++            provided_conditioning_modalities=(PolicyOutputModality.VIDEO,),
++        ))
++        self.pipeline = self.runtime.pipeline
++        self.plan = resolve_policy_video_action_consumer_plan(self.pipeline.policy_variant, training=
++            PolicyTrainingProvenance.from_routes(self.runtime.config.data.dynamics_routing.active_routes))
++        self.assets = self.pipeline.visual_tower.frontend.reference_assets
++        assert not self.assets.has_text_encoder and self.assets.vae is not None
++        self.assets.vae.eval().requires_grad_(False)
++        self.pipeline.eval().requires_grad_(False)
++        topology = self.pipeline.policy_variant.module_topology(self.pipeline.visual_tower)
++        self.action_modules = topology.action_expert_modules
++        for module in self.action_modules:
++            module.float().train().requires_grad_(True)
++        self.named = {n:p for n,p in self.pipeline.named_parameters() if p.requires_grad}
++        self.expert_named = self.named.copy()
++        self.video_adapters = []
++        self.adapter_named = {}
++        self.adapter_spec = None
++        actual = {id(p) for p in self.named.values()}
++        assert actual == {id(p) for m in topology.action_expert_modules for p in m.parameters()}
++        assert len(topology.action_expert_modules) == 31
++        assert not actual.intersection(id(p) for m in topology.visual_runtime_modules for p in m.parameters())
++        assert not any(p.requires_grad for p in self.assets.vae.parameters())
++        assert not self.runtime.config.training.objective_enabled("latent")
++
++    def enable_video_lora(self, first_block=15, rank=8):
++        blocks=self.pipeline.policy_variant.packed_block_stack.packed_blocks
++        spec=dict(first_block=first_block,rank=rank)
++        if self.adapter_spec==spec:
++            return
++        if self.adapter_spec is not None or not (0<=first_block<len(blocks)) or rank<=0:
++            raise ValueError(f"Invalid video LoRA configuration {spec}")
++        for index,packed in enumerate(blocks[first_block:], start=first_block):
++            # In the final block only video keys and values reach the action loss.
++            projections=("to_k","to_v") if index==len(blocks)-1 else ("to_q","to_v")
++            for name in projections:
++                projection=getattr(packed.video_block.attn1,name)
++                if projection.weight.requires_grad:
++                    raise RuntimeError("Base video projections must remain frozen.")
++                adapter=VideoProjectionLoRA(projection.weight,rank)
++                parametrize.register_parametrization(projection,"weight",adapter)
++                self.video_adapters.append(adapter)
++        self.adapter_spec=spec
++        self.named={n:p for n,p in self.pipeline.named_parameters() if p.requires_grad}
++        self.adapter_named={n:p for n,p in self.named.items() if n not in self.expert_named}
++        if {id(p) for p in self.adapter_named.values()}!={id(p) for m in self.video_adapters for p in m.parameters()}:
++            raise RuntimeError("Trainable video parameters extend beyond the requested low-rank projections.")
++        if any(p.requires_grad for p in self.assets.vae.parameters()):
++            raise RuntimeError("The VAE must stay frozen during adapter training.")
++
++    def checkpoint_state(self, step):
++        state=dict(step=step,action_expert={n:p.detach().cpu() for n,p in self.expert_named.items()})
++        if self.adapter_spec is not None:
++            state.update(video_lora_config=self.adapter_spec,video_lora={n:p.detach().cpu() for n,p in self.adapter_named.items()})
++        return state
++
++    @torch.no_grad()
++    def encode(self, views):
++        tensors = {name:torch.as_tensor(np.ascontiguousarray(views[k]))
++                   for name,k in zip(self.runtime.config.data.camera_names,VIEWS,strict=True)}
++        packed = self.pipeline.canonicalize(tensors)
++        return self.assets.encode_video(packed.video.to("cuda"),placements=packed.placements,reset_cache=True).detach()
++
++    def forward(self, latents, window, *, with_breakdown=False):
++        assert latents.shape[2] == 5 and window.actions.shape == (16,7) and window.state.shape == (8,)
++        meta = ConditionalDynamicsSequenceLayout().to_metadata(observed_num_frames=5)
++        meta.update(generalist_training_mode_override="video_conditioned_action",generalist_drop_text_conditioning=True,
++                    generalist_training_source=window.source,mask_local_future_wrist=True,
++                    sampled_chunk_size=4,sampled_window_size=30)
++        # The t0 singleton has four masked action slots. Only slots 4..19 are labels.
++        actions = torch.zeros((1,20,7),device=latents.device)
++        actions[0,4:] = torch.as_tensor(window.actions,device=latents.device)
++        valid = torch.ones_like(actions)
++        valid[:,:4] = 0
++        state = torch.as_tensor(window.state,device=latents.device)[None,None]
++        batch = PolicyTrainBatch(actions=actions,action_mask=valid,state=state,
++                                 extra=dict(metadata=meta,task_text=None,proprio_context_frames=state.expand(-1,5,-1)))
++        with torch.autocast("cuda",dtype=torch.bfloat16):
++            out = self.pipeline.forward_train_from_latents(latents,batch)
++        art = out.policy_output.decoder_artifacts.payload
++        assert art.video is None and torch.equal(art.action.action_mask,valid)
++        assert out.policy_output.aux["dual_expert_generalist_text_dropped"]
++        result = out.decoder_output.loss, art.action.flow_pred[:,4:], art.action.denoised_actions[:,4:]
++        if with_breakdown:
++            with torch.no_grad():
++                a = art.action
++                weight = a.scheduler.training_weight(a.timesteps.flatten()).reshape(a.timesteps.shape)
++                squared = (a.flow_pred.float() - a.targets.float()).square()
++                per_axis = (squared * valid * weight[...,None]).mean(dim=(0,1))
++            return (*result, per_axis)
++        return result
++
++    @torch.inference_mode()
++    def infer(self, latents, state, chunk=0, seed=173):
++        dtype = self.pipeline.visual_tower.core.patch_embedding_mlp.weight.dtype
++        observed = self.pipeline.prepare_visual_outputs_from_latents(latents[:,:,:1].to(dtype),task_text=None)
++        future = PolicyGeneratedVideo(latents[:,:,1:],frame_start=1,
++                                      latent_space_identity=observed.frontend.latent_space_identity)
++        context = PolicyInferContext(state=torch.as_tensor(state,device=latents.device)[None,None],task_text=None,
++            metadata=({"mask_local_future_wrist":True},),
++            temporal_geometry=PolicyTemporalGeometry(frame_chunk_size=4,
++                attention_window_size=self.runtime.config.inference.attention_window_size))
++        step = self.plan.infer(self.runtime.runner,session=self.runtime.runner.reset(),context=context,
++            visual_outputs=observed,generated_video=future,producer_device=latents.device,
++            rollout_seed=seed,step_index=chunk)
++        actions = step.action_plan.actions.detach().float().cpu().numpy()
++        assert actions.shape==(16,7) and np.isfinite(actions).all()
++        return actions
++
++    @torch.no_grad()
++    def load_expert(self, path):
++        content=torch.load(path,weights_only=True,mmap=True,map_location="cpu")
++        weights=content["action_expert"]
++        if weights.keys()!=self.expert_named.keys():
++            raise ValueError("The saved parameters do not exactly cover the action expert.")
++        for name,p in self.expert_named.items():
++            p.copy_(weights[name])
++        if "video_lora_config" in content:
++            self.enable_video_lora(**content["video_lora_config"])
++            adapters=content["video_lora"]
++            if adapters.keys()!=self.adapter_named.keys():
++                raise ValueError("The saved video adapters do not match the selected projections.")
++            for name,p in self.adapter_named.items():
++                p.copy_(adapters[name])
++        elif self.adapter_spec is not None:
++            raise ValueError("Cannot restore an action-only checkpoint over active video adapters.")
++        return content["step"]
++
++
++def write_result(path, result):
++    temp=path.with_suffix(".tmp")
++    temp.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
++    temp.replace(path)
++
++
++def panel_specs(data):
++    """Use a fixed general window and a window straddling closure per task and source."""
++    rng=np.random.default_rng(9703)
++    val=data.splits["val"]
++    panel=[]
++    for task in sorted(data.paths):
++        for source in ("real_demo","counterfactual_dynamics"):
++            expert=source=="real_demo"
++            ids=([d for t,d in val["experts"] if t==task] if expert else
++                 [s for s in val["samples"] if data.samples[s]["task_id"]==task])
++            ids=rng.permutation(sorted(ids)).tolist()
++            if not ids:
++                continue
++            demo=ids[0]
++            starts=data.expert_length(task,demo)-HORIZON if expert else 129-HORIZON
++            panel.append(dict(task=task,source=source,episode=demo,start=int(rng.integers(starts)),closing=False))
++            for demo in ids:
++                if expert:
++                    with h5py.File(data.paths[task],"r") as f:
++                        gripper=f[f"data/demo_{demo}/actions"][1:,-1]
++                else:
++                    with data.sample_member(demo) as member, np.load(member,allow_pickle=False) as obj:
++                        gripper=obj["future_actions"][:,-1]
++                transitions=np.flatnonzero((gripper[:-1]<=0)&(gripper[1:]>0))+1
++                if len(transitions):
++                    k=int(transitions[0])
++                    start=max(0,min(k-8,len(gripper)-HORIZON))
++                    if 0 < k-start < HORIZON:
++                        panel.append(dict(task=task,source=source,episode=demo,start=start,closing=True))
++                        break
++    assert {s["task"] for s in panel if s["closing"]}==set(data.paths)
++    return panel
++
++
++def get_window(data, spec):
++    if spec["source"]=="real_demo":
++        return data.expert(spec["task"],spec["episode"],spec["start"])
++    return data.counterfactual(spec["episode"],spec["start"])
++
++
++def training_window_specs(data,rng):
++    train=data.splits["train"]
++    specs=[]
++    for _ in range(3):
++        ep=int(rng.choice(train["samples"]))
++        specs.append(dict(task=data.samples[ep]["task_id"],source="counterfactual_dynamics",episode=ep,
++                          start=int(rng.integers(113))))
++    for _ in range(2):
++        t,d=train["experts"][int(rng.integers(len(train["experts"])))]
++        specs.append(dict(task=t,source="real_demo",episode=d,
++                          start=int(rng.integers(data.expert_length(t,d)-HORIZON))))
++    rng.shuffle(specs)
++    return specs
++
++
++class EncodedWindows(torch.utils.data.Dataset):
++    """Prepare the checkpoint's CPU-offloaded frozen VAE in independent data workers."""
++
++    def __init__(self,specs,dataset,manifest,checkpoint):
++        self.specs=specs
++        self.dataset=dataset
++        self.manifest=manifest
++        self.checkpoint=checkpoint
++        self.data=None
++
++    def __len__(self):
++        return len(self.specs)
++
++    @torch.no_grad()
++    def __getitem__(self,index):
++        if self.data is None:
++            torch.set_num_threads(4)
++            cfg=load_experiment_config(self.checkpoint/"resolved_config.yaml",checkpoint_runtime_compat=False)
++            self.data=LiberoWindows(self.dataset,self.manifest)
++            self.cameras=cfg.data.camera_names
++            self.preprocessor=build_canonical_video_preprocessor(cfg.data)
++            self.assets=LingbotReferenceAssets.maybe_load(replace(cfg.backbone,load_text_conditioning=False))
++        w=get_window(self.data,self.specs[index])
++        batch=self.preprocessor({k:torch.as_tensor(w.views[v]) for k,v in zip(self.cameras,VIEWS,strict=True)})
++        z=self.assets.encode_video(batch.video,placements=batch.placements,reset_cache=True)
++        return z,w.state,w.actions
++
++
++def validate(model, panel):
++    for module in model.action_modules:
++        module.eval()
++    rows=[]
++    try:
++        for spec,latent,state,truth in panel:
++            pred=model.infer(latent,state)
++            error=np.abs(pred-truth)
++            rows.append(dict(**spec,z=float(error[:,2].mean()),gripper=float(error[:,6].mean())))
++    finally:
++        for module in model.action_modules:
++            module.train()
++    return dict(z=float(np.mean([r["z"] for r in rows])),
++                gripper=float(np.mean([r["gripper"] for r in rows if r["closing"]])),windows=rows)
++
++
++def main():
++    parser=argparse.ArgumentParser()
++    for name in ("dataset","manifest","checkpoint","output"):
++        parser.add_argument("--"+name,type=Path,required=True)
++    args=parser.parse_args()
++    out=args.output
++    out.mkdir(parents=True,exist_ok=True)
++    if (out/"history.json").exists():
++        raise FileExistsError("A training history already exists in the requested output directory.")
++    torch.set_num_threads(4)
++    seed=20261130
++    torch.manual_seed(seed)
++    rng=np.random.default_rng(seed)
++    protocol=dict(seed=seed,max_steps=60,validate_save_every=5,patience_evaluations=3,lr=2e-6,
++                  optimizer="AdamW fused FP32 parameters and moments",weight_decay=0,clip_grad_norm=1.,
++                  accumulation=5,microbatch=1,cf_per_update=3,experts_per_update=2,
++                  validation_score="0.5*(Z_MAE/Z0 + crossing_gripper_MAE/G0)",evaluation_seed=173,
++                  initialization=str(args.checkpoint),manifest=str(args.manifest),single_gpu=torch.cuda.get_device_name(),
++                  precision="bf16 autocast",task_text=None,cpu_vae_workers=6,cpu_threads_per_vae=4)
++    write_result(out/"protocol.json",protocol)
++    data=LiberoWindows(args.dataset,args.manifest)
++    history=dict(status="running",updates=[],validation=[],best_step=None)
++    try:
++        model=AsymmetricIDM(args.checkpoint)
++        specs=panel_specs(data)
++        write_result(out/"val_panel.json",specs)
++        schedule=[training_window_specs(data,rng) for _ in range(protocol["max_steps"])]
++        stream=iter(torch.utils.data.DataLoader(
++            EncodedWindows(specs+[s for step in schedule for s in step],args.dataset,args.manifest,args.checkpoint),
++            batch_size=None,shuffle=False,num_workers=protocol["cpu_vae_workers"],prefetch_factor=1,
++            multiprocessing_context="spawn",generator=torch.Generator().manual_seed(seed+1)))
++        panel=[]
++        parity={}
++        for spec in specs:
++            z,state,actions=next(stream)
++            latent=z.to("cuda")
++            if spec["source"] not in parity:
++                w=get_window(data,spec)
++                parity[spec["source"]]=float((model.encode(w.views)-latent).abs().max())
++                assert parity[spec["source"]]==0 and np.array_equal(w.state,state.numpy()) and np.array_equal(w.actions,actions.numpy())
++            panel.append((spec,latent,state.numpy(),actions.numpy()))
++        history["cpu_worker_latent_max_diff"]=parity
++        print("Validation windows ready",len(panel),"worker parity",parity,flush=True)
++        optimizer=torch.optim.AdamW(model.named.values(),lr=protocol["lr"],weight_decay=0,fused=True)
++        start=time.monotonic()
++        base=validate(model,panel)
++        assert base["z"]>0 and base["gripper"]>0
++        history["validation"].append(dict(step=0,score=1.,**base))
++        write_result(out/"history.json",history)
++        print("VAL BASELINE",base["z"],base["gripper"],len(panel),flush=True)
++        best_trained=float("inf")
++        best_with_baseline=1.
++        stale=0
++        for step in range(1,protocol["max_steps"]+1):
++            specs=schedule[step-1]
++            optimizer.zero_grad(set_to_none=True)
++            losses=[]
++            for spec in specs:
++                z,state,actions=next(stream)
++                window=Window({},state.numpy(),actions.numpy(),spec["source"])
++                loss,_,_=model.forward(z.to("cuda"),window)
++                losses.append(float(loss.detach()))
++                (loss/len(specs)).backward()
++            norm=torch.nn.utils.clip_grad_norm_(model.named.values(),protocol["clip_grad_norm"],error_if_nonfinite=True)
++            assert np.isfinite(losses).all()
++            optimizer.step()
++            row=dict(step=step,mean_loss=float(np.mean(losses)),grad_norm=float(norm),windows=specs,
++                     elapsed_seconds=time.monotonic()-start)
++            history["updates"].append(row)
++            print("UPDATE",step,row["mean_loss"],row["grad_norm"],flush=True)
++            if step%protocol["validate_save_every"]:
++                continue
++            metrics=validate(model,panel)
++            score=.5*(metrics["z"]/base["z"]+metrics["gripper"]/base["gripper"])
++            assert np.isfinite(score)
++            point=out/f"action_expert_step_{step:03}.pt"
++            tmp=point.with_suffix(".partial")
++            torch.save(dict(step=step,action_expert={k:p.detach().cpu() for k,p in model.named.items()}),tmp)
++            tmp.replace(point)
++            history["validation"].append(dict(step=step,score=score,checkpoint=point.name,**metrics))
++            if score<best_trained:
++                best_trained=score
++                history["best_step"]=step
++                history["best_checkpoint"]=point.name
++            if score<best_with_baseline:
++                best_with_baseline=score
++                stale=0
++            else:
++                stale+=1
++            write_result(out/"history.json",history)
++            print("VAL",step,metrics["z"],metrics["gripper"],score,"best step",history["best_step"],flush=True)
++            if stale>=protocol["patience_evaluations"]:
++                history["stop_reason"]="three validations without a new minimum"
++                break
++        history.update(status="complete",elapsed_seconds=time.monotonic()-start,
++                       peak_allocated_gib=torch.cuda.max_memory_allocated()/2**30)
++        history.setdefault("stop_reason","maximum step budget")
++        write_result(out/"history.json",history)
++    finally:
++        data.close()
++
++
++if __name__=="__main__":
++    main()
+diff --git a/scripts/finetune_asymmetric_libero_idm_v2.py b/scripts/finetune_asymmetric_libero_idm_v2.py
+new file mode 100644
+index 0000000..d130758
+--- /dev/null
++++ b/scripts/finetune_asymmetric_libero_idm_v2.py
+@@ -0,0 +1,492 @@
++"""Action-expert fine-tuning on gripper-stratified LIBERO training windows."""
++
++import argparse
++from collections import Counter
++from contextlib import nullcontext
++from datetime import timedelta
++import json
++import os
++from pathlib import Path
++import time
++
++import numpy as np
++import torch
++import torch.distributed as dist
++from torch.nn.parallel import DistributedDataParallel
++
++from finetune_asymmetric_libero_idm import (
++    AsymmetricIDM, EncodedWindows, HORIZON, LiberoWindows, Window, write_result,
++)
++from libero_opening_validation import assess_opening_panel, choose_opening_checkpoint, first_sustained_close
++
++
++def window_phases(closed):
++    """Classify every legal 16-step start by the actual commands in its window."""
++    blocks = np.lib.stride_tricks.sliding_window_view(closed, HORIZON)
++    phases = np.full(len(blocks), "release", dtype="U8")
++    phases[(~blocks).all(axis=1)] = "open"
++    phases[blocks.all(axis=1)] = "closed"
++    phases[((~blocks[:, :-1]) & blocks[:, 1:]).any(axis=1)] = "closing"
++    return phases
++
++
++def action_record(spec, pred, truth):
++    diff = np.abs(pred.astype(np.float32) - truth)
++    closed = truth[:, 6] > 0
++    pred_close = pred[:, 6] > 0
++    timing=(dict(pred_onset=first_sustained_close(pred_close),true_onset=first_sustained_close(closed))
++            if spec.get("cohort")=="val_cross" else {})
++    return dict(**spec, **timing, phase=str(window_phases(closed)[0]), mae=diff.mean(axis=0).tolist(),
++                first_pred_close=bool(pred_close[0]), first_true_close=bool(closed[0]),
++                open_steps=int((~closed).sum()), false_close_steps=int((pred_close & ~closed).sum()),
++                predicted_closed_steps=int(pred_close.sum()))
++
++
++def summarize_records(rows):
++    groups = {"all":rows}
++    for phase in ("open","closing","closed","release"):
++        groups[phase] = [r for r in rows if r["phase"] == phase]
++    groups["designated_closing"] = [r for r in rows if r.get("closing",False)]
++    summary = {}
++    for name, group in groups.items():
++        if not group:
++            continue
++        mae = np.mean([r["mae"] for r in group], axis=0)
++        summary[name] = dict(n=len(group), mae=mae.tolist(), xyz=float(mae[:3].mean()),
++                             rotation=float(mae[3:6].mean()), gripper=float(mae[6]),
++                             first_pred_close=sum(r["first_pred_close"] for r in group),
++                             false_close_steps=sum(r["false_close_steps"] for r in group),
++                             open_steps=sum(r["open_steps"] for r in group),
++                             closed_steps=sum(HORIZON-r["open_steps"] for r in group),
++                             false_open_steps=sum(HORIZON-r["open_steps"]-r["predicted_closed_steps"]+
++                                                  r["false_close_steps"] for r in group))
++    return summary
++
++
++SOURCES = ("counterfactual_dynamics", "real_demo")
++SLOTS = ("closing",)*4 + ("open",)*3 + ("closed",)*2 + ("release",)
++BALANCED_SLOTS = (
++    ("open",)*4+("closed",)*3+("closing",)*2+("release",),
++    ("open",)*3+("closed",)*4+("closing",)*2+("release",),
++    ("open",)*3+("closed",)*3+("closing",)*4,
++)
++SEED = 20261201
++
++
++def prepare_schedule(args):
++    """Select train-only segments uniformly within source and phase, then a legal start."""
++    stages = sorted(set(SLOTS))
++    pools = {(source,phase):[] for source in SOURCES for phase in stages}
++    data = LiberoWindows(args.dataset,args.manifest)
++    train = data.splits["train"]
++    try:
++        episodes = ([(SOURCES[0],data.samples[s]["task_id"],s) for s in sorted(train["samples"])] +
++                    [(SOURCES[1],t,e) for t,e in train["experts"]])
++        for source,task,episode in episodes:
++            labels = data.action_sequence(source,task,episode)
++            if not np.isin(labels[:,6],[-1.,1.]).all():
++                raise ValueError(f"Unexpected gripper label in {source}, episode {episode}")
++            closed = labels[:,6] > 0
++            phases = window_phases(closed)
++            first_close = np.flatnonzero(closed)
++            for phase in stages:
++                starts = np.flatnonzero(phases == phase)
++                if phase == "open":
++                    # Open for the entire window, before an observed first close in this segment.
++                    starts = starts[starts + HORIZON <= first_close[0]] if len(first_close) else starts[:0]
++                if len(starts):
++                    pools[source,phase].append((task,episode,starts))
++    finally:
++        data.close()
++    if any(not members for members in pools.values()):
++        raise ValueError("A source/phase training stratum has no eligible episodes.")
++    rebalance=False
++    if args.v3_from:
++        parent_history=json.loads((args.v3_from/"history.json").read_text())
++        parent_schedule=json.loads((args.v3_from/"schedule.json").read_text())["updates"]
++        executed=len(parent_history["updates"])
++        draws=[s for batch in parent_schedule[:executed] for s in batch]
++        counts=Counter(r["stratum"] for r in draws)
++        by_source=Counter(r["source"] for r in draws)
++        transitions=counts["closing"]+counts["release"]
++        fractions=dict(open=counts["open"]/len(draws),transition=transitions/len(draws),closed=counts["closed"]/len(draws))
++        rebalance=min(fractions["closed"],fractions["transition"])<.25
++        write_result(args.output/"parent_training_coverage.json",dict(executed_steps=executed,windows=len(draws),
++                     by_label_phase=dict(counts),by_source=dict(by_source),three_way_fractions=fractions,
++                     rebalance=rebalance,reader_verification="source schedule independently read and all realized phase labels checked again at training forward"))
++    rng = np.random.default_rng(SEED)
++    schedule = []
++    for step in range(args.max_steps):
++        batch = []
++        phases=BALANCED_SLOTS[step%3] if rebalance else SLOTS
++        for slot,phase in enumerate(phases):
++            # Six CF and four expert examples per update; every stratum is 60/40 over five updates.
++            source = SOURCES[int((slot+step)%5 >= 3)]
++            pool = pools[source,phase]
++            task,episode,starts = pool[int(rng.integers(len(pool)))]
++            batch.append(dict(task=task,source=source,episode=episode,start=int(rng.choice(starts)),stratum=phase))
++        rng.shuffle(batch)
++        schedule.append(batch)
++    coverage = {f"{s}/{p}":dict(episodes=len(members),starts=sum(len(g[2]) for g in members))
++                for (s,p),members in pools.items()}
++    write_result(args.output/"schedule.json",dict(seed=SEED,coverage=coverage,rebalance=rebalance,updates=schedule))
++    print("TRAIN SCHEDULE",len(schedule),coverage,flush=True)
++
++
++class ActionObjective(torch.nn.Module):
++    """Give DDP ownership of exactly the trainable parameters used by the native forward."""
++
++    def __init__(self, model):
++        super().__init__()
++        self.expert = torch.nn.ModuleList([*model.action_modules,*model.video_adapters])
++        self.model = model
++        if {id(p) for p in self.parameters()} != {id(p) for p in model.named.values()}:
++            raise RuntimeError("Distributed parameter registration differs from the frozen model contract.")
++
++    def forward(self, latent, window):
++        return self.model.forward(latent,window,with_breakdown=True)
++
++
++def validation(model, panel, rank, world):
++    for m in model.action_modules:
++        m.eval()
++    try:
++        local = [(idx,action_record(spec,model.infer(z,state),truth))
++                 for idx,spec,z,state,truth in panel]
++    finally:
++        for m in model.action_modules:
++            m.train()
++    gathered = [None]*world if rank==0 else None
++    if world>1:
++        dist.gather_object(local,gathered,dst=0)
++    else:
++        gathered = [local]
++    if rank==0:
++        return [r for _,r in sorted(row for part in gathered for row in part)]
++
++
++def validation_entry(step, groups, reference_z):
++    opened,held=groups["open"],groups["closed"]
++    false_close=opened["false_close_steps"]/opened["open_steps"]
++    false_open=held["false_open_steps"]/held["closed_steps"]
++    z=groups["all"]["mae"][2]
++    crossing=groups["designated_closing"]["gripper"]
++    components=[z/reference_z,false_close,held["gripper"]/2,crossing/2]
++    return dict(step=step,score=float(np.mean(components)),eligible=false_close<.5 and false_open<.5,
++                pure_open_false_close_rate=false_close,pure_closed_false_open_rate=false_open,
++                components=components,groups=groups)
++
++
++def pick_checkpoint(history):
++    if history["validation"] and "opening_rank" in history["validation"][-1]:
++        choose_opening_checkpoint(history)
++        return
++    candidates=[v for v in history["validation"] if v["step"] and v["eligible"]]
++    if candidates:
++        best=min(candidates,key=lambda v:(v["score"],v["step"]))
++        history.update(best_score=best["score"],best_step=best["step"])
++
++
++def final_checkpoint(history, allow_initial):
++    if "opening_rank" in history["validation"][-1]:
++        choose_opening_checkpoint(history)
++        return
++    if history["best_step"] is not None:
++        history["selection_status"]="majority_correct_in_both_pure_states"
++        return
++    two_signs=[v for v in history["validation"] if v["step"] and
++               v["pure_open_false_close_rate"]<1 and v["pure_closed_false_open_rate"]<1]
++    if two_signs:
++        best=min(two_signs,key=lambda v:(max(v["pure_open_false_close_rate"],v["pure_closed_false_open_rate"]),
++                                         v["score"],v["step"]))
++        history.update(best_step=best["step"],best_score=best["score"],
++                       selection_status="diagnostic_only_no_trained_checkpoint_reached_two_majorities")
++    elif allow_initial and history["validation"][0]["eligible"]:
++        history.update(best_step=0,best_score=history["validation"][0]["score"],
++                       selection_status="only_initial_noncollapsed_all_trained_checkpoints_degenerate")
++    else:
++        raise RuntimeError("All available candidates collapse to the same gripper sign.")
++
++
++def plateau(validation_log):
++    if validation_log[-1]["step"] < 500 or len(validation_log)<5:
++        return False
++    recent=validation_log[-5:]
++    def measures(v):
++        g=v["groups"]
++        return np.array([g["all"]["mae"][2],v["pure_open_false_close_rate"],
++                         g["closed"]["gripper"],g["designated_closing"]["gripper"]])
++    for earlier,later in zip(recent,recent[1:]):
++        if np.any(measures(earlier)-measures(later)>=np.array([.002,.025,.02,.02])):
++            return False
++    return True
++
++
++def atomic_torch_save(obj, path):
++    partial=path.with_suffix(".partial")
++    torch.save(obj,partial)
++    partial.replace(path)
++
++
++def train(args):
++    rank = int(os.environ.get("RANK","0"))
++    local = int(os.environ.get("LOCAL_RANK","0"))
++    world = int(os.environ.get("WORLD_SIZE","1"))
++    if 10%world:
++        raise ValueError("The global batch of 10 must divide evenly across ranks.")
++    torch.cuda.set_device(local)
++    device=torch.device("cuda",local)
++    torch.set_num_threads(4)
++    torch.manual_seed(SEED)
++    if world>1:
++        dist.init_process_group("nccl",device_id=device,timeout=timedelta(minutes=25))
++    try:
++        run_training(args,rank,world,device)
++    finally:
++        if world>1:
++            dist.destroy_process_group()
++
++
++def run_training(args,rank,world,device):
++    out=args.output
++    schedule_file=json.loads((out/"schedule.json").read_text())
++    schedule=schedule_file["updates"]
++    specs=json.loads((args.prior/"val_panel.json").read_text())
++    previous=json.loads((args.prior/"history.json").read_text())["validation"][0]
++    if len(schedule)!=args.max_steps or len(specs)!=40:
++        raise ValueError("Training schedule or fixed validation panel differs from the planned run.")
++    original_count=len(specs)
++    selection=None
++    if args.v4:
++        selection=json.loads(args.v4.read_text())
++        if world!=2 or args.prior.joinpath("val_panel.json").resolve()!=Path(selection["original_panel"]).resolve():
++            raise ValueError("v4 requires two replicas and the original forty-window validation panel")
++        specs+=selection["extra"]
++    proto=dict(seed=SEED,initialization=str(args.checkpoint),manifest=str(args.manifest),validation_panel=str(args.prior/"val_panel.json"),
++               world_size=world,global_batch=10,rank_microbatch=1,accumulate=10//world,peak_lr=1e-5,warmup_steps=10,
++               optimizer="AdamW fused FP32 master and moments",betas=[0.9,0.95],weight_decay=0.1,gradient_clip=2.,
++               min_steps=500,max_steps=args.max_steps,validate_every=50,save_every=100,workers_per_rank=args.workers,
++               cf_expert_per_step=[6,4],closing_open_closed_release_per_step=[4,3,2,1],task_text=None,
++               trainable="action expert only",objectives=["action_flow"],precision="BF16 mixed",
++               plateau="from step 500, four successive intervals without improvement in ANY of Z MAE (0.002), open false-close rate (0.025), closed MAE (0.02), and crossing MAE (0.02)",
++               selection="majority correct in both pure states; minimum mean of Z/frozen Z, open false-close rate, closed MAE/2, designated crossing MAE/2",
++               weights_save_every=50,evaluation_seed=173)
++    if selection:
++        proto.update(expanded_validation=str(args.v4.resolve()),plateau=selection["budget"],
++                     selection=selection["selection"])
++        if args.eval_save_every is not None:
++            proto.update(validate_every=args.eval_save_every,weights_save_every=args.eval_save_every,
++                         save_every=args.eval_save_every)
++    if args.v3_from:
++        parent=json.loads((args.v3_from/"history.json").read_text())
++        parent_point=args.v3_from/parent["best_checkpoint"]
++        proto.update(trainable="action expert and video self-attention Q/V LoRA in blocks 15..28, K/V in block 29",
++                     initial_action_expert=str(parent_point),video_lora=dict(first_block=15,rank=8,alpha=8),
++                     actual_parent_coverage=str(out/"parent_training_coverage.json"))
++        if schedule_file["rebalance"]:
++            proto.pop("closing_open_closed_release_per_step")
++            proto["open_closed_closing_release_per_three_updates"]=[10,10,8,2]
++    history=dict(status="running",best_step=None,best_score=None,updates=[],validation=[])
++    if (out/"history.json").exists() and not args.resume:
++        raise FileExistsError("Existing training history. Use --resume with its saved optimizer state.")
++    if args.resume:
++        old=json.loads((out/"protocol.json").read_text())
++        differences={k for k in set(old)|set(proto) if old.get(k)!=proto.get(k)}
++        permitted={"plateau","selection","weights_save_every"}
++        if selection:
++            permitted.update(("validate_every","save_every"))
++        if differences-permitted:
++            raise ValueError(f"Resume changed a training setting: {differences}")
++        history=json.loads((out/"history.json").read_text())
++        if differences and rank==0:
++            previous_run="before_cadence_change" if selection else "before_overnight"
++            write_result(out/f"protocol_{previous_run}.json",old)
++            write_result(out/f"history_{previous_run}.json",history)
++            write_result(out/"protocol.json",proto)
++    elif rank==0:
++        write_result(out/"protocol.json",proto)
++    model=AsymmetricIDM(args.checkpoint,str(device))
++    if args.v3_from:
++        model.load_expert(parent_point)
++        model.enable_video_lora()
++    objective=ActionObjective(model)
++    if world>1:
++        objective=DistributedDataParallel(objective,device_ids=[device.index],broadcast_buffers=False,
++                                           gradient_as_bucket_view=True,bucket_cap_mb=128)
++    optimizer=torch.optim.AdamW(model.named.values(),lr=proto["peak_lr"],betas=tuple(proto["betas"]),
++                                weight_decay=proto["weight_decay"],fused=True)
++    start_step=0
++    if args.resume:
++        state=torch.load(out/"optimizer_latest.pt",map_location="cpu",weights_only=True,mmap=True)
++        start_step=state["step"]
++        model.load_expert(out/f"action_expert_step_{start_step:04}.pt")
++        optimizer.load_state_dict(state["optimizer"])
++        del state
++        history["updates"]=[r for r in history["updates"] if r["step"]<=start_step]
++        history["validation"]=[r for r in history["validation"] if r["step"]<=start_step]
++        if not selection:
++            history["validation"]=[validation_entry(r["step"],summarize_records(json.loads(
++                (out/f"val_{r['step']:04}.json").read_text())["windows"]),previous["z"])
++                for r in history["validation"]]
++        history.update(best_step=None,best_score=None,status="running",resumed_at=start_step)
++        pick_checkpoint(history)
++        if history["best_step"] and not (out/f"action_expert_step_{history['best_step']:04}.pt").is_file():
++            raise RuntimeError("The Val-selected historical weight is missing.")
++        if rank==0:
++            write_result(out/"history.json",history)
++    val_indices=list(range(rank,len(specs),world))
++    local_specs=[specs[i] for i in val_indices]+[s for batch in schedule[start_step:] for s in batch[rank::world]]
++    data=EncodedWindows(local_specs,args.dataset,args.manifest,args.checkpoint)
++    stream=iter(torch.utils.data.DataLoader(data,batch_size=None,shuffle=False,num_workers=args.workers,
++                prefetch_factor=1,multiprocessing_context="spawn",generator=torch.Generator().manual_seed(SEED+rank)))
++    panel=[]
++    for idx in val_indices:
++        z,state,actions=next(stream)
++        panel.append((idx,specs[idx],z.to(device),state.numpy(),actions.numpy()))
++    print("READY",rank,"trainable",sum(p.numel() for p in model.named.values()),"tensors",len(model.named),
++          "device",torch.cuda.get_device_name(device),flush=True)
++    before=time.monotonic()
++    prior_seconds=history["updates"][-1]["seconds"] if start_step else 0.
++    if not start_step:
++        rows=validation(model,panel,rank,world)
++        if rank==0:
++            if args.v3_from:
++                initial_val=json.loads((args.v3_from/f"val_{parent['best_step']:04}.json").read_text())["windows"]
++                initial_delta=max(float(np.max(np.abs(np.array(r["mae"])-old["mae"]))) for r,old in zip(rows,initial_val,strict=True))
++                if initial_delta>1e-5:
++                    raise RuntimeError(f"Zero-initialized video adapters changed v2 validation by {initial_delta}.")
++                history["initial_v2_val_max_axis_difference"]=initial_delta
++            else:
++                for r,old in zip(rows[:original_count],previous["windows"],strict=True):
++                    if abs(r["mae"][2]-old["z"])>1e-5 or abs(r["mae"][6]-old["gripper"])>1e-5:
++                        raise RuntimeError("Frozen distributed validation differs from the original panel.")
++            groups=summarize_records(rows[:original_count])
++            entry=validation_entry(0,groups,previous["z"])
++            if selection:
++                assess_opening_panel(entry,rows[original_count:],selection["limits"])
++            history["validation"].append(entry)
++            if args.v3_from:
++                atomic_torch_save(model.checkpoint_state(0),out/"action_expert_step_0000.pt")
++            write_result(out/"val_0000.json",dict(groups=groups,windows=rows[:original_count],
++                         **({"extra_windows":rows[original_count:]} if selection else {})))
++            write_result(out/"history.json",history)
++            print("VAL",0,"Z",groups["all"]["mae"][2],"open",groups["open"]["gripper"],
++                  "closing",groups["designated_closing"]["gripper"],flush=True)
++    for step in range(start_step+1,args.max_steps+1):
++        for group in optimizer.param_groups:
++            group["lr"]=proto["peak_lr"]*min(1.,step/proto["warmup_steps"])
++        optimizer.zero_grad(set_to_none=True)
++        totals=torch.zeros(15,device=device)
++        for micro,spec in enumerate(schedule[step-1][rank::world]):
++            z,state,action=next(stream)
++            truth=action.numpy()
++            phase=window_phases(truth[:,6]>0)[0]
++            if phase!=spec["stratum"]:
++                raise RuntimeError(f"Sampler and training reader disagree at {spec}")
++            window=Window({},state.numpy(),truth,spec["source"])
++            micro_seed=SEED+step*10+rank+micro*world
++            torch.random.default_generator.manual_seed(micro_seed)
++            torch.cuda.manual_seed(micro_seed)
++            sync = nullcontext() if world==1 or micro==10//world-1 else objective.no_sync()
++            with sync:
++                loss,_,prediction,flow_axis=objective(z.to(device),window)
++                (loss/(10//world)).backward()
++            with torch.no_grad():
++                totals[0]+=loss.detach()
++                totals[1:8]+=flow_axis
++                totals[8:]+=(prediction.detach().float()[0]-action.to(device)).abs().mean(dim=0)
++        if world>1:
++            dist.all_reduce(totals)
++        values=(totals/10).tolist()
++        if not np.isfinite(values).all() or not np.isclose(np.mean(values[1:8]),values[0],rtol=2e-4,atol=2e-6):
++            raise RuntimeError(f"Nonfinite action error or inconsistent loss decomposition at update {step}.")
++        if step==1:
++            if any(p.grad is None for p in model.named.values()):
++                raise RuntimeError("An Action Expert parameter did not receive a gradient.")
++            signature=torch.stack([p.grad.reshape(-1)[0] for p in model.named.values()])
++            reference=signature.clone()
++            if world>1:
++                dist.broadcast(reference,src=0)
++            difference=(signature-reference).abs().max()
++            if world>1:
++                dist.all_reduce(difference,op=dist.ReduceOp.MAX)
++            if float(difference)!=0:
++                raise RuntimeError("Replicas have different gradients after collective reduction.")
++            history["distributed_check"]=dict(gradient_tensors=len(model.named),sampled_gradient_max_difference=float(difference))
++        norm=torch.nn.utils.clip_grad_norm_(model.named.values(),proto["gradient_clip"],error_if_nonfinite=True)
++        optimizer.step()
++        if rank==0:
++            row=dict(step=step,lr=optimizer.param_groups[0]["lr"],flow_loss=values[0],flow_axis=values[1:8],
++                     denoised_mae=values[8:],grad_norm=float(norm),seconds=prior_seconds+time.monotonic()-before)
++            history["updates"].append(row)
++            if step==1 or step%10==0:
++                write_result(out/"history.json",history)
++                print("TRAIN",step,row["flow_loss"],"gripper flow",row["flow_axis"][-1],
++                      "peak GiB",torch.cuda.max_memory_allocated()/2**30,flush=True)
++        if step%proto["validate_every"] and step!=args.max_steps:
++            continue
++        rows=validation(model,panel,rank,world)
++        stop=torch.zeros(1,device=device,dtype=torch.int)
++        if rank==0:
++            groups=summarize_records(rows[:original_count])
++            entry=validation_entry(step,groups,previous["z"])
++            if selection:
++                assess_opening_panel(entry,rows[original_count:],selection["limits"])
++            score=entry["score"]
++            history["validation"].append(entry)
++            write_result(out/f"val_{step:04}.json",dict(groups=groups,windows=rows[:original_count],
++                         **({"extra_windows":rows[original_count:]} if selection else {})))
++            pick_checkpoint(history)
++            if not selection and plateau(history["validation"]):
++                stop.fill_(1)
++            atomic_torch_save(model.checkpoint_state(step),out/f"action_expert_step_{step:04}.pt")
++            if step%proto["save_every"]==0 or (args.eval_save_every is not None and step==args.max_steps):
++                atomic_torch_save(dict(step=step,optimizer=optimizer.state_dict()),out/"optimizer_latest.pt")
++            history.update(peak_allocated_gib=torch.cuda.max_memory_allocated()/2**30)
++            if bool(stop.item()) or step==args.max_steps:
++                final_checkpoint(history,bool(args.v3_from))
++                history.update(status="complete",stop_reason="four_validations_without_improvement" if bool(stop.item()) else "step_budget",
++                               elapsed_seconds=prior_seconds+time.monotonic()-before,
++                               best_checkpoint=f"action_expert_step_{history['best_step']:04}.pt")
++            write_result(out/"history.json",history)
++            print("VAL",step,"score",score,"Z",groups["all"]["mae"][2],"open",groups["open"]["gripper"],
++                  "closing",groups["designated_closing"]["gripper"],"best",history["best_step"],flush=True)
++        if world>1:
++            dist.broadcast(stop,src=0)
++        if bool(stop.item()):
++            break
++
++
++def options():
++    p = argparse.ArgumentParser()
++    p.add_argument("operation",choices=["schedule","train"])
++    for name in ("dataset","checkpoint","manifest","output","prior"):
++        p.add_argument("--"+name,type=Path,required=True)
++    p.add_argument("--max-steps",type=int,default=1500)
++    p.add_argument("--workers",type=int,default=8)
++    p.add_argument("--resume",action="store_true")
++    p.add_argument("--v3-from",type=Path)
++    p.add_argument("--v4",type=Path,metavar="LOCKED_VALIDATION_PROTOCOL")
++    p.add_argument("--eval-save-every",type=int,help="v4 interval for validation, weights and optimizer snapshots")
++    args=p.parse_args()
++    if args.eval_save_every is not None and (not args.v4 or args.eval_save_every<1):
++        p.error("--eval-save-every requires v4 and a positive interval")
++    if args.v4:
++        if args.v3_from or args.operation!="train" or not (0<args.max_steps<=1200):
++            p.error("v4 uses a prepared schedule, a frozen action-only start, and at most 1200 updates")
++    elif args.v3_from:
++        decision=json.loads((args.v3_from/"test/decision.json").read_text())
++        if decision["disposition"]!="B" or decision["passed_all"] or args.max_steps>1200:
++            raise ValueError("Video-adapter training requires the measured B branch and its overnight step cap.")
++    elif args.max_steps>1500:
++        raise ValueError("The v2 overnight training budget is at most 1,500 updates.")
++    return args
++
++
++if __name__ == "__main__":
++    args = options()
++    args.output.mkdir(parents=True,exist_ok=True)
++    if args.operation=="schedule":
++        prepare_schedule(args)
++    else:
++        train(args)
+diff --git a/scripts/libero_opening_validation.py b/scripts/libero_opening_validation.py
+new file mode 100644
+index 0000000..bef8e34
+--- /dev/null
++++ b/scripts/libero_opening_validation.py
+@@ -0,0 +1,59 @@
++"""Validate starting gripper commands and local closure timing alongside the original panel."""
++import numpy as np
++
++
++def first_sustained_close(signs):
++    onset=np.flatnonzero(signs[:-1] & signs[1:])
++    return int(onset[0]) if len(onset) else None
++
++
++def assess_opening_panel(entry, rows, limits):
++    books=[r for r in rows if r["cohort"]=="val_far"]
++    tasks=[r for r in rows if r["task_start"]]
++    contact=[r for r in rows if r["cohort"]=="val_cross"]
++    if len(books)!=3 or len(tasks)!=10 or len(contact)!=3:
++        raise ValueError("Incomplete expanded opening validation panel")
++    def opening(group):
++        if any(r["open_steps"]!=16 for r in group):
++            raise ValueError("Starting window includes a closed target")
++        return dict(n=len(group),first_errors=sum(r["first_pred_close"] for r in group),
++                    false_close_steps=sum(r["false_close_steps"] for r in group),
++                    mae=float(np.mean([r["mae"][6] for r in group])))
++    book, multi=opening(books),opening(tasks)
++    offsets=[None if r["pred_onset"] is None else r["pred_onset"]-r["true_onset"] for r in contact]
++    # A missing transition fails eligibility; one full block is the ranking penalty.
++    timing=float(np.mean([16 if v is None else abs(v) for v in offsets]))
++    g=entry["groups"]
++    guards=dict(original_signs=entry["eligible"],z=g["all"]["mae"][2]<=limits["z"],
++                open_fpr=entry["pure_open_false_close_rate"]<=limits["open_fpr"],
++                closed=g["closed"]["gripper"]<=limits["closed"],
++                crossing=g["designated_closing"]["gripper"]<=limits["crossing"],
++                book_start=book["first_errors"]<=limits["book_first_errors"],
++                multitask_start=multi["first_errors"]<=limits["multitask_first_errors"],
++                contact_onsets=all(v is not None and v>=0 for v in offsets),
++                contact_timing=timing<=limits["timing_mae"])
++    rank=[max(book["first_errors"]/3,multi["first_errors"]/10),
++          .5*(book["false_close_steps"]/48+multi["false_close_steps"]/160),
++          timing,entry["score"],entry["step"]]
++    entry.update(eligible=all(guards.values()),opening_rank=rank,selection_guards=guards,
++                 opening=dict(book=book,multitask=multi,
++                              contact_true_onsets=[r["true_onset"] for r in contact],
++                              contact_pred_onsets=[r["pred_onset"] for r in contact],
++                              contact_offsets=offsets,contact_penalized_mae_steps=timing,
++                              contact_gripper_mae=float(np.mean([r["mae"][6] for r in contact]))))
++    return entry
++
++
++def choose_opening_checkpoint(history):
++    trained=[e for e in history["validation"] if e["step"]]
++    if not trained:
++        return
++    passing=[e for e in trained if e["eligible"]]
++    if passing:
++        selected=min(passing,key=lambda e:e["opening_rank"])
++        status="passed_all_v4_validation_guards"
++    else:
++        selected=min(trained,key=lambda e:(not e["selection_guards"]["original_signs"],
++                     sum(not ok for ok in e["selection_guards"].values()),e["opening_rank"]))
++        status="diagnostic_only_no_checkpoint_passed_all_v4_validation_guards"
++    history.update(best_step=selected["step"],best_score=selected["score"],selection_status=status)
+diff --git a/scripts/prepare_asymmetric_cf_ablation.py b/scripts/prepare_asymmetric_cf_ablation.py
+new file mode 100644
+index 0000000..1705e83
+--- /dev/null
++++ b/scripts/prepare_asymmetric_cf_ablation.py
+@@ -0,0 +1,211 @@
++"""Construct the paired Train-only CF sampling intervention for the asymmetric IDM."""
++from collections import Counter, defaultdict
++import argparse
++import json
++from pathlib import Path
++import tarfile
++
++import h5py
++import numpy as np
++
++from finetune_asymmetric_libero_idm import HORIZON, LiberoWindows, write_result
++from finetune_asymmetric_libero_idm_v2 import SOURCES, window_phases
++
++CF, EXPERT = SOURCES
++
++
++def context_clocks(data, split):
++    contexts = {r["context_id"]:r for r in map(json.loads,(data.cf/"contexts.jsonl").read_text().splitlines())}
++    by_shard = defaultdict(list)
++    needed = {data.samples[s]["context_id"] for s in split["splits"]["train"]["samples"]}
++    for cid in sorted(needed):
++        by_shard[contexts[cid]["shard"]].append(cid)
++    result = {}
++    for shard, members in by_shard.items():
++        with tarfile.open(data.cf/shard, "r:") as archive:
++            for cid in members:
++                row = contexts[cid]
++                parent = split["parents"][str(row["parent_id"])]
++                assert parent["split"] == "train" and row["task_id"] == parent["task"]
++                with np.load(archive.extractfile(row["path"]),allow_pickle=False) as context:
++                    clock = 20 * float(context["simulator_state"][0])
++                assert abs(clock-round(clock)) < 1e-5
++                result[cid] = (parent["demo"],round(clock))
++    return result
++
++
++def window_index(data, split):
++    records = {}
++    parent_actions = {}
++    train = split["splits"]["train"]
++    for task, demo in train["experts"]:
++        with h5py.File(data.paths[task],"r") as store:
++            a = store[f"data/demo_{demo}/actions"][:]
++        parent_actions[task,demo] = a
++        records[EXPERT,task,demo] = (a[1:], 0, None, None)
++    boundaries = context_clocks(data, split)
++    for sample in train["samples"]:
++        row = data.samples[sample]
++        parent,clock = boundaries[row["context_id"]]
++        records[CF,row["task_id"],sample] = (
++            data.action_sequence(CF,row["task_id"],sample), clock,
++            parent_actions[row["task_id"],parent], row["perturbation"])
++    indexed = {}
++    for key,(a,clock,parent,perturbation) in records.items():
++        closed = a[:,6]>0
++        phases = window_phases(closed)
++        i = np.arange(len(phases))
++        first = np.flatnonzero(closed)
++        eligible_open = (phases=="open") & (i+HORIZON <= (first[0] if len(first) else -1))
++        aligned = np.ones(len(i),bool)
++        conflict = np.zeros(len(i),bool)
++        same_arm = np.zeros(len(i),bool)
++        if parent is not None:
++            aligned = clock+i+HORIZON<=len(parent)
++            n = int(aligned.sum())
++            if n:
++                parent_slice = parent[clock:clock+n+HORIZON-1]
++                p = np.lib.stride_tricks.sliding_window_view(parent_slice[:,6],HORIZON)
++                conflict[:n] = (p<0).all(axis=1)&(phases[:n]!="open")
++                eq = (abs(a[:len(parent_slice),:6]-parent_slice[:,:6])<=1e-6).all(axis=1)
++                same_arm[:n] = np.lib.stride_tricks.sliding_window_view(eq,HORIZON).all(axis=1)
++        indexed[key] = dict(phase=phases,eligible_open=eligible_open,aligned=aligned,conflict=conflict,
++                            same_arm=same_arm,clock=clock,perturbation=perturbation)
++    return indexed
++
++
++def add_counts(dest, name, starts, rec):
++    phase=rec["phase"][starts]
++    closed=phase!="open"
++    for scope,near in (("parent",rec["clock"]+starts<16),("local",starts<16)):
++        count=dest[name+"/"+scope]
++        count["windows"]+=len(starts)
++        count["early"]+=int(near.sum())
++        count["early_with_close"]+=int((near & closed).sum())
++        count["eligible_open"]+=int(rec["eligible_open"][starts].sum())
++        count["early_eligible_open"]+=int((near & rec["eligible_open"][starts]).sum())
++        count["all_pure_open"]+=int((~closed).sum())
++        count["early_all_pure_open"]+=int((near & ~closed).sum())
++
++
++def counts(index, plan=None):
++    if plan is not None:
++        positions=defaultdict(list)
++        for batch in plan:
++            for w in batch:
++                positions[w["source"],w["task"],w["episode"]].append(w["start"])
++    dest=defaultdict(Counter)
++    for key,rec in index.items():
++        starts=(np.arange(len(rec["phase"])) if plan is None else np.asarray(positions.get(key,()),dtype=int))
++        if not len(starts):
++            continue
++        add_counts(dest,key[0],starts,rec)
++        if key[1]==9:
++            add_counts(dest,key[0]+"/book",starts,rec)
++    return dict(dest)
++
++
++def prepare(args):
++    original = json.loads(args.baseline.read_text())
++    split = json.loads(args.manifest.read_text())
++    data = LiberoWindows(args.dataset,args.manifest)
++    try:
++        index = window_index(data,split)
++    finally:
++        data.close()
++    full = original["updates"]
++    assert len(full)==1500 and args.steps<=len(full)
++    old_counts=counts(index,full)
++    natural=counts(index)
++    def rates(table):
++        return {s:table[s+"/parent"]["early_eligible_open"]/table[s+"/parent"]["eligible_open"] for s in SOURCES}
++    old_rate,natural_rate=rates(old_counts),rates(natural)
++    pooled=lambda values:.6*values[CF]+.4*values[EXPERT]
++    observed,expected=pooled(old_rate),pooled(natural_rate)
++    enable_floor=(observed < .8*expected and expected-observed>=.025)
++    audit=dict(v2_full=old_counts,natural=natural,v2_prefix=counts(index,full[:args.steps]),
++               original_pure_open_rates=old_rate,natural_pure_open_rates=natural_rate,
++               pooled_source_matched_observed=observed,pooled_source_matched_natural=expected,
++               floor_trigger="source-matched pure-open rate at least 2.5 percentage points below natural and less than 80% of natural",
++               floor_enabled=enable_floor,expected_definition="window-uniform over the legal v2 pure-open starts, matched to 60% CF and 40% expert; before first observed close in each source record",
++               clock_definition="expert: source observation t (next raw HDF action t+1); CF: raw parent control clock round(20*context_sim_time)+local start. Local clock is reported separately.")
++    args.output.mkdir(parents=True,exist_ok=True)
++    write_result(args.output/"initial_exposure.json",audit)
++    print("initial coverage",observed,expected,enable_floor,flush=True)
++    schedule=[[w.copy() for w in batch] for batch in full[:args.steps]]
++    rng=np.random.default_rng(73421)
++    pools=defaultdict(dict)
++    early_pools=defaultdict(dict)
++    for (s,t,e),rec in index.items():
++        keep=rec["aligned"] & ~rec["conflict"]
++        for phase in ("open","closing","closed","release"):
++            ok=keep & (rec["eligible_open"] if phase=="open" else rec["phase"]==phase)
++            starts=np.flatnonzero(ok)
++            if starts.size:
++                pools[s,t,phase][e]=starts
++                early=starts[starts+rec["clock"]<16]
++                if len(early):
++                    early_pools[s,t,phase][e]=early
++    replacements=[]
++    unknown=0
++    def replace(step,slot,available,why):
++        w=schedule[step][slot]
++        donors=available[w["source"],w["task"],w["stratum"]]
++        if not donors:
++            raise ValueError(f"No same-source/task/phase donor for {w}")
++        ep=w["episode"] if w["episode"] in donors else int(rng.choice(list(donors)))
++        i=int(rng.choice(donors[ep]))
++        next_w=dict(w,episode=ep,start=i)
++        rec=index[w["source"],w["task"],w["episode"]]
++        replacements.append(dict(update=step+1,slot=slot,reason=why,original=w.copy(),replacement=next_w.copy(),
++                                 original_parent_start=rec["clock"]+w["start"],
++                                 original_six_arm_axes_equal=bool(rec["same_arm"][w["start"]]),
++                                 original_perturbation=rec["perturbation"]))
++        schedule[step][slot]=next_w
++    for step,batch in enumerate(schedule):
++        for slot,w in enumerate(batch):
++            if w["source"]!=CF:
++                continue
++            rec=index[CF,w["task"],w["episode"]]
++            if rec["conflict"][w["start"]]:
++                replace(step,slot,pools,"parent_open_cf_close")
++            elif not rec["aligned"][w["start"]]:
++                unknown+=1
++    if enable_floor:
++        for source in SOURCES:
++            choices=[]
++            early=total=0
++            for step,batch in enumerate(schedule):
++                for slot,w in enumerate(batch):
++                    if w["source"]!=source or w["stratum"]!="open":
++                        continue
++                    total+=1
++                    rec=index[source,w["task"],w["episode"]]
++                    if rec["clock"]+w["start"]<16:
++                        early+=1
++                    elif early_pools[source,w["task"],"open"]:
++                        choices.append((step,slot))
++            required=max(0,int(np.ceil(.25*total))-early)
++            if required>len(choices):
++                raise ValueError(f"Early-window floor infeasible for {source}")
++            for pick in rng.permutation(len(choices))[:required]:
++                step,slot=choices[pick]
++                replace(step,slot,early_pools,"early_open_floor")
++    new_counts=counts(index,schedule)
++    by_reason=Counter(r["reason"] for r in replacements)
++    print("replacements",by_reason,"unknown tail untouched",unknown,flush=True)
++    write_result(args.output/"replacement_ledger.json",dict(replacements=replacements))
++    write_result(args.output/"sampling_intervention.json",dict(by_reason=dict(by_reason),v4=new_counts,
++                 untouched_cf_without_16_parent_labels=unknown,
++                 unchanged_policy="Original CF rows with missing parent labels are retained as unknown; replacement donors require all 16 aligned parent labels.",
++                 unchanged_slots=10*len(schedule)-len(replacements),total_slots=10*len(schedule)))
++    write_result(args.output/"schedule.json",dict(seed=original["seed"],replacement_seed=73421,
++                 rebalance=False,coverage=original["coverage"],coverage_scope="original v2 phase pools",updates=schedule))
++
++
++if __name__=="__main__":
++    parser=argparse.ArgumentParser()
++    for name in ("dataset","manifest","baseline","output"):
++        parser.add_argument("--"+name,type=Path,required=True)
++    parser.add_argument("--steps",type=int,default=1200)
++    prepare(parser.parse_args())
+diff --git a/src/open_wam/models/policy_variants/dual_expert/attention_packed.py b/src/open_wam/models/policy_variants/dual_expert/attention_packed.py
+index b6d8e92..7460a78 100644
+--- a/src/open_wam/models/policy_variants/dual_expert/attention_packed.py
++++ b/src/open_wam/models/policy_variants/dual_expert/attention_packed.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import torch
++from dataclasses import replace
+ 
+ from open_wam.configs import CurrentBlockCoupling, HistoryStreamVisibility
+ from open_wam.models.common.attention_contracts import PreparedAttentionProfile
+@@ -11,6 +12,31 @@ from open_wam.models.common.coupling_profiles import (
+ )
+ 
+ 
++def mask_local_future_wrist_keys(profile: PreparedAttentionProfile, *, frames: int,
++                                tokens_per_frame: int, columns: int) -> PreparedAttentionProfile:
++    """Keep both current views and hide right-hand future keys in both packed video streams."""
++    if frames < 2 or columns < 2 or columns % 2 or tokens_per_frame % columns:
++        raise ValueError("Future-wrist masking requires two equal side-by-side views.")
++    if profile.self_attention_block_mask is not None or profile.token_layout is None:
++        raise ValueError("Build the local wrist profile before materializing any FlexAttention block mask.")
++    layout = profile.token_layout
++    ids = torch.arange(layout.valid_as_kv.numel(), device=layout.valid_as_kv.device)
++    stream_length = frames * tokens_per_frame
++    local = ids % stream_length
++    hidden = (ids < 2 * stream_length) & (local >= tokens_per_frame) & (local % columns >= columns // 2)
++    allowed = ~hidden
++    dense = profile.self_attention_mask
++    original_visibility = profile.self_attention_visibility
++
++    def visibility(q, k):
++        base = original_visibility(q, k) if original_visibility is not None else dense[q, k]
++        return base & allowed[k]
++
++    return replace(profile, self_attention_mask=None if dense is None else dense & allowed[None, :],
++                   self_attention_visibility=visibility,
++                   token_layout=replace(layout, valid_as_kv=layout.valid_as_kv & allowed))
++
++
+ def build_dual_expert_packed_coupling_attention_profile(
+     *,
+     num_video_frames: int,
+diff --git a/src/open_wam/models/policy_variants/dual_expert/inference.py b/src/open_wam/models/policy_variants/dual_expert/inference.py
+index 982e576..5ab8391 100644
+--- a/src/open_wam/models/policy_variants/dual_expert/inference.py
++++ b/src/open_wam/models/policy_variants/dual_expert/inference.py
+@@ -38,7 +38,7 @@ from ..contracts import (
+     PolicyOutputModality,
+ )
+ from ..output_semantics import video_action_program_output_modalities
+-from .attention_packed import build_dual_expert_packed_coupling_attention_profile
++from .attention_packed import build_dual_expert_packed_coupling_attention_profile, mask_local_future_wrist_keys
+ from .conditioning import DualExpertConditioning
+ from open_wam.models.common.video_action_state import VideoActionRolloutState
+ from .coupling_semantics import (
+@@ -231,6 +231,15 @@ class DualExpertInferenceProgram:
+             history_stream_visibility=rollout_geometry.history_stream_visibility,
+             conditional_history_policy=rollout_geometry.conditional_history_policy,
+         )
++        if context.metadata and any(m.get("mask_local_future_wrist", False) for m in context.metadata):
++            frames = shared_history_frames + current_video_sequence_frames
++            if batch_size != 1 or frames != 1 + frame_chunk_size:
++                raise ValueError("A masked-wrist action rollout requires a fresh, single local video window.")
++            attention_profile = mask_local_future_wrist_keys(
++                attention_profile, frames=frames,
++                tokens_per_frame=video_tokens_per_frame,
++                columns=video_latents.shape[-1] // visual_tower.config.patch_size_w,
++            )
+         action_sequence_grid_ids = build_action_grid_ids_for_sequence(
+             batch_size=batch_size,
+             seq_len=history_action_tokens + current_action_sequence_tokens,
+diff --git a/src/open_wam/models/policy_variants/dual_expert/packed_training.py b/src/open_wam/models/policy_variants/dual_expert/packed_training.py
+index 85e7005..60e2132 100644
+--- a/src/open_wam/models/policy_variants/dual_expert/packed_training.py
++++ b/src/open_wam/models/policy_variants/dual_expert/packed_training.py
+@@ -40,7 +40,7 @@ from open_wam.models.common.proprio_conditioning import (
+ from open_wam.models.visual_tower import VisualStageOutputs, VisualTower
+ 
+ from ..contracts import DecoderArtifactEnvelope, PolicyPreparedInputs, PolicyTrainOutput
+-from .attention_packed import build_dual_expert_packed_coupling_attention_profile
++from .attention_packed import build_dual_expert_packed_coupling_attention_profile, mask_local_future_wrist_keys
+ from .batch_execution import (
+     DualExpertDenoiseRequest,
+     forward_dual_expert_sequence_batch,
+@@ -546,9 +546,13 @@ class DualExpertPackedTrainingProgram:
+             action_grid_ids=packed_action_grid,
+             hidden_context=packed_action_hidden_context,
+         )
++        mask_wrist = sample_metadata is not None and sample_metadata.raw.get("mask_local_future_wrist", False)
++        if mask_wrist and (dynamics_sequence is None or singleton_chunk_frame != 0
++                           or num_video_frames != 1 + sampled_chunk_size):
++            raise ValueError("Future-wrist masking requires one current frame and a single future chunk.")
+         packed_attention_profile = build_dual_expert_packed_coupling_attention_profile(
+-            build_dense_masks=False if defer_attention_masks else None,
+-            build_flex_masks=False if defer_attention_masks else None,
++            build_dense_masks=False if defer_attention_masks else (True if mask_wrist else None),
++            build_flex_masks=False if defer_attention_masks or mask_wrist else None,
+             num_video_frames=num_video_frames,
+             video_tokens_per_frame=video_tokens_per_frame,
+             num_action_frames=num_action_frames,
+@@ -564,6 +568,11 @@ class DualExpertPackedTrainingProgram:
+             prefix_condition_frames=prefix_condition_frames,
+             conditional_history_policy=conditional_history_policy,
+         )
++        if mask_wrist:
++            packed_attention_profile = mask_local_future_wrist_keys(
++                packed_attention_profile, frames=num_video_frames, tokens_per_frame=video_tokens_per_frame,
++                columns=video_latents.shape[-1] // visual_tower.config.patch_size_w,
++            )
+         packed_video_hidden_context = (
+             None
+             if prefix_condition_frames > 0

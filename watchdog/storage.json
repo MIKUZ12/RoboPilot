@@ -1,0 +1,20 @@
+{
+  "project": "jesse",
+  "vepfs_team_roots": ["/ML-vePFS/novel_rd", "/manifoldai-infra-infra"],
+  "tos_team_uri": "tos://manifold-obs/novel_rd",
+  "tos_team_mounts": ["/manifold-obs/novel_rd", "/manifoldai-infra"],
+  "archive_roots": [
+    "ckpt",
+    "dataset",
+    "experiments/prismwam-depth-probe/phase6_adapter/checkpoints",
+    "experiments/prismwam-depth-probe/phase6_adapter/view_aug/checkpoints",
+    "experiments/prismwam-depth-probe/phase7_bridge/checkpoints"
+  ],
+  "rebuildable_archive_exclusions": ["dataset/LIBERO-plus/assets"],
+  "minimum_age_hours": 24,
+  "max_upload_gib": 32,
+  "max_minutes": 40,
+  "tosutil": "/usr/bin/tosutil",
+  "mlp": "/root/.volc/bin/mlp",
+  "evictions": []
+}
