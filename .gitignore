@@ -2,6 +2,9 @@
 /*
 !/.gitignore
 !/README.md
+!/configs/
+/configs/*
+!/configs/wan_robomaster_v2_10000.json
 !/download_openwam.sh
 !/tests/
 /tests/*

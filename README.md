@@ -1,6 +1,12 @@
 # Wan-RoboMaster
 
-Wan-RoboMaster uses arm and object masks and a timed 2D trajectory to condition a robot-video-pretrained Wan model. A separate frozen OpenWAM inverse dynamics model decodes the predicted external and wrist video latents into actions for LIBERO.
+Wan-RoboMaster V2 takes a current object mask, an untimed 2D gripper path and a terminal OPEN/CLOSE goal. A robot-video-pretrained Wan backbone predicts dual-view video. A fully trained action expert reads detached video K/V from a partially denoised prefix and predicts 16 control steps. The earlier V0 experiments use a separate frozen inverse dynamics model.
+
+## V2 training and evaluation
+
+The [10,000-update configuration](configs/wan_robomaster_v2_10000.json) uses eight GPUs and eight windows per device. Video FM and Action FM use the same windows, with separate optimizers. The [operation builder](tests/wan_v2_operations.py), [window sampler](tests/wan_v2_batch.py), [spatial conditioning](tests/wan_v2_spatial.py) and [action initialization](tests/wan_v2_action_init.py) implement the data and model contracts.
+
+On the project cluster, the [formal runner](tests/run_wan_v2_formal.sh) takes an experiment directory containing `candidate_config.json`, the prepared indices, sealed Val plans and preflight evidence. It runs the [release checks](tests/check_wan_v2_release.py) before starting [training](tests/train_wan_v2_spatial.py). The [evaluator](tests/wan_v2_assess.py) implements state-matched A/B/C comparisons and long rollouts. The [Tier 1 evaluator](tests/wan_v2_tier1.py) runs fixed-intent operations. Long rollouts use a simulator-provided object mask and a simulator-assisted operation switch.
 
 ## Experiment entry points
 

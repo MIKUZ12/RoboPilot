@@ -1,0 +1,67 @@
+{
+  "steps": 10000,
+  "seed": 173,
+  "world": 8,
+  "per_device": 8,
+  "accumulation": 1,
+  "global_batch_per_loss": 64,
+  "cf_per_rank": 3,
+  "expert_per_rank": 5,
+  "video_lr": {
+    "intent": 0.0001,
+    "lora": 3e-05
+  },
+  "action_lr": 0.0001,
+  "warmup": {
+    "video": 400,
+    "action": 1000
+  },
+  "weight_decay": 0.01,
+  "cosine_floor": 0.1,
+  "clip_each_side": 1.0,
+  "checkpoint_period": 2000,
+  "precision": "BF16 autocast",
+  "video_distributed": "DDP",
+  "action_distributed": "FSDP SHARD_GRAD_OP",
+  "active_action_parameters": 2563085319,
+  "archived_container_action_count": 2670967822,
+  "operation_sampling": {
+    "Pick": 0.4,
+    "Place": 0.3,
+    "Free Motion": 0.25,
+    "Recovery": 0.05
+  },
+  "data_index_sha256": "1c0d5a4ee96483339ee4d0d8a5e7f697d6c71628c572450e1820f5845d2f3815",
+  "policy_mask_if_no_tracker": "Perception-Oracle Mask",
+  "probe_steps": [
+    0,
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    10000
+  ],
+  "evaluation": {
+    "2000": [
+      "local"
+    ],
+    "4000": [
+      "tier1"
+    ],
+    "8000": [
+      "local",
+      "tier1",
+      "long"
+    ],
+    "10000": [
+      "local",
+      "tier1",
+      "long"
+    ]
+  },
+  "action_training_scope": "full_native_active_forward",
+  "excluded_inactive_action_parameters": 107882503,
+  "action_scope_user_confirmed": true,
+  "mlp_priority": 6
+}
