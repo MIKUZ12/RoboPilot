@@ -151,7 +151,8 @@ def video_fm(pred,target,time_weight,moving,near,valid):
     valid=valid.expand_as(raw).bool()
     n=valid.sum((1,2,3))
     if (n==0).any():raise ValueError('no valid future')
-    weights=raw*n[:,None,None,None]/(raw*valid).sum((1,2,3))[:,None,None,None]
+    raw=torch.where(valid,raw,0.)
+    weights=raw*n[:,None,None,None]/raw.sum((1,2,3))[:,None,None,None]
     err=(pred.float()-target.float()).square().mean(1)*time_weight.reshape(-1,4,1,1)
     loss=(weights*valid*err).sum()/valid.sum()
     def stat(mask):

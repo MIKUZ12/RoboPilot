@@ -10,6 +10,8 @@ On the project cluster, the [formal runner](tests/run_wan_v2_formal.sh) takes an
 
 ## Experiment entry points
 
+The [Canonical data pipeline](docs/canonical-data-pipeline.md) documents the Train-only processing from synchronized Expert and CF records through the V2.1 operation, Replay and sampling indices.
+
 | Component | Source |
 | --- | --- |
 | Canonical CF replay and synchronized geometry | [Fork reconstruction](tests/build_wan_robomaster_canonical.py), [geometry and masks](tests/wan_robomaster_geometry.py), [expert preparation](tests/prepare_wan_robomaster_expert.py) |

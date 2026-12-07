@@ -2,6 +2,9 @@
 /*
 !/.gitignore
 !/README.md
+!/docs/
+/docs/*
+!/docs/canonical-data-pipeline.md
 !/configs/
 /configs/*
 !/configs/wan_robomaster_v2_10000.json
