@@ -2,6 +2,10 @@
 
 Wan-RoboMaster V2 takes a current object mask, an untimed 2D gripper path and a terminal OPEN/CLOSE goal. A robot-video-pretrained Wan backbone predicts dual-view video. A fully trained action expert reads detached video K/V from a partially denoised prefix and predicts 16 control steps. The earlier V0 experiments use a separate frozen inverse dynamics model.
 
+## V2.1 full training
+
+The [V2.1 handover](docs/v2.1-handover.md) covers pinned code and model downloads, copying the sealed Train release, and reproducing or resuming the 8-GPU run.
+
 ## V2 training and evaluation
 
 The [10,000-update configuration](configs/wan_robomaster_v2_10000.json) uses eight GPUs and eight windows per device. Video FM and Action FM use the same windows, with separate optimizers. The [operation builder](tests/wan_v2_operations.py), [window sampler](tests/wan_v2_batch.py), [spatial conditioning](tests/wan_v2_spatial.py) and [action initialization](tests/wan_v2_action_init.py) implement the data and model contracts.

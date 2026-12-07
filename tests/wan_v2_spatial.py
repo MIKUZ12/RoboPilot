@@ -67,7 +67,7 @@ class IntentLayer(nn.Module):
             nn.init.normal_(p,std=.02)
         self.path=zero_proj();self.obj=zero_proj();self.grip=zero_proj();self.state=zero_proj()
 
-    def forward(self,h,encoded):
+    def forward(self,h,encoded,key_mask=None):
         tokens,obj,grip,state=encoded
         b=h.shape[0]
         if h.shape[1:]!=(160,3072):
@@ -77,7 +77,7 @@ class IntentLayer(nn.Module):
         query=(self.q(self.norm(ext))+pos).reshape(b,64,128)
         def heads(t):
             return t.reshape(b,-1,4,32).transpose(1,2)
-        values=F.scaled_dot_product_attention(heads(query),heads(self.k(tokens)),heads(self.v(tokens)))
+        values=F.scaled_dot_product_attention(heads(query),heads(self.k(tokens)),heads(self.v(tokens)),attn_mask=key_mask)
         delta=self.path(values.transpose(1,2).reshape(b,4,4,4,128))
         shared=self.state(state)[:,None,None,None]
         external=delta+self.obj(obj)[:,None]+shared

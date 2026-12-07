@@ -17,7 +17,7 @@ from open_wam.models.common.flow_supervision import reduce_slot_aligned_action_f
 from open_wam.models.common.flow_inference import build_action_flow_match_inference_scheduler
 from check_wan_v1_contract import video_artifact
 from wan_v2_network import build,encode
-from wan_v2_batch import Windows
+from wan_v2_event_batch import build_windows
 from wan_v2_spatial import sample_video,video_fm,Intent
 
 
@@ -102,6 +102,18 @@ def run(out):
     torch.cuda.set_device(rank);dev=torch.device('cuda',rank)
     dist.init_process_group('nccl',timeout=timedelta(minutes=45))
     torch.manual_seed(173);cfg,pipe,v,a=build(out,dev)
+    if rank==0 and plan.get('event_release'):
+        from hashlib import sha256
+        signatures={}
+        for name,module in [('video',v),('action',a)]:
+            proof=sha256()
+            for key,p in module.named_parameters():
+                proof.update(f'{key}:{tuple(p.shape)}:{p.dtype}'.encode())
+                proof.update(p.detach().reshape(-1)[:32].float().cpu().numpy().tobytes())
+            signatures[name]=proof.hexdigest()
+        signatures['seed']=173
+        signatures['formal_start_step']=0
+        (out/'initialization_signature.json').write_text(json.dumps(signatures,indent=2)+'\n')
     dv=DDP(v,device_ids=[rank],broadcast_buffers=False,find_unused_parameters=False,gradient_as_bucket_view=True)
     fa=FSDP(a,device_id=dev,use_orig_params=True,sharding_strategy=ShardingStrategy.SHARD_GRAD_OP,
             mixed_precision=MixedPrecision(param_dtype=torch.bfloat16,reduce_dtype=torch.float32,buffer_dtype=None))
@@ -110,7 +122,7 @@ def run(out):
     oa=torch.optim.AdamW(fa.parameters(),lr=1e-4,weight_decay=.01,fused=True)
     sv=torch.optim.lr_scheduler.LambdaLR(ov,lambda i:lr_scale(i+1,plan['warmup']['video'],steps))
     sa=torch.optim.lr_scheduler.LambdaLR(oa,lambda i:lr_scale(i+1,plan['warmup']['action'],steps))
-    samples=Windows(out)
+    samples=build_windows(out)
     root=out/'training'
     if rank==0:root.mkdir()
     dist.barrier()
@@ -147,7 +159,7 @@ def run(out):
             if step in probe_steps:
                 with torch.autocast('cuda',dtype=torch.bfloat16,cache_enabled=False):result=probe(dv,fa,cfg,pipe,samples,dev)
                 if rank==0:(root/f'probe_{step:04d}.json').write_text(json.dumps(result))
-            if step and step%plan['checkpoint_period']==0:checkpoint_at(root,step,dv,fa,ov,oa,sv,sa)
+            if step and (step%plan['checkpoint_period']==0 or step==steps):checkpoint_at(root,step,dv,fa,ov,oa,sv,sa)
     dist.destroy_process_group()
 
 if __name__=='__main__':

@@ -14,7 +14,7 @@ from vta_tracks_data import Tracks, SPLIT, OUT, cos
 from idm_book_policy import FrozenIDM
 
 PREVIOUS = ROOT / "experiments/vta-single-pair-j6jCC7bK"
-SINGLE = json.loads((PREVIOUS / "pair.json").read_text())
+PAIR_RECORD = ROOT / "data_provenance/vta-single-pair-j6jCC7bK/pair.json"
 
 def save(path, data):
     with path.open('x') as f:
@@ -71,6 +71,8 @@ def visualize(folder,pair,clips,uv):
     canvas.save(folder/f"trajectory_motion_{pair['context']}.jpg")
 
 def main(folder):
+    pair_record = PAIR_RECORD if PAIR_RECORD.is_file() else PREVIOUS / "pair.json"
+    single = json.loads(pair_record.read_text())
     db=Tracks();verify_split(db)
     val=json.loads((OUT/'panel.json').read_text())['pairs']
     for p in val: assert all(i in db.splits['val']['samples'] for i in p['ids'])
@@ -104,7 +106,7 @@ def main(folder):
             dist=r['separation_px']
             target=(65,35,15,48)[(n//10+n%10)%4]
             same=[x for x in picked if x['task']==r['task']]
-            return (not (n==0 and r['ids']==SINGLE['ids']),len(same),r['parent'] in parent_used,
+            return (not (n==0 and r['ids']==single['ids']),len(same),r['parent'] in parent_used,
                     sum((x['prefix_frames']//30)==(r['prefix_frames']//30) for x in same),
                     abs(dist-target),r['context'],r['ids'])
         r=min(candidates,key=priority); rows.remove(r)
@@ -123,7 +125,7 @@ def main(folder):
             rejected.append(dict(**r,reason='frozen A failed historical following rule'));continue
         picked.append(r);contexts_used.add(r['context']);parent_used.add(r['parent'])
         visualize(folder/'inputs',r,clips,uv)
-    assert picked[0]['ids']==SINGLE['ids'] and len(contexts_used)==32
+    assert picked[0]['ids']==single['ids'] and len(contexts_used)==32
     save(folder/'manifest.json',dict(train=picked,val=val,rejected=rejected,split=str(SPLIT),
         eligibility='Both current images and proprio equal; GT endpoint >=8px, action cosine <=0.5, both motions nontrivial, in image. Frozen A passes historical following rule.'))
     db.close()

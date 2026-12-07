@@ -22,16 +22,22 @@ from wan_v2_spatial import SpatialIntent
 
 
 class Video(nn.Module):
-    def __init__(self,core,blocks,text,mean,std):
+    def __init__(self,core,blocks,text,mean,std,*,lora=True):
         super().__init__()
         self.core=core
         self.blocks=nn.ModuleList(blocks)
         self.requires_grad_(False)
         self.register_buffer('text',text,persistent=False)
         self.intent=SpatialIntent(mean,std)
-        for block in self.blocks:
-            for key in ('to_q','to_v'):
-                setattr(block.attn1,key,LoRALinear(getattr(block.attn1,key)))
+        if lora:
+            for block in self.blocks:
+                for key in ('to_q','to_v'):
+                    setattr(block.attn1,key,LoRALinear(getattr(block.attn1,key)))
+
+    def _execute_block(self,*args):
+        if torch.is_grad_enabled():
+            return checkpoint(attention_block,*args,use_reentrant=False)
+        return attention_block(*args)
 
     def forward(self,anchor,z,t,condition,*,capture=False):
         if capture and torch.is_grad_enabled():raise ValueError('KV capture requires no_grad')
@@ -47,11 +53,8 @@ class Video(nn.Module):
             if encoded is not None and i%2==0:
                 h=self.intent.layers[i//2](h,encoded)
             args=(block,h,pre['timestep_proj'],pre['rotary_emb'],pre['text_hidden_states'],mask)
-            if torch.is_grad_enabled():
-                h,_,_=checkpoint(attention_block,*args,use_reentrant=False)
-            else:
-                h,k,v=attention_block(*args)
-                if capture:kv.append((k.detach(),v.detach()))
+            h,k,v=self._execute_block(*args)
+            if capture:kv.append((k.detach(),v.detach()))
         shift,scale=select_chunk_slices(self.core.scale_shift_table[None]+pre['temb'][:,:,None],2)
         tokens=self.core.proj_out((self.core.norm_out(h.float())*(1+scale)+shift).to(h))
         return unpatchify_video_sequence(self.core.patch_size,tokens,5,8,16,batch_size=b)[:,:,1:],tuple(kv)
@@ -66,6 +69,11 @@ class Action(nn.Module):
         self.proprio=proprio
         self.requires_grad_(True)
 
+    def _execute_block(self,*args):
+        if torch.is_grad_enabled():
+            return checkpoint(attention_block,*args,use_reentrant=False)
+        return attention_block(*args)
+
     def forward(self,a,t,proprio,kv):
         b=len(a)
         if len(kv)!=30 or proprio.shape!=(b,8):raise ValueError('action context')
@@ -77,8 +85,7 @@ class Action(nn.Module):
         h=pre.tokens
         for block,pair in zip(self.blocks,kv,strict=True):
             args=(block,h,pre.t_mod,pre.freqs[:,:,None],pre.context,None,pair)
-            if torch.is_grad_enabled():h,_,_=checkpoint(attention_block,*args,use_reentrant=False)
-            else:h,_,_=attention_block(*args)
+            h,_,_=self._execute_block(*args)
         return self.expert.post_dit(h,pre)
 
 

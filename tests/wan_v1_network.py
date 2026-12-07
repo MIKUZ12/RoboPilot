@@ -104,7 +104,7 @@ class SpatialInputs(nn.Module):
         return F.pad(future,(0,0,32,0))
 
 
-def attention_block(block,hidden,temb,rope,text,mask=None,visual_kv=None):
+def attention_block(block,hidden,temb,rope,text,mask=None,visual_kv=None,text_mask=None):
     a = _prepare_self_attention_inputs_native(block,hidden,temb=temb,rotary_emb=rope)
     key,value = a["key"],a["value"]
     if visual_kv is not None:
@@ -115,6 +115,7 @@ def attention_block(block,hidden,temb,rope,text,mask=None,visual_kv=None):
     attended = F.scaled_dot_product_attention(a["query"],key,value,attn_mask=mask,dropout_p=0.)
     mixed = block.attn1.to_out[1](block.attn1.to_out[0](attended.transpose(1,2).flatten(2,3)))
     h = _apply_post_attention_native(block,hidden,mixed_attn_output=mixed,encoder_hidden_states=text,
+                 cross_attention_mask=text_mask,
                  **{k:a[k] for k in ("gate_msa","c_shift_msa","c_scale_msa","c_gate_msa")})
     return h,a["key"],a["value"]
 

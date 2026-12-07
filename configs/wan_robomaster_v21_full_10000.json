@@ -1,0 +1,82 @@
+{
+  "seed": 173,
+  "world_size": 8,
+  "updates": 10000,
+  "checkpoint_steps": [
+    5000,
+    10000
+  ],
+  "manifest": "experiments/v21-final-replay-labels-lXYU4juI/dataset_manifest.json",
+  "sqlite_sha256": "53856f8c35c232c2de37da7ccd3a2c9db4266b7b52572df5f7a76dacff121131",
+  "robot_pretrained": "ckpt/OpenWAM-Pretraining/model_state.pt",
+  "robot_pretrained_sha256": "3116958037211db705c16dc6aac1b28af60a8efba315605b19758399dea40c17",
+  "architecture_descriptor": "ckpt/OpenWAM-IDM-Mixed-CF64k/resolved_config.yaml",
+  "proprio_stats": "experiments/wan-robomaster-v2-spatial-afFeFhXm/operation_stats.json",
+  "optimizer": {
+    "name": "fused AdamW",
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "floor": 0.1,
+    "video_warmup": 400,
+    "action_warmup": 1000,
+    "lr": {
+      "video_backbone": 1e-05,
+      "video_spatial": 0.0001,
+      "video_mode": 0.0001,
+      "action_expert": 0.0001,
+      "action_direct": 0.0001
+    }
+  },
+  "parallel": {
+    "video": "FULL_SHARD",
+    "action": "FULL_SHARD",
+    "unit": "native Transformer block",
+    "use_orig_params": true,
+    "activation_checkpoint": "non-reentrant per block",
+    "parameter_compute": "BF16",
+    "master_parameter": "FP32",
+    "gradient_reduction": "FP32",
+    "action_kv": "wrapped Video prefix with no_grad; detached; sigma=0.6818182"
+  },
+  "replay_routes": true,
+  "list_source_base": [
+    54,
+    8,
+    2
+  ],
+  "list_route_base": [
+    56,
+    8
+  ],
+  "list_length_base": [
+    56,
+    3,
+    3,
+    2
+  ],
+  "variant": "v21",
+  "global_batch": 128,
+  "per_rank_microbatch": 16,
+  "accumulation": 1,
+  "quota": {
+    "source": [
+      108,
+      16,
+      4
+    ],
+    "scheduled_intent": [
+      112,
+      16
+    ],
+    "model_intent": [
+      112,
+      16
+    ],
+    "length": [
+      112,
+      6,
+      6,
+      4
+    ]
+  }
+}

@@ -51,6 +51,10 @@ def sketch(uv,seed,blocked):
 
 class Windows:
     def __init__(self,out):
+        config = Path(out) / 'candidate_config.json'
+        self.cf_per_rank = json.loads(config.read_text()).get('cf_per_rank', 3) if config.is_file() else 3
+        if not 0 <= self.cf_per_rank <= 8:
+            raise ValueError('cf_per_rank must be between 0 and the eight-window batch size')
         self.rows=json.loads(INDEX.read_text())['records']
         self.pool=defaultdict(list);self.cams={}
         for line in (Path(out)/'train_operations.jsonl').read_text().splitlines():
@@ -71,7 +75,7 @@ class Windows:
         rng=np.random.default_rng([173,step,rank])
         entries=[]
         for i in range(8):
-            src='cf' if i<3 else 'expert'
+            src='cf' if i<self.cf_per_rank else 'expert'
             typ=rng.choice(TYPES,p=QUOTA)
             pool=self.pool[src,typ];op=pool[int(rng.integers(len(pool)))]
             seed=[173,step//64,op['row'],op['start']]

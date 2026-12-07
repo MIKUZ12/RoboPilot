@@ -80,6 +80,9 @@ class Schedule:
 
     def draw(self,rng,world,short,*,replay_quota=4,step=0,replay_routes=False):
         slots=batch_slots(world,short,replay_quota,step=step,replay_routes=replay_routes)
+        return self.draw_slots(rng,slots)
+
+    def draw_slots(self,rng,slots):
         taken_parent,taken_forks=set(),set()
         result=[]
         # Select restricted pools first so feasibility does not depend on prior broad expert draws.
@@ -109,7 +112,8 @@ class Schedule:
             variant="light_1_2px" if route=="PATH" and src=="expert" and oid in self.light and rng.random()<.15 else "raw"
             result.append(dict(rank=rank,source=src,route=route,length=n,row=r,t=t,operation=oid,mode=mode,pool=pool,
                                granularity=granularity,operation_steps=motion_length,variant=variant))
-        assert len(taken_parent)==len(result)==64 and len(taken_forks)==8
+        assert len(taken_parent)==len(result)==len(slots)
+        assert len(taken_forks)==sum(src=="cf" for _,src,_,_ in slots)
         return sorted(result,key=lambda x:x["rank"])
 
 
