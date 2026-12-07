@@ -148,8 +148,24 @@ def restore(path, cfg, models, optimizers, schedulers):
     return metadata["step"]
 
 
-def gradient_versions(module):
-    return [(id(g), g._version) if (g := p.grad) is not None else None for p in module.parameters()]
+@torch.no_grad()
+def gradient_snapshot(module):
+    return {name: (grad.detach().to(device="cpu", copy=True) if (grad := p.grad) is not None else None)
+            for name, p in module.named_parameters()}
+
+
+@torch.no_grad()
+def check_gradients(module, snapshot, phase):
+    changed = []
+    for name, p in module.named_parameters():
+        before, after = snapshot[name], p.grad
+        if before is None and after is None:
+            continue
+        if (before is None or after is None or before.shape != after.shape
+                or before.dtype != after.dtype or not torch.equal(before, after.detach().cpu())):
+            changed.append(name)
+    if changed:
+        raise ValueError(f"{phase} changed {len(changed)} gradient shards: {changed[:8]}")
 
 
 @torch.no_grad()
@@ -209,7 +225,7 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                                for r in choices]
                     local_valid = sum(r["length"] for r in choices)
                     scale = cfg["world_size"] * local_valid / total_valid
-                    before_action = gradient_versions(da) if audit else None
+                    before_action = gradient_snapshot(da) if audit else None
                     with torch.autocast("cuda",dtype=torch.bfloat16,cache_enabled=False):
                         intent = build_intent(samples,asset,device)
                         anchor,sup,encoded = encode_batch(samples,native,pipe,device)
@@ -220,24 +236,43 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                     after_video = memory()
                     lv_value = float(lv.detach())
                     del flow,lv,noisy,target
-                    if audit and gradient_versions(da) != before_action:
-                        raise ValueError("Video FM touched Action gradients")
-                    before_video = gradient_versions(dv) if audit else None
+                    if audit:
+                        begin = time.monotonic()
+                        check_gradients(da, before_action, "Video FM on Action")
+                        del before_action
+                        # FSDP resharding creates new Tensor views of the same gradient storage.
+                        before_video = gradient_snapshot(dv)
+                        previous_views = [id(p.grad) for p in dv.parameters()]
+                        diagnostics += time.monotonic()-begin
                     with torch.autocast("cuda",dtype=torch.bfloat16,cache_enabled=False):
                         with torch.no_grad():
                             cache = generate_prefix(dv,anchor,torch.randn_like(sup.video),intent)
                         if len(cache) != 30 or any(x.requires_grad or x.grad_fn is not None for p in cache for x in p):
                             raise ValueError("invalid detached 30-layer prefix cache")
                         after_prefix = memory()
+                        replaced_views = None
+                        if audit:
+                            torch.cuda.synchronize()
+                            begin = time.monotonic()
+                            replaced_views = sum(id(p.grad) != previous for p, previous in
+                                                 zip(dv.parameters(), previous_views, strict=True))
+                            check_gradients(dv, before_video, "no-grad Video prefix on Video")
+                            diagnostics += time.monotonic()-begin
                         art,noisy,target = make_action_fm(sup,native)
                         flow = da(noisy,art.slot_timesteps,intent.state,cache,intent)
                         la = action_loss(flow,target,art.slot_timesteps,art.scheduler,sup)
                     (la*scale).backward()
-                    if audit and (gradient_versions(dv) != before_video or any(p.grad is not None for p in frozen)):
-                        raise ValueError("Action FM touched Video or frozen gradients")
+                    if audit:
+                        torch.cuda.synchronize()
+                        begin = time.monotonic()
+                        check_gradients(dv, before_video, "Action FM on Video")
+                        del before_video
+                        if any(p.grad is not None for p in frozen):
+                            raise ValueError("Frozen parameter received a gradient")
+                        diagnostics += time.monotonic()-begin
                     measures.append(dict(video=lv_value,action=float(la.detach()),valid_actions=local_valid,
                         valid_video=int(region["valid_count"]),encoded=encoded,video_memory=after_video,
-                        prefix_memory=after_prefix,action_memory=memory(),
+                        prefix_memory=after_prefix,action_memory=memory(),fsdp_grad_views_replaced=replaced_views,
                         region={k:[float(x) for x in val] if isinstance(val,tuple) else float(val)
                                 for k,val in region.items()}))
                     del flow,la,cache,sup,art,noisy,target,intent,anchor,samples
