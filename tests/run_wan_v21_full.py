@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import random
+import shutil
 import time
 
 import torch
@@ -22,7 +23,7 @@ from v21_final_sample import Schedule, batch_slots
 from v21_inherit_intent_index import InheritedWindows
 from wan_v21_final_batch import build_intent, encode_batch, make_action_fm, make_video_fm
 from wan_v21_full_init import NativeBlock, build
-from wan_v21_model import generate_prefix
+from wan_v21_model import generate_prefix, prepare_heatmap
 from wan_v2_event_contract import action_loss, video_loss
 
 
@@ -95,7 +96,8 @@ def wrap(module, device):
 
 def optimizer_and_scheduler(groups, cfg, side):
     settings = cfg["optimizer"]
-    optimizer = torch.optim.AdamW([dict(params=p, name=name, lr=settings["lr"][name])
+    optimizer = torch.optim.AdamW([dict(params=p, name=name,
+                                        lr=settings["lr"]["video_spatial" if name == "video_heatmap" else name])
                                    for name,p in groups.items()],
                                   weight_decay=settings["weight_decay"], fused=True)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda i: lr_scale(
@@ -179,19 +181,30 @@ def memory():
                 peak_reserved_gib=torch.cuda.max_memory_reserved()/2**30)
 
 
-def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
+def trim_text_cache(cache, limit=32):
+    while len(cache) > limit:
+        del cache[next(iter(cache))]
+
+
+def run(cfg, index, root, limit, smoke, resume, startup_audit_updates, recovery_every=0):
     rank = int(os.environ["RANK"])
     device = torch.device("cuda", int(os.environ["LOCAL_RANK"]))
     torch.cuda.set_device(device)
-    dist.init_process_group("nccl", timeout=timedelta(minutes=45))
+    dist.init_process_group("nccl", device_id=device, timeout=timedelta(minutes=45))
     if dist.get_world_size() != cfg["world_size"]:
         raise ValueError("wrong distributed world size")
     if rank == 0:
         root.mkdir(parents=True)
+        if recovery_every:
+            (root/"recovery").mkdir()
         (root/"resolved_config.json").write_text(json.dumps(cfg, indent=2)+"\n")
     dist.barrier()
     native, pipe, video, action, vg, ag = build(cfg, device)
     asset = pipe.visual_tower.frontend.reference_assets
+    heatmap_settings = cfg.get("video_heatmap_spatial")
+    if rank == 0 and heatmap_settings is not None:
+        (root/"parameter_groups.json").write_text(json.dumps(
+            {k:sum(p.numel() for p in v) for k,v in (vg|ag).items()},indent=2)+"\n")
     dv, da = wrap(video, device), wrap(action, device)
     models = (dv,da)
     ov, sv = optimizer_and_scheduler(vg,cfg,"video")
@@ -218,6 +231,7 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                     optimizer.zero_grad(set_to_none=True)
                 mb = cfg["per_rank_microbatch"]
                 measures = []
+                heatmap_timing = []
                 for j in range(cfg["accumulation"]):
                     choices = local[j*mb:(j+1)*mb]
                     torch.manual_seed(cfg["seed"] + 1000*i + 10*rank + j)
@@ -228,9 +242,22 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                     before_action = gradient_snapshot(da) if audit else None
                     with torch.autocast("cuda",dtype=torch.bfloat16,cache_enabled=False):
                         intent = build_intent(samples,asset,device)
+                        video_inputs = {}
+                        if heatmap_settings is not None:
+                            if audit:
+                                raster_start = torch.cuda.Event(enable_timing=True)
+                                raster_end = torch.cuda.Event(enable_timing=True)
+                                raster_start.record()
+                            video_inputs["heatmap"] = prepare_heatmap(intent, heatmap_settings["sigma_px"])
+                            if audit:
+                                raster_end.record()
+                                heatmap_timing.append((raster_start, raster_end))
+                        # Native cache keys include all prompts in the entire minibatch.
+                        # Bound retained embeddings during long mixed-SUBTASK training.
+                        trim_text_cache(asset.text_embedding_cache)
                         anchor,sup,encoded = encode_batch(samples,native,pipe,device)
                         t,noisy,target,weight = make_video_fm(sup,native)
-                        flow,_ = dv(anchor,noisy,t,intent)
+                        flow,_ = dv(anchor,noisy,t,intent,**video_inputs)
                         lv,region = video_loss(flow,target,weight,sup)
                     (lv*scale).backward()
                     after_video = memory()
@@ -246,7 +273,7 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                         diagnostics += time.monotonic()-begin
                     with torch.autocast("cuda",dtype=torch.bfloat16,cache_enabled=False):
                         with torch.no_grad():
-                            cache = generate_prefix(dv,anchor,torch.randn_like(sup.video),intent)
+                            cache = generate_prefix(dv,anchor,torch.randn_like(sup.video),intent,**video_inputs)
                         if len(cache) != 30 or any(x.requires_grad or x.grad_fn is not None for p in cache for x in p):
                             raise ValueError("invalid detached 30-layer prefix cache")
                         after_prefix = memory()
@@ -320,12 +347,23 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                 print(json.dumps(dict(step=i+1,microbatches=measures,grad=grad,lr=lrs,memory=memory(),
                     seconds=seconds,training_seconds=training_seconds,diagnostic_seconds=diagnostics,
                     local_samples_per_sec=len(local)/training_seconds,windows=local,
+                    text_cache_entries=len(asset.text_embedding_cache),
+                    heatmap_prepare_ms=sum(a.elapsed_time(b) for a,b in heatmap_timing) if heatmap_timing else None,
                     state_entries=[len(opt.state) for opt in optimizers],changed_samples=changed,
                     startup_audit=audit,frozen_samples_match=frozen_matches,
                     gradient_isolation_passed=True if audit else None,
                     global_exposure=(i+1)*cfg["global_batch"])),file=log)
                 if i+1 in cfg["checkpoint_steps"] or (smoke and i+1 == limit):
                     save(root,i+1,cfg,models,optimizers,schedulers,rank)
+                elif recovery_every and (i+1) % recovery_every == 0:
+                    recovery = root/"recovery"
+                    save(recovery,i+1,cfg,models,optimizers,schedulers,rank)
+                    if rank == 0:
+                        newest = recovery/f"step_{i+1:05d}"
+                        for previous in recovery.glob("step_[0-9][0-9][0-9][0-9][0-9]"):
+                            if previous != newest and (previous/"progress.json").is_file():
+                                shutil.rmtree(previous)
+                    dist.barrier()
     finally:
         loader.close()
         dist.destroy_process_group()
@@ -340,6 +378,7 @@ if __name__ == "__main__":
     parser.add_argument("--smoke",action="store_true")
     parser.add_argument("--startup-audit-updates",type=int,default=0)
     parser.add_argument("--resume",type=Path)
+    parser.add_argument("--recovery-every",type=int,default=0)
     args=parser.parse_args()
     cfg=json.loads(args.config.read_text())
     index=verify_index(cfg)
@@ -351,4 +390,6 @@ if __name__ == "__main__":
         limit = cfg["updates"] if args.updates is None else args.updates
         if not 0 < limit <= cfg["updates"]:
             parser.error("updates outside resolved budget")
-        run(cfg,index,args.output,limit,args.smoke,args.resume,args.startup_audit_updates)
+        if args.recovery_every < 0:
+            parser.error("--recovery-every must be nonnegative")
+        run(cfg,index,args.output,limit,args.smoke,args.resume,args.startup_audit_updates,args.recovery_every)

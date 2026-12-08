@@ -16,6 +16,7 @@ from open_wam.pipelines import build_variant_pipeline_from_config
 from wan_v1_network import LoRALinear, VIDEO_CORE, attention_block
 from wan_v2_action_init import initialize
 from wan_v21_model import ComposableAction, ComposableVideo
+from wan_v21_heatmap import HeatmapSpatialResidual
 
 
 class NativeBlock(nn.Module):
@@ -48,7 +49,8 @@ def parameter_groups(video, action):
     video_groups, action_groups = defaultdict(list), defaultdict(list)
     for name, p in video.named_parameters():
         if p.requires_grad:
-            group = ("video_mode" if name.startswith("operation.") else
+            group = ("video_heatmap" if name.startswith("heatmap_spatial.") else
+                     "video_mode" if name.startswith("operation.") else
                      "video_spatial" if name.startswith("intent.") else "video_backbone")
             video_groups[group].append(p)
     for name, p in action.named_parameters():
@@ -128,12 +130,22 @@ def build(settings, device, evidence=None):
     composable = settings["variant"] == "v21"
     video.add_adapters(composable)
     action.add_adapters(composable, subtask=composable)
+    heatmap_settings = settings.get("video_heatmap_spatial")
+    if heatmap_settings is not None:
+        if not composable:
+            raise ValueError("V2.1+ requires the full V2.1 model")
+        # Shared modules are already initialized; the Heatmap owns a separate CPU RNG stream.
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(heatmap_settings["init_seed"])
+            video.heatmap_spatial = HeatmapSpatialResidual(heatmap_settings["sigma_px"])
     vg, ag = parameter_groups(video, action)
     counts = {k: numel(v) for k,v in (vg | ag).items()}
     required = dict(video_backbone=4_999_787_712, video_spatial=30_360_832,
                     action_expert=2_563_085_319)
     if composable:
         required.update(video_mode=5_944_832, action_direct=9_039_232)
+    if heatmap_settings is not None:
+        required["video_heatmap"] = 5_950_592
     if counts != required:
         raise ValueError(f"unexpected active counts {counts} vs {required}")
     if any(isinstance(module, LoRALinear) for root in (video, action) for module in root.modules()):

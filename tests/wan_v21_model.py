@@ -17,6 +17,7 @@ from open_wam.models.visual_tower.shared_transformer_layout import select_chunk_
 from open_wam.pipelines import build_variant_pipeline_from_config
 from wan_v1_network import MIXED, PRE, VIDEO_CORE
 from wan_v2_network import Action, Video
+from wan_v21_heatmap import HeatmapInputs, pack_heatmaps, rasterize
 from wan_v2_spatial import Intent, mlp, sample_video, zero_proj
 
 MODES = ('MOVE_OPEN', 'GRASP', 'MOVE_CLOSED', 'RELEASE')
@@ -187,11 +188,24 @@ class IntentAttention(nn.Module):
         return torch.where(valid[:, None, None], h + delta, h)
 
 
+def prepare_heatmap(condition, sigma_px):
+    if isinstance(condition, RoutedIntent):
+        path_rows, _ = condition.route_rows()
+    else:
+        path_rows = torch.arange(len(condition.state), device=condition.state.device)
+    if len(condition.path) != len(path_rows):
+        raise ValueError("only explicit PATH rows can populate Heatmap")
+    if not len(path_rows):
+        return HeatmapInputs(path_rows, condition.path.new_empty((0,16,48)))
+    return HeatmapInputs(path_rows, pack_heatmaps(rasterize(condition.path, sigma_px)))
+
+
 class ComposableVideo(Video):
     def add_adapters(self, enabled=True):
+        self.heatmap_spatial = None
         self.operation = VideoMode().to(self.intent.mean.device) if enabled else None
 
-    def forward(self, anchor, z, t, condition, *, capture=False):
+    def forward(self, anchor, z, t, condition, *, capture=False, heatmap=None):
         if self.operation is None or condition is None:
             return super().forward(anchor, z, t, condition, capture=capture)
         if capture and torch.is_grad_enabled():
@@ -210,10 +224,21 @@ class ComposableVideo(Video):
         h, kv = pre['hidden_states'], []
         encoded,key_mask = routed_spatial(self.intent,condition) if routed else (self.intent(condition),None)
         mode = self.operation.embedding(condition.operation_mode)
+        heat_features = None
+        if self.heatmap_spatial is not None:
+            if heatmap is None:
+                heatmap = prepare_heatmap(condition, self.heatmap_spatial.sigma_px)
+            if (len(heatmap.path_rows) != len(condition.path)
+                    or (routed and bool(condition.is_subtask[heatmap.path_rows].any()))):
+                raise ValueError("Heatmap rows must belong to the explicit PATH route")
+            if len(heatmap.path_rows):
+                heat_features = self.heatmap_spatial.encoder(heatmap.patches)
         for i, block in enumerate(self.blocks):
             if i % 2 == 0:
                 h = self.intent.layers[i // 2](h, encoded,key_mask)
                 h = self.operation.inject(h, mode, condition.mode_valid, i // 2)
+                if heat_features is not None:
+                    h = self.heatmap_spatial.inject(h, heat_features, heatmap.path_rows, i // 2)
             args = (block, h, pre['timestep_proj'], pre['rotary_emb'], pre['text_hidden_states'], mask,None,text_mask)
             h,k,v=self._execute_block(*args)
             if capture:
@@ -362,8 +387,8 @@ def swap_future_kv(base, donor=None):
                        for x, y in zip(a, b, strict=True)) for a, b in zip(base, donor, strict=True))
 
 
-def generate_prefix(video, anchor, noise, video_intent):
-    return sample_video(lambda z, t, capture: video(anchor, z, t, video_intent, capture=capture),
+def generate_prefix(video, anchor, noise, video_intent, **video_inputs):
+    return sample_video(lambda z, t, capture: video(anchor, z, t, video_intent, capture=capture, **video_inputs),
                         noise, prefix_only=True)[1]
 
 
