@@ -199,6 +199,14 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates, recovery_
         (root/"resolved_config.json").write_text(json.dumps(cfg, indent=2)+"\n")
     dist.barrier()
     native, pipe, video, action, vg, ag = build(cfg, device)
+    direct_intent = cfg.get("action_direct_intent", True)
+    if not direct_intent and (cfg["variant"] != "v21" or video.operation is None
+                              or action.direct is not None or action.direct_layers is not None
+                              or "action_direct" in ag):
+        raise ValueError("NoDirect must keep V2.1 Video Mode and remove only Action Direct Intent")
+    if rank == 0:
+        counts = {k: sum(p.numel() for p in v) for k, v in (vg | ag).items()}
+        (root/"initial_parameter_groups.json").write_text(json.dumps(counts,indent=2)+"\n")
     asset = pipe.visual_tower.frontend.reference_assets
     dv, da = wrap(video, device), wrap(action, device)
     models = (dv,da)
@@ -270,7 +278,8 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates, recovery_
                             check_gradients(dv, before_video, "no-grad Video prefix on Video")
                             diagnostics += time.monotonic()-begin
                         art,noisy,target = make_action_fm(sup,native)
-                        flow = da(noisy,art.slot_timesteps,intent.state,cache,intent)
+                        args = (noisy, art.slot_timesteps, intent.state, cache)
+                        flow = da(*args, intent) if direct_intent else da(*args)
                         la = action_loss(flow,target,art.slot_timesteps,art.scheduler,sup)
                     (la*scale).backward()
                     if audit:

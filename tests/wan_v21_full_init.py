@@ -126,14 +126,17 @@ def build(settings, device, evidence=None):
         if name.split(".")[0] in (*VIDEO_CORE, "norm_out"):
             p.requires_grad_(True)
     composable = settings["variant"] == "v21"
+    direct_intent = composable and settings.get("action_direct_intent", True)
     video.add_adapters(composable)
-    action.add_adapters(composable, subtask=composable)
+    action.add_adapters(direct_intent, subtask=direct_intent)
     vg, ag = parameter_groups(video, action)
     counts = {k: numel(v) for k,v in (vg | ag).items()}
     required = dict(video_backbone=4_999_787_712, video_spatial=30_360_832,
                     action_expert=2_563_085_319)
     if composable:
-        required.update(video_mode=5_944_832, action_direct=9_039_232)
+        required.update(video_mode=5_944_832)
+    if direct_intent:
+        required.update(action_direct=9_039_232)
     if counts != required:
         raise ValueError(f"unexpected active counts {counts} vs {required}")
     if any(isinstance(module, LoRALinear) for root in (video, action) for module in root.modules()):
