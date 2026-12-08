@@ -309,7 +309,10 @@ def worker(job):
 def plan(db,root,pilot,existing):
     cf_groups=defaultdict(list)
     contexts={r['context_id']:r for r in map(json.loads,(db.cf/'contexts.jsonl').open())}
-    previous=json.loads((ROOT/'experiments/b1-mixed-xhjWiqIK/manifest.json').read_text())['train']
+    accepted_train = ROOT/'data_provenance/b1-mixed-xhjWiqIK/manifest.json'
+    if not accepted_train.is_file():
+        accepted_train = ROOT/'experiments/b1-mixed-xhjWiqIK/manifest.json'
+    previous=json.loads(accepted_train.read_text())['train']
     for ep in sorted(db.splits['train']['samples']):
         r=db.samples[ep]
         assert r['context_id'] in db.splits['train']['contexts']

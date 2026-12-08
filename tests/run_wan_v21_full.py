@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import random
+import shutil
 import time
 
 import torch
@@ -179,15 +180,22 @@ def memory():
                 peak_reserved_gib=torch.cuda.max_memory_reserved()/2**30)
 
 
-def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
+def trim_text_cache(cache, limit=32):
+    while len(cache) > limit:
+        del cache[next(iter(cache))]
+
+
+def run(cfg, index, root, limit, smoke, resume, startup_audit_updates, recovery_every=0):
     rank = int(os.environ["RANK"])
     device = torch.device("cuda", int(os.environ["LOCAL_RANK"]))
     torch.cuda.set_device(device)
-    dist.init_process_group("nccl", timeout=timedelta(minutes=45))
+    dist.init_process_group("nccl", device_id=device, timeout=timedelta(minutes=45))
     if dist.get_world_size() != cfg["world_size"]:
         raise ValueError("wrong distributed world size")
     if rank == 0:
         root.mkdir(parents=True)
+        if recovery_every:
+            (root/"recovery").mkdir()
         (root/"resolved_config.json").write_text(json.dumps(cfg, indent=2)+"\n")
     dist.barrier()
     native, pipe, video, action, vg, ag = build(cfg, device)
@@ -228,6 +236,9 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                     before_action = gradient_snapshot(da) if audit else None
                     with torch.autocast("cuda",dtype=torch.bfloat16,cache_enabled=False):
                         intent = build_intent(samples,asset,device)
+                        # Native cache keys include all prompts in the entire minibatch.
+                        # Bound retained embeddings during long mixed-SUBTASK training.
+                        trim_text_cache(asset.text_embedding_cache)
                         anchor,sup,encoded = encode_batch(samples,native,pipe,device)
                         t,noisy,target,weight = make_video_fm(sup,native)
                         flow,_ = dv(anchor,noisy,t,intent)
@@ -320,12 +331,22 @@ def run(cfg, index, root, limit, smoke, resume, startup_audit_updates):
                 print(json.dumps(dict(step=i+1,microbatches=measures,grad=grad,lr=lrs,memory=memory(),
                     seconds=seconds,training_seconds=training_seconds,diagnostic_seconds=diagnostics,
                     local_samples_per_sec=len(local)/training_seconds,windows=local,
+                    text_cache_entries=len(asset.text_embedding_cache),
                     state_entries=[len(opt.state) for opt in optimizers],changed_samples=changed,
                     startup_audit=audit,frozen_samples_match=frozen_matches,
                     gradient_isolation_passed=True if audit else None,
                     global_exposure=(i+1)*cfg["global_batch"])),file=log)
                 if i+1 in cfg["checkpoint_steps"] or (smoke and i+1 == limit):
                     save(root,i+1,cfg,models,optimizers,schedulers,rank)
+                elif recovery_every and (i+1) % recovery_every == 0:
+                    recovery = root/"recovery"
+                    save(recovery,i+1,cfg,models,optimizers,schedulers,rank)
+                    if rank == 0:
+                        newest = recovery/f"step_{i+1:05d}"
+                        for previous in recovery.glob("step_[0-9][0-9][0-9][0-9][0-9]"):
+                            if previous != newest and (previous/"progress.json").is_file():
+                                shutil.rmtree(previous)
+                    dist.barrier()
     finally:
         loader.close()
         dist.destroy_process_group()
@@ -340,6 +361,7 @@ if __name__ == "__main__":
     parser.add_argument("--smoke",action="store_true")
     parser.add_argument("--startup-audit-updates",type=int,default=0)
     parser.add_argument("--resume",type=Path)
+    parser.add_argument("--recovery-every",type=int,default=0)
     args=parser.parse_args()
     cfg=json.loads(args.config.read_text())
     index=verify_index(cfg)
@@ -351,4 +373,6 @@ if __name__ == "__main__":
         limit = cfg["updates"] if args.updates is None else args.updates
         if not 0 < limit <= cfg["updates"]:
             parser.error("updates outside resolved budget")
-        run(cfg,index,args.output,limit,args.smoke,args.resume,args.startup_audit_updates)
+        if args.recovery_every < 0:
+            parser.error("--recovery-every must be nonnegative")
+        run(cfg,index,args.output,limit,args.smoke,args.resume,args.startup_audit_updates,args.recovery_every)

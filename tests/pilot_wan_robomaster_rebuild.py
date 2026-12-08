@@ -84,7 +84,10 @@ def metadata(db):
     contexts={r['context_id']:r for r in map(json.loads,(db.cf/'contexts.jsonl').open())}
     rows={e:db.samples[e] for e in db.splits['train']['samples']}
     groups=[]
-    prior=json.loads((ROOT/'experiments/b1-mixed-xhjWiqIK/manifest.json').read_text())['train']
+    accepted_train = ROOT/'data_provenance/b1-mixed-xhjWiqIK/manifest.json'
+    if not accepted_train.is_file():
+        accepted_train = ROOT/'experiments/b1-mixed-xhjWiqIK/manifest.json'
+    prior=json.loads(accepted_train.read_text())['train']
     for task,ep in STARTS.items():
         start=rows[ep]
         ctx=start['context_id']
