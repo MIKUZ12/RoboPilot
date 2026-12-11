@@ -1,0 +1,1390 @@
+{
+  "experiment": "RoboPilot Experiment 0",
+  "model_intervention": {
+    "Steer-S1-Pretrain-drawer": {
+      "bypass": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0
+      },
+      "repeat": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0
+      },
+      "sfmi": {
+        "action_rms": 0.0036012395285069942,
+        "action_max_abs": 0.03125,
+        "latent_future_rms": 0.009662025608122349,
+        "latent_prefix_max_abs": 0.0
+      },
+      "zero": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0
+      }
+    },
+    "Steer-S1-RoboDojo-drawer": {
+      "bypass": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      },
+      "cache_guard_active": {
+        "action_rms": 0.008264608681201935,
+        "action_max_abs": 0.05078125,
+        "latent_future_rms": 0.019631128758192062,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.32377929892390966,
+        "tcp_peak_cm": 0.8169218897819519,
+        "tcp_final_cm": [
+          0.44973087310791016,
+          0.1779024749994278
+        ],
+        "gripper_mae": 0.00079345703125,
+        "gripper_binary_flips": 0
+      },
+      "cache_off_latent": {
+        "action_rms": 0.07611976563930511,
+        "action_max_abs": 0.298828125,
+        "latent_future_rms": 0.1551603078842163,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 4.0749769657850266,
+        "tcp_peak_cm": 9.486973285675049,
+        "tcp_final_cm": [
+          4.54224157333374,
+          0.2016380876302719
+        ],
+        "gripper_mae": 0.00439453125,
+        "gripper_binary_flips": 0
+      },
+      "k_030": {
+        "action_rms": 0.06874784827232361,
+        "action_max_abs": 0.38671875,
+        "latent_future_rms": 0.14908747375011444,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 2.8374135494232178,
+        "tcp_peak_cm": 6.5019309520721436,
+        "tcp_final_cm": [
+          6.3249359130859375,
+          0.20163573324680328
+        ],
+        "gripper_mae": 0.0045166015625,
+        "gripper_binary_flips": 0
+      },
+      "kv_010": {
+        "action_rms": 0.014205235987901688,
+        "action_max_abs": 0.068359375,
+        "latent_future_rms": 0.040955640375614166,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 1.4414112083613873,
+        "tcp_peak_cm": 2.8550731018185616,
+        "tcp_final_cm": [
+          2.765087127685547,
+          0.0
+        ],
+        "gripper_mae": 0.001495361328125,
+        "gripper_binary_flips": 0
+      },
+      "kv_030": {
+        "action_rms": 0.08732527494430542,
+        "action_max_abs": 0.46875,
+        "latent_future_rms": 0.21153421700000763,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 3.922862932085991,
+        "tcp_peak_cm": 8.637046813964844,
+        "tcp_final_cm": [
+          8.447304725646973,
+          0.2569791078567505
+        ],
+        "gripper_mae": 0.004974365234375,
+        "gripper_binary_flips": 0
+      },
+      "kv_100": {
+        "action_rms": 0.08245816826820374,
+        "action_max_abs": 0.3525390625,
+        "latent_future_rms": 0.2581401765346527,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 5.392778292298317,
+        "tcp_peak_cm": 10.76408326625824,
+        "tcp_final_cm": [
+          10.764082908630371,
+          0.23594871163368225
+        ],
+        "gripper_mae": 0.003570556640625,
+        "gripper_binary_flips": 0
+      },
+      "kv_early_layer": {
+        "action_rms": 0.008325964212417603,
+        "action_max_abs": 0.046875,
+        "latent_future_rms": 0.020657284185290337,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.3233381547033787,
+        "tcp_peak_cm": 0.7139069028198719,
+        "tcp_final_cm": [
+          0.5240234732627869,
+          0.0
+        ],
+        "gripper_mae": 0.001068115234375,
+        "gripper_binary_flips": 0
+      },
+      "kv_early_steps": {
+        "action_rms": 0.02409873716533184,
+        "action_max_abs": 0.09375,
+        "latent_future_rms": 0.09549067169427872,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.8878386579453945,
+        "tcp_peak_cm": 1.947673223912716,
+        "tcp_final_cm": [
+          1.179490566253662,
+          0.19535663723945618
+        ],
+        "gripper_mae": 0.002716064453125,
+        "gripper_binary_flips": 0
+      },
+      "kv_late_layer": {
+        "action_rms": 0.012127792462706566,
+        "action_max_abs": 0.05029296875,
+        "latent_future_rms": 0.04092022776603699,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.5283070262521505,
+        "tcp_peak_cm": 1.432518195360899,
+        "tcp_final_cm": [
+          1.2188178300857544,
+          0.0
+        ],
+        "gripper_mae": 0.00103759765625,
+        "gripper_binary_flips": 0
+      },
+      "kv_late_steps": {
+        "action_rms": 0.006748649757355452,
+        "action_max_abs": 0.046875,
+        "latent_future_rms": 0.01522438507527113,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.3300102660432458,
+        "tcp_peak_cm": 0.8159618824720383,
+        "tcp_final_cm": [
+          0.5106804370880127,
+          0.0
+        ],
+        "gripper_mae": 0.000396728515625,
+        "gripper_binary_flips": 0
+      },
+      "repeat": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      },
+      "sfmi": {
+        "action_rms": 0.008264608681201935,
+        "action_max_abs": 0.05078125,
+        "latent_future_rms": 0.019631128758192062,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.32377929892390966,
+        "tcp_peak_cm": 0.8169218897819519,
+        "tcp_final_cm": [
+          0.44973087310791016,
+          0.1779024749994278
+        ],
+        "gripper_mae": 0.00079345703125,
+        "gripper_binary_flips": 0
+      },
+      "v_030": {
+        "action_rms": 0.00832562055438757,
+        "action_max_abs": 0.03515625,
+        "latent_future_rms": 0.029002640396356583,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.5507215391844511,
+        "tcp_peak_cm": 1.1920098215341568,
+        "tcp_final_cm": [
+          1.1920098066329956,
+          0.0
+        ],
+        "gripper_mae": 0.000823974609375,
+        "gripper_binary_flips": 0
+      },
+      "zero": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      }
+    },
+    "Steer-S1-RoboDojo-sort": {
+      "bypass": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      },
+      "k_030": {
+        "action_rms": 0.005259471945464611,
+        "action_max_abs": 0.021484375,
+        "latent_future_rms": 0.033354949206113815,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0957614160142839,
+        "tcp_peak_cm": 0.27797322254627943,
+        "tcp_final_cm": [
+          0.06727134436368942,
+          0.05480051040649414
+        ],
+        "gripper_mae": 0.0003662109375,
+        "gripper_binary_flips": 0
+      },
+      "kv_030": {
+        "action_rms": 0.00501343235373497,
+        "action_max_abs": 0.025390625,
+        "latent_future_rms": 0.031156646087765694,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.10448228567838669,
+        "tcp_peak_cm": 0.3002745099365711,
+        "tcp_final_cm": [
+          0.05360245704650879,
+          0.05480051040649414
+        ],
+        "gripper_mae": 0.000396728515625,
+        "gripper_binary_flips": 0
+      },
+      "repeat": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      },
+      "sfmi": {
+        "action_rms": 0.0011326201492920518,
+        "action_max_abs": 0.0078125,
+        "latent_future_rms": 0.009763414971530437,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.06634246674366295,
+        "tcp_peak_cm": 0.16259551048278809,
+        "tcp_final_cm": [
+          0.04064738750457764,
+          0.0
+        ],
+        "gripper_mae": 0.00030517578125,
+        "gripper_binary_flips": 0
+      },
+      "v_030": {
+        "action_rms": 0.0013958028284832835,
+        "action_max_abs": 0.0078125,
+        "latent_future_rms": 0.014031883329153061,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.07848446839489043,
+        "tcp_peak_cm": 0.20246326457709074,
+        "tcp_final_cm": [
+          0.04064738750457764,
+          0.0
+        ],
+        "gripper_mae": 0.00030517578125,
+        "gripper_binary_flips": 0
+      },
+      "zero": {
+        "action_rms": 0.0,
+        "action_max_abs": 0.0,
+        "latent_future_rms": 0.0,
+        "latent_prefix_max_abs": 0.0,
+        "tcp_rms_cm": 0.0,
+        "tcp_peak_cm": 0.0,
+        "tcp_final_cm": [
+          0.0,
+          0.0
+        ],
+        "gripper_mae": 0.0,
+        "gripper_binary_flips": 0
+      }
+    }
+  },
+  "a800_physical_replay": {
+    "replay_repeat": {
+      "tcp_rms_cm": 0.0,
+      "tcp_peak_cm": 0.0,
+      "left_gripper_mae": 0.0
+    },
+    "replay_kv": {
+      "tcp_rms_cm": 3.846594265939728,
+      "tcp_peak_cm": 8.61557330237078,
+      "left_gripper_mae": 0.006962193366386808
+    },
+    "replay_sfmi": {
+      "tcp_rms_cm": 0.31506174316661656,
+      "tcp_peak_cm": 0.8024722485536274,
+      "left_gripper_mae": 0.0009471498321068706
+    }
+  },
+  "a800_oracle": {
+    "drawer_near_usd": {
+      "valid_setup": true,
+      "success": false,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.9091776250689119,
+        "final_measured_open": 0.915185069596326,
+        "tcp_travel_m": 0.8152847291173498,
+        "object_lift_from_table_m": 0.0,
+        "roi_surface_start_dist_m": 0.0974423283214242,
+        "roi_surface_min_dist_m": 0.0974423283214242,
+        "near_and_closed": false,
+        "wrong_object_lift_m": {
+          "garage": 0.0,
+          "mouse": 0.0
+        }
+      },
+      "placement": {
+        "ok": true,
+        "ik": "Success",
+        "joint_margin_rad": 1.74374258518219,
+        "error_m": 0.00011829892280373586,
+        "error_deg": 0.017319635009765078,
+        "target_tcp": [
+          -0.38304826180777973,
+          -0.06689748492455908,
+          0.9470383905172348
+        ]
+      },
+      "initial_grasp_check": null
+    },
+    "drawer_far_usd": {
+      "valid_setup": true,
+      "success": false,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.9112467478822779,
+        "final_measured_open": 0.9162238736947378,
+        "tcp_travel_m": 0.7803238818599374,
+        "object_lift_from_table_m": 0.0,
+        "roi_surface_start_dist_m": 0.25413906548079623,
+        "roi_surface_min_dist_m": 0.2540294077052847,
+        "near_and_closed": false,
+        "wrong_object_lift_m": {
+          "garage": 0.0,
+          "mouse": 0.0
+        }
+      },
+      "placement": "native reset",
+      "initial_grasp_check": null
+    },
+    "garage_pick": {
+      "valid_setup": true,
+      "success": true,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.41122152021637676,
+        "final_measured_open": 0.9998815451507216,
+        "tcp_travel_m": 0.8491899425050062,
+        "object_lift_from_table_m": 0.21127033233642578,
+        "clear_grasp_frames": 38
+      },
+      "placement": {
+        "ok": true,
+        "ik": "Success",
+        "joint_margin_rad": 3.109222173690796,
+        "error_m": 8.813818051613034e-05,
+        "error_deg": 0.01725450423577361,
+        "target_tcp": [
+          -0.3162818011870575,
+          -0.1582104834942627,
+          0.9506230328559875
+        ]
+      },
+      "initial_grasp_check": null
+    },
+    "mouse_pick": {
+      "valid_setup": true,
+      "success": true,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.6205727974021876,
+        "final_measured_open": 0.9984611057572895,
+        "tcp_travel_m": 0.7676682919982909,
+        "object_lift_from_table_m": 0.12621378898620605,
+        "clear_grasp_frames": 52
+      },
+      "placement": {
+        "ok": true,
+        "ik": "Success",
+        "joint_margin_rad": 3.0682685375213623,
+        "error_m": 6.14701464048989e-05,
+        "error_deg": 0.0173011445140652,
+        "target_tcp": [
+          0.3452482550149536,
+          -0.2510813583397674,
+          0.9295359212361145
+        ]
+      },
+      "initial_grasp_check": null
+    },
+    "garage_hold": {
+      "valid_setup": true,
+      "success": false,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.32856013970794506,
+        "final_measured_open": 0.33037302808629143,
+        "tcp_travel_m": 0.6048238510763285,
+        "object_lift_from_table_m": 0.21100246906280518,
+        "final_slip_m": 0.1133472403055107,
+        "delta_height_m": 0.1032140851020813
+      },
+      "placement": {
+        "ok": true,
+        "ik": "Success",
+        "joint_margin_rad": 3.109222173690796,
+        "error_m": 8.813818051613034e-05,
+        "error_deg": 0.01725450423577361,
+        "target_tcp": [
+          -0.3162818011870575,
+          -0.1582104834942627,
+          0.9506230328559875
+        ]
+      },
+      "initial_grasp_check": {
+        "lift_m": 0.0654720664024353,
+        "hold_drift_m": 0.002455747685560597,
+        "open": 0.3433618218534523
+      }
+    },
+    "garage_release": {
+      "valid_setup": true,
+      "success": false,
+      "num_actions": 96,
+      "metrics": {
+        "min_measured_open": 0.1851851851851852,
+        "final_measured_open": 0.9999999955848412,
+        "tcp_travel_m": 0.38094904817987196,
+        "object_lift_from_table_m": 0.0654720664024353,
+        "final_tcp_object_separation_m": 0.04975364870237376
+      },
+      "placement": {
+        "ok": true,
+        "ik": "Success",
+        "joint_margin_rad": 3.109222173690796,
+        "error_m": 8.813818051613034e-05,
+        "error_deg": 0.01725450423577361,
+        "target_tcp": [
+          -0.3162818011870575,
+          -0.1582104834942627,
+          0.9506230328559875
+        ]
+      },
+      "initial_grasp_check": {
+        "lift_m": 0.0654720664024353,
+        "hold_drift_m": 0.002455747685560597,
+        "open": 0.3433618218534523
+      }
+    }
+  },
+  "deployment": {
+    "compile_backend": "torch.compile using eager graph backend",
+    "compile_bypass_delta": {
+      "actions_max_abs": 0.0,
+      "latent_max_abs": 0.0
+    },
+    "compile_first_seconds": 9.704361484153196,
+    "counts_before_motion_requests": {
+      "graphs": 1,
+      "compiled_loop_calls": 10
+    },
+    "counts_after_motion_requests": {
+      "graphs": 1,
+      "compiled_loop_calls": 10
+    },
+    "compile_loop_still_installed": true,
+    "active_vs_unoptimized": {
+      "actions_max_abs": 0.0,
+      "latent_max_abs": 0.0
+    },
+    "z_vs_minus_z": {
+      "actions_max_abs": 0.078125,
+      "latent_max_abs": 0.69140625
+    },
+    "active_cache_stats": {
+      "total_steps": 0,
+      "total_skips": 0,
+      "skip_rate": 0.0,
+      "cosine_threshold": 0.99
+    },
+    "active_seconds": 0.9674937359523028,
+    "prefix_and_linearity": {
+      "4": {
+        "prefix_indices": [
+          0,
+          360
+        ],
+        "future_indices": [
+          360,
+          600
+        ],
+        "prefix_key_match": true,
+        "prefix_value_match": true,
+        "future_key_changed": 715564,
+        "future_value_changed": 722322,
+        "clean_rgb_shape": [
+          1,
+          3,
+          480,
+          640
+        ],
+        "linearity_max_abs": 0.00014368444681167603,
+        "clean_rgb_sensitivity_rms": [
+          0.009948198683559895,
+          0.0071947029791772366
+        ]
+      },
+      "14": {
+        "prefix_indices": [
+          0,
+          360
+        ],
+        "future_indices": [
+          360,
+          600
+        ],
+        "prefix_key_match": true,
+        "prefix_value_match": true,
+        "future_key_changed": 714513,
+        "future_value_changed": 708199,
+        "clean_rgb_shape": [
+          1,
+          3,
+          480,
+          640
+        ]
+      },
+      "24": {
+        "prefix_indices": [
+          0,
+          360
+        ],
+        "future_indices": [
+          360,
+          600
+        ],
+        "prefix_key_match": true,
+        "prefix_value_match": true,
+        "future_key_changed": 710557,
+        "future_value_changed": 721728,
+        "clean_rgb_shape": [
+          1,
+          3,
+          480,
+          640
+        ]
+      }
+    }
+  },
+  "gradient": {
+    "total_frozen_params": 12406754092,
+    "frozen_tensors": 2089,
+    "frozen_violation": [],
+    "injector_params": 149104,
+    "with_gradient_checkpointing": true,
+    "samples": [
+      {
+        "task": "organize_table",
+        "episode_index": 0,
+        "start_frame": 96,
+        "dataset_index": 96,
+        "prompt": "Place the mouse on the mouse pad, push the keyboard into the frame, put the figurine on the stand, place the alarm clock on the drawer, then open the drawer and put all remaining miscellaneous items inside. Follow the trajectory and bounding boxes in the front view.",
+        "clean_sha256": "9ed4ee6c3eb0954c02ba85bbbe5be1ef9ed4b9307032c872ea86d3628f67d7c4",
+        "render_audit": {
+          "spatial": "bbox",
+          "trajectory": true,
+          "history_indices_match": true,
+          "video": {
+            "frames": 9,
+            "mean_absolute_pixel_difference": [
+              0.9531195759773254,
+              0.5973415970802307,
+              0.5504557490348816,
+              0.5287841558456421,
+              0.4948323667049408,
+              0.49914008378982544,
+              0.5543918013572693,
+              0.5496419072151184,
+              0.5595893263816833
+            ]
+          },
+          "history_video": {
+            "frames": 8,
+            "mean_absolute_pixel_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "sample_keys": [
+            "action",
+            "action_mask",
+            "active_arm",
+            "bbox_canvas_sequence",
+            "bbox_confidence_sequence",
+            "bbox_phrase_sequence",
+            "bbox_sequence",
+            "bbox_track_id_sequence",
+            "bbox_valid_sequence",
+            "embodiment",
+            "end_frame",
+            "episode_index",
+            "episode_length",
+            "episode_path",
+            "first_frame_image",
+            "history_indices",
+            "history_mask",
+            "history_video",
+            "point_canvas_sequence",
+            "point_phrase_sequence",
+            "point_sequence",
+            "point_valid_sequence",
+            "prompt",
+            "proprio",
+            "proprio_mask",
+            "source_frame",
+            "start_frame",
+            "task_name",
+            "text_dropout_applied",
+            "traj_2d_sequence",
+            "traj_canvas_sequence",
+            "traj_horizon_chunks",
+            "traj_horizon_end_frame",
+            "traj_horizon_length",
+            "traj_horizon_mode",
+            "traj_low_motion_applied",
+            "traj_low_motion_idle",
+            "traj_position_canvas_sequence",
+            "traj_position_valid_sequence",
+            "traj_sampled_horizon_chunks",
+            "traj_valid_sequence",
+            "vace_video",
+            "variant",
+            "video",
+            "video_mask",
+            "visual_prompt_spatial",
+            "visual_prompt_traj"
+          ]
+        },
+        "input_tensors": {
+          "input_latents": [
+            1,
+            48,
+            5,
+            24,
+            20
+          ],
+          "context": [
+            1,
+            512,
+            4096
+          ],
+          "seq_lens": [
+            1
+          ],
+          "first_frame_latents": [
+            1,
+            48,
+            3,
+            24,
+            20
+          ],
+          "actions": [
+            1,
+            32,
+            80
+          ],
+          "proprio": [
+            1,
+            80
+          ],
+          "proprio_mask": [
+            1,
+            1,
+            80
+          ],
+          "action_is_pad": [
+            1,
+            32,
+            80
+          ],
+          "video_is_pad": [
+            1,
+            2
+          ]
+        },
+        "branches": {
+          "action": {
+            "loss": 2.1660296624759212e-05,
+            "native_diagnostics_detached": true,
+            "forward_seconds": 0.2062223399989307,
+            "backward_seconds": 0.21903528599068522,
+            "memory_before_bytes": 24870431744,
+            "forward_peak_bytes": 25103925760,
+            "backward_peak_bytes": 25274994688,
+            "grads": {
+              "controls.4.weight": {
+                "l2": 2.7183759243598615e-07,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.14.weight": {
+                "l2": 1.312022504862398e-06,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.24.weight": {
+                "l2": 7.940637942738249e-07,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "directions.14": {
+                "l2": 4.440660177351674e-07,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.24": {
+                "l2": 1.9076031776421587e-07,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.4": {
+                "l2": 1.1486436335417238e-07,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.weight": {
+                "l2": 2.84282066331798e-07,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.bias": {
+                "l2": 2.2286438650098717e-07,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.weight": {
+                "l2": 3.801542902692745e-07,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.bias": {
+                "l2": 2.2286438650098717e-07,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "latent": {
+                "l2": 1.636154820516822e-07,
+                "nonzero": 32,
+                "finite": true,
+                "connected": true
+              }
+            },
+            "kv_gradients": {
+              "directions.14": {
+                "K": {
+                  "l2": 2.65979622326995e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 3.5559736488721683e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.24": {
+                "K": {
+                  "l2": 5.9119113160477355e-08,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 1.8136822177439171e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.4": {
+                "K": {
+                  "l2": 2.491690942463265e-08,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 1.1212924988512896e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              }
+            }
+          },
+          "video": {
+            "loss": 0.0677366852760315,
+            "native_diagnostics_detached": true,
+            "forward_seconds": 0.11309693893417716,
+            "backward_seconds": 0.17488649603910744,
+            "memory_before_bytes": 25018920448,
+            "forward_peak_bytes": 25250325504,
+            "backward_peak_bytes": 25318932480,
+            "grads": {
+              "controls.4.weight": {
+                "l2": 0.0001335418492089957,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.14.weight": {
+                "l2": 0.0005318443290889263,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.24.weight": {
+                "l2": 0.0007363023469224572,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "directions.14": {
+                "l2": 0.00017771913553588092,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.24": {
+                "l2": 9.923044126480818e-05,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.4": {
+                "l2": 5.029244857723825e-05,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.weight": {
+                "l2": 0.00013355730334296823,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.bias": {
+                "l2": 0.00010090821888297796,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.weight": {
+                "l2": 0.000179278664290905,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.bias": {
+                "l2": 0.00010090820433106273,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "latent": {
+                "l2": 8.950252231443301e-05,
+                "nonzero": 32,
+                "finite": true,
+                "connected": true
+              }
+            },
+            "kv_gradients": {
+              "directions.14": {
+                "K": {
+                  "l2": 0.00010941714572254568,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 0.0001400427718181163,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.24": {
+                "K": {
+                  "l2": 3.73358343495056e-05,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 9.193865116685629e-05,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.4": {
+                "K": {
+                  "l2": 9.22599974728655e-06,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 4.943896783515811e-05,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "task": "classify_objects",
+        "episode_index": 0,
+        "start_frame": 96,
+        "dataset_index": 96,
+        "prompt": "Sort the objects by category into the three baskets. Follow the trajectory and bounding boxes in the front view.",
+        "clean_sha256": "8a5ad16cbd362404c22374d74a45fc8caa4f6c9136c7a01b3b2ec1556853b71c",
+        "render_audit": {
+          "spatial": "bbox",
+          "trajectory": true,
+          "history_indices_match": true,
+          "video": {
+            "frames": 9,
+            "mean_absolute_pixel_difference": [
+              1.3688286542892456,
+              1.1371066570281982,
+              1.1425564289093018,
+              1.0847276449203491,
+              1.0647053718566895,
+              0.97998046875,
+              0.9056342244148254,
+              0.8667751550674438,
+              0.7626248002052307
+            ]
+          },
+          "history_video": {
+            "frames": 8,
+            "mean_absolute_pixel_difference": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "sample_keys": [
+            "action",
+            "action_mask",
+            "active_arm",
+            "bbox_canvas_sequence",
+            "bbox_confidence_sequence",
+            "bbox_phrase_sequence",
+            "bbox_sequence",
+            "bbox_track_id_sequence",
+            "bbox_valid_sequence",
+            "embodiment",
+            "end_frame",
+            "episode_index",
+            "episode_length",
+            "episode_path",
+            "first_frame_image",
+            "history_indices",
+            "history_mask",
+            "history_video",
+            "point_canvas_sequence",
+            "point_phrase_sequence",
+            "point_sequence",
+            "point_valid_sequence",
+            "prompt",
+            "proprio",
+            "proprio_mask",
+            "source_frame",
+            "start_frame",
+            "task_name",
+            "text_dropout_applied",
+            "traj_2d_sequence",
+            "traj_canvas_sequence",
+            "traj_horizon_chunks",
+            "traj_horizon_end_frame",
+            "traj_horizon_length",
+            "traj_horizon_mode",
+            "traj_low_motion_applied",
+            "traj_low_motion_idle",
+            "traj_position_canvas_sequence",
+            "traj_position_valid_sequence",
+            "traj_sampled_horizon_chunks",
+            "traj_valid_sequence",
+            "vace_video",
+            "variant",
+            "video",
+            "video_mask",
+            "visual_prompt_spatial",
+            "visual_prompt_traj"
+          ]
+        },
+        "input_tensors": {
+          "input_latents": [
+            1,
+            48,
+            5,
+            24,
+            20
+          ],
+          "context": [
+            1,
+            512,
+            4096
+          ],
+          "seq_lens": [
+            1
+          ],
+          "first_frame_latents": [
+            1,
+            48,
+            3,
+            24,
+            20
+          ],
+          "actions": [
+            1,
+            32,
+            80
+          ],
+          "proprio": [
+            1,
+            80
+          ],
+          "proprio_mask": [
+            1,
+            1,
+            80
+          ],
+          "action_is_pad": [
+            1,
+            32,
+            80
+          ],
+          "video_is_pad": [
+            1,
+            2
+          ]
+        },
+        "branches": {
+          "action": {
+            "loss": 7.072812877595425e-05,
+            "native_diagnostics_detached": true,
+            "forward_seconds": 0.11488619889132679,
+            "backward_seconds": 0.17333354987204075,
+            "memory_before_bytes": 25066462720,
+            "forward_peak_bytes": 25298580480,
+            "backward_peak_bytes": 25435412992,
+            "grads": {
+              "controls.4.weight": {
+                "l2": 2.4402231701969868e-06,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.14.weight": {
+                "l2": 2.6666426492738537e-05,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.24.weight": {
+                "l2": 6.568664957740111e-06,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "directions.14": {
+                "l2": 6.552777449542191e-06,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.24": {
+                "l2": 1.7427867078367854e-06,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.4": {
+                "l2": 1.1220147371204803e-06,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.weight": {
+                "l2": 3.302231334600947e-06,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.bias": {
+                "l2": 2.1977032247377792e-06,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.weight": {
+                "l2": 4.523958068602951e-06,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.bias": {
+                "l2": 2.1977032247377792e-06,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "latent": {
+                "l2": 3.105165205852245e-06,
+                "nonzero": 32,
+                "finite": true,
+                "connected": true
+              }
+            },
+            "kv_gradients": {
+              "directions.14": {
+                "K": {
+                  "l2": 4.029755018564174e-06,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 5.16720092491596e-06,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.24": {
+                "K": {
+                  "l2": 4.709268921487819e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 1.677955083323468e-06,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.4": {
+                "K": {
+                  "l2": 2.6262523533659987e-07,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 1.0908460126302089e-06,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              }
+            }
+          },
+          "video": {
+            "loss": 0.025530105456709862,
+            "native_diagnostics_detached": true,
+            "forward_seconds": 0.11355452099815011,
+            "backward_seconds": 0.19183981302194297,
+            "memory_before_bytes": 25180086272,
+            "forward_peak_bytes": 25410467328,
+            "backward_peak_bytes": 25477716480,
+            "grads": {
+              "controls.4.weight": {
+                "l2": 0.00037973743746988475,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.14.weight": {
+                "l2": 0.0015848643379285932,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "controls.24.weight": {
+                "l2": 0.0009031746885739267,
+                "nonzero": 512,
+                "finite": true,
+                "connected": true
+              },
+              "directions.14": {
+                "l2": 0.00043427039054222405,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.24": {
+                "l2": 0.00014701344480272382,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "directions.4": {
+                "l2": 0.000186200239113532,
+                "nonzero": 49152,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.weight": {
+                "l2": 0.00038390629924833775,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "rgb_time_gate.bias": {
+                "l2": 0.00026003841776400805,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.weight": {
+                "l2": 0.0003796112723648548,
+                "nonzero": 48,
+                "finite": true,
+                "connected": true
+              },
+              "position_gate.bias": {
+                "l2": 0.00026003841776400805,
+                "nonzero": 8,
+                "finite": true,
+                "connected": true
+              },
+              "latent": {
+                "l2": 0.00020893735927529633,
+                "nonzero": 32,
+                "finite": true,
+                "connected": true
+              }
+            },
+            "kv_gradients": {
+              "directions.14": {
+                "K": {
+                  "l2": 0.00027672978467307985,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 0.00033468104084022343,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.24": {
+                "K": {
+                  "l2": 4.268612610758282e-05,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 0.0001406799565302208,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              },
+              "directions.4": {
+                "K": {
+                  "l2": 5.582855737884529e-05,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                },
+                "V": {
+                  "l2": 0.00017763362848199904,
+                  "nonzero": 24576,
+                  "finite": true,
+                  "connected": true
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
