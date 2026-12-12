@@ -1,4 +1,12 @@
-# Wan-RoboMaster
+# RoboPilot
+
+## RoboPilot V3.5 · RoboDojo 实体级运动引导
+
+[技术方案](docs/RoboPilot_V3_3_Refined_Technical_Plan.md) · [数据构建与 Loader 使用](robopilot_v3_5_data/README.md) · [全量统计](robopilot_v3_5_data/reports/final_report.md) · [分任务覆盖率](robopilot_v3_5_data/reports/coverage_by_task.csv)
+
+本分支提供 V3.3 至 V3.5 的数据处理代码，保留 OpenWAM-α 原生视频和动作监督。RGB、标注 Sidecar、训练清单和权重需在本地准备。
+
+## Wan-RoboMaster
 
 Wan-RoboMaster V2 takes a current object mask, an untimed 2D gripper path and a terminal OPEN/CLOSE goal. A robot-video-pretrained Wan backbone predicts dual-view video. A fully trained action expert reads detached video K/V from a partially denoised prefix and predicts 16 control steps. The earlier V0 experiments use a separate frozen inverse dynamics model.
 

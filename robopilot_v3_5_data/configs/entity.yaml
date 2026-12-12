@@ -1,0 +1,18 @@
+version: '3.5'
+anchors: [16, 32]
+# Native canvas pixels, metres and raw frames. No action-window boundaries.
+motion:
+  step_m: 0.001
+  max_step_m: 0.08
+  min_span_m: 0.010
+  min_span_px: 8
+  min_frames: 4
+  rest_steps: 5
+  grip_threshold: 0.86
+  max_rest_excursion_m: 0.005
+  connector_gap: 8
+  max_grip_change: 0.10
+quality:
+  unprovided_ratio: 0.25
+  min_confidence: 0.45
+  core_confidence: 0.70

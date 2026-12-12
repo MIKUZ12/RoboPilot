@@ -1,0 +1,11 @@
+language_dropout:
+  enabled: true
+  initial_probability: 0.5
+  guided_core_only: true
+  sufficient_tasks: [stack_blocks, stack_bowls, swap_blocks, swap_T, fill_egg_holder, insert_tubes]
+weights:
+  Guided-core: 1.0
+  Guided-transition: 1.0
+  Base-replay: 1.0
+phase_weights: {Idle: 1, Pre: 1, Interaction: 1, Post: 1, Completed: 1, Unknown: 1}
+asynchronous_multiplier: 1.0

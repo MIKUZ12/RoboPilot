@@ -1,0 +1,15 @@
+num_frames: 33
+video_stride: 4
+window_stride: 1
+action_horizon: 32
+height: 384
+width: 320
+multiview: true
+camera_layout: [cam_head, cam_left_wrist, cam_right_wrist]
+normalize_mode: min-max
+unify_action_map: ["0-9", "34-43"]
+future_offsets: [16, 32]
+head_grid: [32,40]
+canvas_grid: [48,40]
+path_sigma: 0.65
+active_sigma: 1.0

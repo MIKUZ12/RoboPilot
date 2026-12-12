@@ -1,0 +1,38 @@
+version: "3.4"
+guidance_type: [collaborative, eef_only, none]
+anchors: [16, 32]
+grid: [48, 40]
+head_rows: 32
+recovery:
+  min_span_canvas: 8
+  min_tap_z: 0.01
+  hold_frames: 5
+  hold_range_m: 0.005
+  hold_rotation_deg: 5
+  min_pour_angle_deg: 30
+  min_grasp_lift_m: 0.04
+  connector_limit: 24
+repair:
+  tasks: [play_tic_tac_toe, swap_T, fill_pen_holder, insert_tubes, fill_egg_holder]
+  min_points: 4
+  min_ref_color_fraction: 0.55
+  max_color_distance: 36
+  min_agreement: 0.60
+  max_center_error_px: 6
+  max_gap: 4
+sampling:
+  max_new: 0.25
+  low_motion_length_m: 0.02
+  low_motion_range_m: 0.01
+  language_dropout:
+    enabled: true
+    collaborative: 0.5
+    eef_only: 0.2
+    sufficient_tasks: [stack_blocks, stack_bowls, swap_blocks, swap_T, fill_egg_holder, insert_tubes]
+    reduced:
+      stack_blocks: Stack the blocks in the demonstrated order.
+      stack_bowls: Nest the bowls by stacking them.
+      insert_tubes: Insert each tube fully into its holder.
+      fill_egg_holder: Place each egg gently into the holder.
+      swap_T: Exchange the T pieces and preserve the required orientations.
+      swap_blocks: Exchange the blocks.

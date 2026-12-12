@@ -1,0 +1,19 @@
+version: 1
+tcp_m: 0.145  # X5 robot_config.yml
+head_delta: 0.0001  # max matrix change, well below 1 pixel at tabletop depth
+sam_interval: 8 # periodic identity check at 25 Hz
+min_mask_area: 15
+min_box_fill: 0.12
+max_box_fill: 1.02
+fb_px: 1.5
+min_points: 4
+max_gap: 4 # longer holes invalidate the complete path
+motion_low: 0.45 # head pixels/frame, below a visible pixel
+motion_high: 1.2
+motion_frames: 3
+merge_gap: 8
+min_joint_frames: 3
+near_px: 18 # allowance for perspective and finger length beyond projected box
+min_cosine: 0.45
+rdp_px: 2.0 # 1/4 GPM cell on canvas
+max_post_frames: 24
