@@ -1,8 +1,14 @@
 # RoboPilot
 
+## RoboPilot V3.7 · 逐臂短指令与抓持参考
+
+[标注标准、复现和 RefinedDataset](robopilot_v3_7_data/README.md) · [标注配置](robopilot_v3_7_data/configs/grasp.yaml) · [35 项任务覆盖](robopilot_v3_7_data/reports/coverage_by_task.csv) · [静止支撑](robopilot_v3_7_data/reports/hold_summary.json) · [抓持参考退出](robopilot_v3_7_data/reports/reference_summary.json)
+
+保留全部 1,856,102 个原生窗口，其中 1,238,216 个具有有效空间引导。单臂长期静止时结束该臂指令。同一次抓持的后续搬运计划撤下输入参考，保留完整路径和有效的未来实体监督。数据入口为 `dataset37.RefinedDataset`。现有训练脚本默认仍使用 V3.5。
+
 ## RoboPilot V3.6 · 物理抓持与短指令
 
-[当前标注标准、复现与 ReviewedDataset](robopilot_v3_6_data/physical/reviewed/README.md) · [逐段决策](robopilot_v3_6_data/physical/reviewed/reports/decisions.csv) · [35 项任务覆盖](robopilot_v3_6_data/physical/reviewed/reports/coverage.csv)
+[V3.6 标注标准、复现与 ReviewedDataset](robopilot_v3_6_data/physical/reviewed/README.md) · [逐段决策](robopilot_v3_6_data/physical/reviewed/reports/decisions.csv) · [35 项任务覆盖](robopilot_v3_6_data/physical/reviewed/reports/coverage.csv)
 
 数据入口独立选择，已有训练配置仍使用原数据版本。
 
@@ -12,7 +18,7 @@
 
 [第一版模型与审查结果](robopilot/README.md) · [模型配置](robopilot/config.yaml)
 
-本分支提供 V3.3 至 V3.6 的数据处理代码和第一版模型实现，保留 OpenWAM-α 原生视频和动作监督。RGB、标注 Sidecar、训练清单和权重需在本地准备。
+本分支提供 V3.3 至 V3.7 的数据处理代码和第一版模型实现，保留 OpenWAM-α 原生视频和动作监督。RGB、标注 Sidecar、训练清单和权重需在本地准备。
 
 ## Wan-RoboMaster
 

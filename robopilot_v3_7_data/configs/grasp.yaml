@@ -1,0 +1,20 @@
+version: '3.7'
+# Raw 640x480 head pixels. Test local contact, not centroid position.
+contact_px: 18
+min_motion_px: 8
+min_cosine: 0.45
+min_agreement: 0.65
+min_steps: 3
+min_points: 4
+# Same SAM keyframe confidence and minimum area as the original segmentation.
+min_mask_score: 0.55
+min_area: 15
+component_fraction: 0.75
+# Beam of pre-contact observations used to identify an object at issue.
+lookback: 24
+# Training-side augmentation is opt-in. One transform per plan per epoch.
+augmentation:
+  enabled: false
+  seed: 370
+  rdp_range: [1.0, 3.0]
+  bend_px: 1.0

@@ -1,0 +1,12 @@
+{
+  "issued_segments": 5250,
+  "issued_arm_windows": 179866,
+  "paired_windows": 54366,
+  "after_end": 21840,
+  "spatial_samples": 15712,
+  "path_without_mask": 5240,
+  "not_issued": 122,
+  "augmentation_change": 51,
+  "native_rows": 53,
+  "native_tasks": 27
+}

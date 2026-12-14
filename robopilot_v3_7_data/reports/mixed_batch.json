@@ -1,0 +1,26 @@
+{
+  "paired": [
+    "arrange_largest_number__episode_0000003",
+    808
+  ],
+  "no_reference": [
+    "deposit_coin__episode_0000060",
+    47
+  ],
+  "single": [
+    "arrange_largest_number__episode_0000000",
+    423
+  ],
+  "shape": [
+    5,
+    44,
+    2,
+    24,
+    20
+  ],
+  "action": [
+    5,
+    32,
+    80
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "repeated_center_plans": 798,
+  "repeated_center_windows": 19705,
+  "episodes": 3500,
+  "tasks": 35,
+  "object_plans": 15665,
+  "changed_tasks": 24,
+  "totals": {
+    "windows": 1856102,
+    "before": 843994,
+    "after": 751589,
+    "left": 52341,
+    "right": 40557,
+    "changed": 92825,
+    "episodes": 1574,
+    "plans": 3763
+  },
+  "first_plans": 11577,
+  "source": {
+    "container_tilt_or_support": {
+      "size": 46,
+      "sum": 592
+    },
+    "fitted_anchor": {
+      "size": 1,
+      "sum": 18
+    },
+    "grasp": {
+      "size": 452,
+      "sum": 6767
+    },
+    "grasp_center": {
+      "size": 2260,
+      "sum": 58241
+    },
+    "local_anchor": {
+      "size": 2,
+      "sum": 87
+    },
+    "v33": {
+      "size": 58,
+      "sum": 1552
+    },
+    "verified_track": {
+      "size": 944,
+      "sum": 25641
+    }
+  },
+  "reason": {
+    "earlier_observation": {
+      "size": 1309,
+      "sum": 35429
+    },
+    "eef_carry_tail": {
+      "size": 498,
+      "sum": 7359
+    },
+    "new_issue_observation": {
+      "size": 1005,
+      "sum": 27298
+    },
+    "same_mask_frame": {
+      "size": 951,
+      "sum": 22812
+    }
+  },
+  "retained_strokes": 774,
+  "already_absent": 49,
+  "center_retired": 2260,
+  "center_windows": 58241
+}

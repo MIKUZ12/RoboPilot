@@ -1,6 +1,6 @@
 from dynamic import *
 from build import M,curve
-from intent import GRASP_SOURCES
+from intent import GRASP_SOURCES,ATTACHED_SOURCES
 PHYSICAL=O/"physical"
 REVIEWED=PHYSICAL/"reviewed"
 from functools import lru_cache
@@ -41,8 +41,8 @@ class CleanSide(Sequence):
 def side(uid,physical=False,reviewed=False):return CleanSide(uid,physical,reviewed)
 
 
-def issued(row):
- uid=row['episode_uid'];t=row['t'];seq=spec(uid,row.get('physical',False),row.get('reviewed',False))
+def issued(row,sequence_override=None):
+ uid=row['episode_uid'];t=row['t'];seq=sequence_override if sequence_override is not None else spec(uid,row.get('physical',False),row.get('reviewed',False))
  for a in arms:
   k=row[a+'_plan_id']
   if not k or row['quality'] in ('Conflict','NoGuidance'):
@@ -80,9 +80,9 @@ def remaining(p,f):
 @lru_cache(maxsize=256)
 def mask_length(filename):
  with np.load(filename) as z:return len(z['offsets'])-1
-def spatial(row):
- uid,t=row['episode_uid'],row['t'];sc=side(uid,row.get('physical',False),row.get('reviewed',False))
- seq=[[path(sc,s,row[a+'_issue']) for s in arm] for a,arm in zip(arms,issued(row))]
+def spatial(row,sc=None,sequence_override=None):
+ uid,t=row['episode_uid'],row['t'];sc=sc if sc is not None else side(uid,row.get('physical',False),row.get('reviewed',False))
+ seq=[[path(sc,s,row[a+'_issue']) for s in arm] for a,arm in zip(arms,issued(row,sequence_override))]
  k=max(1,*map(len,seq));n=max([1]+[len(p[2]) for arm in seq for p in arm])
  typ=np.zeros((2,k),np.int64);labels=np.zeros_like(typ)
  maps=np.zeros((2,k,48,40),'f');pts=np.zeros((2,k,n,2),'f')
@@ -96,27 +96,30 @@ def spatial(row):
    pts[i,j,:len(x)]=x;ok[i,j,:len(x)]=True;maps[i,j,:32]=line(x)
    ef=s['reference']
    if ef and row[a+'_reference_present']:
-    rf=row[a+'_issue'];assert s['ref_start']<=rf<=t
-    m=sc.mask(ef,rf)
+    rf=s['reference_frame'] if s['source']=='grasp_center' else row[a+'_issue']
+    assert s['ref_start']<=rf<=row[a+'_issue']<=t
+    m=sc.segment_mask(s,rf) if s['source']=='grasp_center' else sc.mask(ef,rf)
     assert m is not None and m.any()
     refs[i,j]=cv2.resize(m.astype('f')/255,(320,256),interpolation=cv2.INTER_AREA)
     labels[i,j]=sc.labels[ef]
   for b,h in enumerate(cfg['anchors']):
    f=t+h
    if f>=sc.n:continue
+   # A long support is outside the retired instruction, including its active slot.
+   if row.get(a+'_hold_cut',False) and f>=row[a+'_until']:continue
    # Query only this instruction. Retired spatial goals have no path loss.
    retired=f>max(row[a+'_goal'],row[a+'_until']-1)
    obj=None
    for j,p in enumerate(arm):
     s=p[0];x,u=remaining(p,f)
-    if s['kind']=='OBJECT' and s['lo']<=f:obj=(s['reference'],x is not None and (s['source'] not in GRASP_SOURCES or f<=s['hi']))
+    if s['kind']=='OBJECT' and s['lo']<=f:obj=(s,x is not None and (s['source'] not in ATTACHED_SOURCES or f<=s['hi']))
     if x is not None and not retired:
      v[b,i,j,:32]=True;g[b,i,j,:32]=line(x,offset=u)
    if obj:
     if not obj[1]:continue
     # Released objects can outlive their published mask stream. No TCP substitution.
-    ef=obj[0]
-    m=sc.mask(ef,f)
+    item=obj[0]
+    m=sc.segment_mask(item,f) if item['source']=='grasp_center' else sc.mask(item['reference'],f)
     if m is not None and m.any():
      v[b,i,-1,:32]=True;g[b,i,-1,:32]=cv2.resize(m.astype('f')/255,(40,32),interpolation=cv2.INTER_AREA)
    elif sc.pv[a][f]:

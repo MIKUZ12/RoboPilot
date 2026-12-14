@@ -1,0 +1,8 @@
+{
+  "plans": 3763,
+  "samples": 11266,
+  "future_active_mask_anchors": 4256,
+  "native_samples": 51,
+  "native_tasks": 24,
+  "aligned_windows": 1856102
+}

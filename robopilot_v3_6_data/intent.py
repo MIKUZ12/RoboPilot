@@ -1,6 +1,7 @@
 """Per-arm intent lifetimes and physical state labels. Only the loader emits model inputs."""
 from dynamic import *
 GRASP_SOURCES=('tcp_contact','local_anchor','fitted_anchor')
+ATTACHED_SOURCES=GRASP_SOURCES+('grasp_center',)
 def extend(s,nxt,track,n,pm):
  # A real closed hold or finger transition can outlast translation. Do not extend home/idle.
  xy,xyz,g,pv=track;h=s['hi'];stop=nxt['lo'] if nxt else n
@@ -36,7 +37,7 @@ def schedule(arm,seq,track,n,pm,masks,belt,curve):
   if obj:
    x,ok=curve(pm,s)
    # A newly observed object on an existing grasp is not a new contact.
-   contact[l]|=s['source'] not in ('mallet_tip','verified_track')+GRASP_SOURCES
+   contact[l]|=s['source'] not in ('mallet_tip','verified_track')+ATTACHED_SOURCES
   else:x,ok=xy[l:h+1],pv[l:h+1].astype(bool)
   valid=ok&np.isfinite(x).all(1)&(x>=0).all(1)&(x<[320,256]).all(1)
   # A repair must not erase a previously recorded boundary in the sampling metadata.
@@ -56,13 +57,15 @@ def schedule(arm,seq,track,n,pm,masks,belt,curve):
   elif start>l:why[l:h]='invalid_geometry'
   stop=extend(s,nxt,track,n,pm)
   physical_stop=stop
-  if s['source'] in GRASP_SOURCES:
+  if s['source'] in ATTACHED_SOURCES:
    # Release while stationary belongs to this grasp. Do not make it a new
    # intent or extrapolate an attachment past the last stable grip frame.
    physical_stop=extend(dict(s,kind='EEF'),nxt,track,n,pm)
    physical_stop=max(physical_stop,min(h+1,nxt['lo'] if nxt else n))
    # Keep a reached goal (not a moving proxy) during the original stationary
    # hold. The trajectory ends at h, and future object masks still need evidence.
+   if s['source']=='grasp_center':
+    physical_stop=min(physical_stop,s['last']+1)
    stop=physical_stop
   unit[l:physical_stop]=u.setdefault(s['unit'],len(u)+1);role[l:h]=s['role'];role[h:physical_stop]='hold'
   if start>=h:continue
@@ -80,10 +83,13 @@ def schedule(arm,seq,track,n,pm,masks,belt,curve):
   z=s;pair=s['next_id']
   if pair in ready:
    other=seq[pair-1];ef=other['reference']
-   if l>=other['ref_start'] and masks[ef][l]:
+   if (0<=other['reference_frame']<=l if other['source']=='grasp_center' else l>=other['ref_start'] and masks[ef][l]):
     z=other;b=ready[pair][1]
-  ef=z['reference'];r=bool(ef and l>=z['ref_start'] and masks[ef][l])
-  if z['kind']=='OBJECT' and not r:
+  ef=z['reference'];r=bool(z['source']!='grasp_center' and ef and l>=z['ref_start'] and masks[ef][l])
+  # A verified grasp can carry a path without an observable reference (V3.7).
+  if z['source']=='grasp_center':
+   r=0<=z['reference_frame']<=l
+  elif z['kind']=='OBJECT' and not r:
    why[l:b]='missing_reference';continue
   sl=slice(l,b);assert not idx[sl].any()
   idx[sl]=k;issue[sl]=l;count[sl]=1+int(z is not s);ref[sl]=r
@@ -111,7 +117,7 @@ def schedule(arm,seq,track,n,pm,masks,belt,curve):
  return dict(plan_id=idx,segments=count,issue=issue,until=until,goal=end,reference_present=ref,entity=entity),dict(
   role=role,reason=why,unit=unit,uncertain=unc,confidence=conf,contact=contact,home_return=home_return)
 
-def classify(uid,task,n,data,seq,pm,masks,belt,curve):
+def classify(uid,task,n,data,seq,pm,masks,belt,curve,lifetime=None):
  import pyarrow as pa
  t=np.arange(n-1,dtype='i');f=t[:,None]+np.arange(1,33);real=f<n;f=f.clip(max=n-1);den=real.sum(1)
  win=dict(episode_uid=[uid]*len(t),task_name=[task]*len(t),t=t)
@@ -122,6 +128,7 @@ def classify(uid,task,n,data,seq,pm,masks,belt,curve):
  for a in arms:
   xy,xyz,g,pv=data[a]
   fields,info=schedule(a,seq,data[a],n,pm,masks,belt,curve)
+  if lifetime is not None:lifetime(a,fields,info)
   active=fields['plan_id'][t]>0;anyplan|=active
   units=info['unit'];high=np.r_[False,motion(xyz)]|(np.abs(np.diff(g,prepend=g[0]))>.1)
   event=np.r_[False,np.diff(g<.5)]|info['contact']

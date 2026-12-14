@@ -1,0 +1,72 @@
+{
+  "total": {
+    "windows": 1856102,
+    "guided36": 1270098,
+    "guided37": 1238216,
+    "object36": 520213,
+    "object37": 661704,
+    "new_object": 176719,
+    "lost_object": 35228,
+    "guided_gain": 283,
+    "guided_loss": 32165,
+    "center": 179866,
+    "center_ref": 119742,
+    "object_interval36": 330584,
+    "object_interval37": 462672,
+    "gain_in_object_interval": 128994,
+    "gain_anticipatory": 29192,
+    "gain_goal_hold": 18533,
+    "lost_object_interval": 0
+  },
+  "tasks": 35,
+  "episodes": 3500,
+  "changed": 2029,
+  "quality": {
+    "Transition": 1171264,
+    "NoGuidance": 351408,
+    "Conflict": 266478,
+    "Core": 66952
+  },
+  "old_quality": {
+    "Transition": 1190049,
+    "NoGuidance": 327117,
+    "Conflict": 258887,
+    "Core": 80049
+  },
+  "arm": {
+    "left": {
+      "issued": 108414,
+      "old_eef": 108313
+    },
+    "right": {
+      "issued": 71452,
+      "old_eef": 71254
+    }
+  },
+  "recovered_cases": 148,
+  "recovered_same_effect": 148,
+  "reasons": {
+    "accepted": 4306,
+    "no_instance": 1025,
+    "missing_contact": 488,
+    "separation_or_ambiguous": 336,
+    "possible_shared_grip": 206,
+    "tiny_overlap": 97,
+    "observed_separation": 95,
+    "weak_displacement": 92,
+    "grip_transition": 53,
+    "weak_comotion": 53,
+    "tiny": 29,
+    "shared_object": 19,
+    "short_support": 12,
+    "invalid_geometry": 1
+  },
+  "affected_tasks": 27,
+  "segments": 5372,
+  "effective": 5250,
+  "missing_reference": 49,
+  "retired_reference": 2260,
+  "no_reference": 2309,
+  "future_observed": 52701,
+  "future_expected": 127063
+}
