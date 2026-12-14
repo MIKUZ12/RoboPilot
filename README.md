@@ -1,10 +1,18 @@
 # RoboPilot
 
+## RoboPilot V3.6 · 物理抓持与短指令
+
+[当前标注标准、复现与 ReviewedDataset](robopilot_v3_6_data/physical/reviewed/README.md) · [逐段决策](robopilot_v3_6_data/physical/reviewed/reports/decisions.csv) · [35 项任务覆盖](robopilot_v3_6_data/physical/reviewed/reports/coverage.csv)
+
+数据入口独立选择，已有训练配置仍使用原数据版本。
+
 ## RoboPilot V3.5 · RoboDojo 实体级运动引导
 
 [技术方案](docs/RoboPilot_V3_3_Refined_Technical_Plan.md) · [数据构建与 Loader 使用](robopilot_v3_5_data/README.md) · [全量统计](robopilot_v3_5_data/reports/final_report.md) · [分任务覆盖率](robopilot_v3_5_data/reports/coverage_by_task.csv)
 
-本分支提供 V3.3 至 V3.5 的数据处理代码，保留 OpenWAM-α 原生视频和动作监督。RGB、标注 Sidecar、训练清单和权重需在本地准备。
+[第一版模型与审查结果](robopilot/README.md) · [模型配置](robopilot/config.yaml)
+
+本分支提供 V3.3 至 V3.6 的数据处理代码和第一版模型实现，保留 OpenWAM-α 原生视频和动作监督。RGB、标注 Sidecar、训练清单和权重需在本地准备。
 
 ## Wan-RoboMaster
 

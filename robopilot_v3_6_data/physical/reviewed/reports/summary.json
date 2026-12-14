@@ -1,0 +1,32 @@
+{
+  "tasks": 35,
+  "episodes": 3500,
+  "changed_episodes": 275,
+  "quality": {
+    "Transition": 1190049,
+    "NoGuidance": 327117,
+    "Conflict": 258887,
+    "Core": 80049
+  },
+  "totals": {
+    "windows": 1856102,
+    "old_guided": 1271262,
+    "guided": 1270098,
+    "guided_gain": 95,
+    "guided_loss": 1259,
+    "old_object": 533996,
+    "object": 520213,
+    "object_gain": 1277,
+    "object_loss": 15060,
+    "loss_still_guided": 13992
+  },
+  "checks": {
+    "issued_proxy": 62,
+    "spatial_samples": 1121,
+    "native_rows": 39,
+    "issued_eef_fallback": 314,
+    "unissued_segments": 50
+  },
+  "cases": 312,
+  "native_tasks": 26
+}

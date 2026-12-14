@@ -1,0 +1,22 @@
+{
+  "native_rows": 167,
+  "object_paths": 127,
+  "ongoing_slot_anchors": 172,
+  "verified_track": 110,
+  "goal_slot_anchors": 71,
+  "observed_post_object": 60,
+  "retired_slot_anchors": 111,
+  "stable_repeat_arms": 84,
+  "eef_paths": 66,
+  "paired_arms": 12,
+  "shared_object_windows": 1,
+  "pending_slot_anchors": 4,
+  "mallet_tip": 4,
+  "tasks": 35,
+  "quality": {
+    "Conflict": 2,
+    "NoGuidance": 2,
+    "Transition": 161,
+    "Core": 2
+  }
+}

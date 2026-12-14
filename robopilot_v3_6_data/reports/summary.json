@@ -1,0 +1,26 @@
+{
+  "windows": 1856102,
+  "tasks": 35,
+  "episodes": 3500,
+  "segments": 63310,
+  "quality": {
+    "Transition": 1190385,
+    "NoGuidance": 326600,
+    "Conflict": 258246,
+    "Core": 80871
+  },
+  "guided": 1271256,
+  "guided_pct": 68.491,
+  "v35_effective": 1205325,
+  "v35_to_v36_lost": 143898,
+  "newly_guided": 209829,
+  "fold_v35_multi_per_arm": 17639,
+  "fold_v36_multi_per_arm": 0,
+  "fold_v35": 24989,
+  "fold_v36": 27591,
+  "fold_dual_approach": 3491,
+  "fold_dual_carry": 4452,
+  "previous_guided": 853229,
+  "recovered": 418407,
+  "downgraded": 380
+}

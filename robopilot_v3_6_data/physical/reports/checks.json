@@ -1,0 +1,9 @@
+{
+  "effective_plans": 495,
+  "arm_windows": 16455,
+  "path_without_mask": 1456,
+  "native_rows": 33,
+  "spatial_rows": 1485,
+  "retired_or_padded": 1053,
+  "tasks": 13
+}

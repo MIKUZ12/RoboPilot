@@ -1,0 +1,29 @@
+version: '3.6'
+anchors: [16, 32]
+# Gripper fraction. Cross the midpoint, then reach the near-closed/open band.
+closed: 0.15
+opened: 0.85
+min_hold: 4
+# Physical motion in metres per recorded frame, from V3.5.
+step_m: 0.001
+jump_m: 0.080
+rest: 5
+# One quarter of an 8px cell to keep turns. Do not force a fixed number of vertices.
+rdp_px: 2.0
+min_path_px: 4.0
+# Existing quality thresholds
+new_ratio: 0.25
+min_conf: 0.45
+core_conf: 0.70
+# Lift followed by lateral translation vs returning to the initial pose.
+home_m: 0.01
+lift_xy_m: 0.004
+grip_band: 0.86
+# A distinct reversal needs an excursion of one grid cell on both sides.
+turn_px: 8
+turn_cos: -0.40
+support_rest: 20  # longer than a normal 5–12 frame finger closure
+belt_lift_m: 0.03  # lift beyond near-contact adjustment while grip remains closed
+# Stable short instructions. The old 4px test applies at issue only.
+hold_px: 4.0
+return_gap: 8  # V3.5 maximum connector gap

@@ -1,0 +1,32 @@
+{
+  "windows": {
+    "windows": 1856102,
+    "old_guided": 1271256,
+    "guided": 1271262,
+    "old_obj": 520085,
+    "obj": 533996,
+    "gain": 13911,
+    "loss": 0,
+    "guided_gain": 6,
+    "guided_loss": 0,
+    "proxy": 16455,
+    "moving_interval": 13356,
+    "tcp_contact": 6870,
+    "local_anchor": 7125,
+    "fitted_anchor": 2460,
+    "proxy_from_eef": 13905,
+    "proxy_new": 6,
+    "proxy_prev_obj": 2544
+  },
+  "quality": {
+    "Transition": 1190463,
+    "NoGuidance": 326594,
+    "Conflict": 258246,
+    "Core": 80799
+  },
+  "tasks": 13,
+  "accepted": 497,
+  "candidates": 9021,
+  "effective": 495,
+  "episodes": 335
+}
