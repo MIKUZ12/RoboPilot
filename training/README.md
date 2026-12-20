@@ -1,5 +1,7 @@
 # RoboPilot V3.7 训练复现
 
+[OpenWAM-α 在 RoboTwin 上的 Clean2Random 和 Full 微调设置，以及与本轮训练的差异](robotwin/OpenWAM_RoboTwin.md)
+
 | | RoboTwin Clean | RoboDojo 原版 + CF |
 |---|---|---|
 | 正式入口 | [rt37_cos10](robotwin/rt37_cos10/train.py) | [cf37_recovery](robodojo/cf37_recovery/train.py) |
