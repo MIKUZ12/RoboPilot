@@ -22,6 +22,33 @@
 
 ## RoboTwin
 
+### 10 轮训练怎么抽窗口
+
+本次使用固定比例分层抽样。采样器本身没有可训练参数。它在数据进入模型前选取专家演示中的起点。空间引导来自原始演示的双臂运动标注，Terra 不参与训练。模型中学习如何处理引导的是 Motion Encoder、Motion Injector 和联合预测网络。训练不会学习何时把动作交给 Terra。
+
+| 窗口分类 | 候选数 | 每轮抽取 | 占每轮比例 | 10 轮平均曝光 | 10 轮未抽中 |
+|---|---:|---:|---:|---:|---:|
+| Core | 22,327 | 137,440 | 25% | 61.56 | 0 |
+| Transition | 206,024 | 302,368 | 55% | 14.68 | 0 |
+| Conflict | 102,704 | 54,976 | 10% | 5.35 | 51 |
+| NoGuidance | 218,732 | 54,976 | 10% | 2.51 | 12,084 |
+
+- 每个窗口以当前时刻为起点，最多监督未来 32 个动作。Core 有能覆盖当前操作的高置信度计划。Transition 仍至少有一臂能使用引导，但附近有阶段切换、边界不确定或缺失运动等。Conflict 有候选计划但没有一臂可以安全保留。NoGuidance 在该时刻没有活动计划。判别使用训练演示的标签，评测不读未来动作。
+- 后两类仍用真实视频和动作做监督。两臂均不输入轨迹、对象参考或有效未来路径标签。不存在用错误轨迹配正确动作作为反事实正例的处理。Core 和 Transition 内部按左右臂实体类型组合分层，在原始频率中混入 10% 的均匀分布，单组密度相对原始频率最多放大 3 倍。
+- 抽取比例按整轮控制，单个 batch 可波动。每层打乱抽完后才循环。本轮每个 epoch 用 549,760 个样本位置，覆盖 338,303 个不同的窗口。10 轮总抽取 5,497,600 次，其中 4,398,080 次带引导，覆盖 537,652 个不同的起点。每次抽取独立选择颜色扰动与文本。重复同一窗口会复用其监督动作。
+- [分类规则](../robopilot_v3_6_data/intent.py#L121-L159) · [引导筛选](../robopilot_v3_6_data/v36_dataset.py#L44-L57) · [分层权重](../robopilot_v3_6_data/v36_sampling.py) · [按层洗牌与分卡](../robopilot/sampling.py#L85-L101) · [实际训练入口](robotwin/rt37_cos10/train.py#L61-L81) · [采样重放结果](records/window_exposure.json)
+
+以上为按冻结的原始窗口清单、配置、训练种子 350 和 16 个 rank 重放采样器的结果。训练日志保存了分组规模和比例，没有逐条保存索引。在仓库根目录按以下命令复算。无需 GPU、仿真器或模型权重。
+
+```bash
+source robopilot_v3_7_data/env.sh
+python3 training/robotwin/window_exposure.py \
+  robopilot_rt37_shared/manifests/windows.parquet \
+  training/records/robotwin_10ep.json
+```
+
+### 复现训练
+
 用原版 Clean 数据，文件布局为 `<task>/aloha-agilex_clean_50/aloha-agilex_clean_50/data/episode*.hdf5`。标注阶段需要 8 张 GPU。`RP_RT_HDF` 是经校验的 HDF5 暂存目录。已完成以下预处理时可以直接复用清单、标注、状态和暂存文件。
 
 ```bash

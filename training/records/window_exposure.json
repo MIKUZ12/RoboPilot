@@ -1,0 +1,68 @@
+{
+  "reconstructed": true,
+  "source": "Frozen manifest, seed and deterministic per-rank index sampler",
+  "windows": 549787,
+  "total": 5497600,
+  "unique": 537652,
+  "guided_candidates": 228351,
+  "guided_draws": 4398080,
+  "first_pass_unique": 338303,
+  "unique_by_epoch": [
+    338303,
+    338303,
+    338303,
+    338303,
+    338303,
+    338303,
+    338303,
+    338303,
+    338303,
+    338303
+  ],
+  "groups": {
+    "Core": {
+      "rows": 22327,
+      "epoch_draws": 137440,
+      "total_draws": 1374400,
+      "mean_draws": 61.5578,
+      "median_draws": 60.0,
+      "min_draws": 56,
+      "max_draws": 79,
+      "seen_once_or_more": 22327,
+      "never_seen": 0
+    },
+    "Transition": {
+      "rows": 206024,
+      "epoch_draws": 302368,
+      "total_draws": 3023680,
+      "mean_draws": 14.6763,
+      "median_draws": 14.0,
+      "min_draws": 10,
+      "max_draws": 49,
+      "seen_once_or_more": 206024,
+      "never_seen": 0
+    },
+    "Conflict": {
+      "rows": 102704,
+      "epoch_draws": 54976,
+      "total_draws": 549760,
+      "mean_draws": 5.3529,
+      "median_draws": 5.0,
+      "min_draws": 0,
+      "max_draws": 10,
+      "seen_once_or_more": 102653,
+      "never_seen": 51
+    },
+    "NoGuidance": {
+      "rows": 218732,
+      "epoch_draws": 54976,
+      "total_draws": 549760,
+      "mean_draws": 2.5134,
+      "median_draws": 2.0,
+      "min_draws": 0,
+      "max_draws": 9,
+      "seen_once_or_more": 206648,
+      "never_seen": 12084
+    }
+  }
+}
