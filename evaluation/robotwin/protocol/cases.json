@@ -1,0 +1,4502 @@
+[
+  {
+    "case": "c2c/adjust_bottle/seed-100001",
+    "mode": "c2c",
+    "task": "adjust_bottle",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the plastic soda bottle from the table head-up."
+  },
+  {
+    "case": "c2c/adjust_bottle/seed-100002",
+    "mode": "c2c",
+    "task": "adjust_bottle",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the bottle the green bottle"
+  },
+  {
+    "case": "c2c/adjust_bottle/seed-100005",
+    "mode": "c2c",
+    "task": "adjust_bottle",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the green plastic bottle with ridged bottom using the left arm in an upright position"
+  },
+  {
+    "case": "c2c/adjust_bottle/seed-100006",
+    "mode": "c2c",
+    "task": "adjust_bottle",
+    "seed": 100006,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the bottle with red screw cap head-up."
+  },
+  {
+    "case": "c2c/adjust_bottle/seed-100008",
+    "mode": "c2c",
+    "task": "adjust_bottle",
+    "seed": 100008,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the green bottle with white label from the table with the left arm"
+  },
+  {
+    "case": "c2c/beat_block_hammer/seed-100000",
+    "mode": "c2c",
+    "task": "beat_block_hammer",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the hammer with black handle and beat the block."
+  },
+  {
+    "case": "c2c/beat_block_hammer/seed-100002",
+    "mode": "c2c",
+    "task": "beat_block_hammer",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the hammer with black handle then beat block"
+  },
+  {
+    "case": "c2c/beat_block_hammer/seed-100003",
+    "mode": "c2c",
+    "task": "beat_block_hammer",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the hammer with black handle to strike the block"
+  },
+  {
+    "case": "c2c/beat_block_hammer/seed-100004",
+    "mode": "c2c",
+    "task": "beat_block_hammer",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the hammer with claw and smooth head and beat the block."
+  },
+  {
+    "case": "c2c/beat_block_hammer/seed-100006",
+    "mode": "c2c",
+    "task": "beat_block_hammer",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the hammer with claw and smooth head and hit the block"
+  },
+  {
+    "case": "c2c/blocks_ranking_rgb/seed-100000",
+    "mode": "c2c",
+    "task": "blocks_ranking_rgb",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Arrange red block, green block, and blue block from left to right in a row."
+  },
+  {
+    "case": "c2c/blocks_ranking_rgb/seed-100001",
+    "mode": "c2c",
+    "task": "blocks_ranking_rgb",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Place red block, green block, and blue block sequentially in a row, starting with red block."
+  },
+  {
+    "case": "c2c/blocks_ranking_rgb/seed-100002",
+    "mode": "c2c",
+    "task": "blocks_ranking_rgb",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Arrange red block, green block, and blue block side by side, starting with red block on the left."
+  },
+  {
+    "case": "c2c/blocks_ranking_rgb/seed-100003",
+    "mode": "c2c",
+    "task": "blocks_ranking_rgb",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Place red block on the left, then set green block to its right and blue block next to green block."
+  },
+  {
+    "case": "c2c/blocks_ranking_rgb/seed-100004",
+    "mode": "c2c",
+    "task": "blocks_ranking_rgb",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Use the left arm to arrange red block first, then use the right arm for green block, and finally use the right arm for blue block in a row."
+  },
+  {
+    "case": "c2c/blocks_ranking_size/seed-100000",
+    "mode": "c2c",
+    "task": "blocks_ranking_size",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Place large block, medium block, and small block in order at the center."
+  },
+  {
+    "case": "c2c/blocks_ranking_size/seed-100001",
+    "mode": "c2c",
+    "task": "blocks_ranking_size",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Move large block, medium block, and small block to the center table."
+  },
+  {
+    "case": "c2c/blocks_ranking_size/seed-100002",
+    "mode": "c2c",
+    "task": "blocks_ranking_size",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Move large block, medium block, and small block to the center table."
+  },
+  {
+    "case": "c2c/blocks_ranking_size/seed-100003",
+    "mode": "c2c",
+    "task": "blocks_ranking_size",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Place large block, medium block, and small block at the table center."
+  },
+  {
+    "case": "c2c/blocks_ranking_size/seed-100004",
+    "mode": "c2c",
+    "task": "blocks_ranking_size",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Place large block, medium block, and small block at the table center."
+  },
+  {
+    "case": "c2c/click_alarmclock/seed-100000",
+    "mode": "c2c",
+    "task": "click_alarmclock",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Click the top button of the alarm-clock with large numbers"
+  },
+  {
+    "case": "c2c/click_alarmclock/seed-100002",
+    "mode": "c2c",
+    "task": "click_alarmclock",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Tap the center top button of the alarm-clock with beige screen"
+  },
+  {
+    "case": "c2c/click_alarmclock/seed-100003",
+    "mode": "c2c",
+    "task": "click_alarmclock",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Press the alarm-clock with beige screen's center top button"
+  },
+  {
+    "case": "c2c/click_alarmclock/seed-100004",
+    "mode": "c2c",
+    "task": "click_alarmclock",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Click the top button of the alarm-clock for bedside table"
+  },
+  {
+    "case": "c2c/click_alarmclock/seed-100007",
+    "mode": "c2c",
+    "task": "click_alarmclock",
+    "seed": 100007,
+    "ordinal": 7,
+    "limit": 400,
+    "instruction": "Click the top button of the alarm-clock with beige screen"
+  },
+  {
+    "case": "c2c/click_bell/seed-100000",
+    "mode": "c2c",
+    "task": "click_bell",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Use the right arm to press the bell with raised round top's top center."
+  },
+  {
+    "case": "c2c/click_bell/seed-100001",
+    "mode": "c2c",
+    "task": "click_bell",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Find the blue bell with glossy finish and click its top center."
+  },
+  {
+    "case": "c2c/click_bell/seed-100002",
+    "mode": "c2c",
+    "task": "click_bell",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Direct the left arm to click the blue bell with glossy finish's top."
+  },
+  {
+    "case": "c2c/click_bell/seed-100003",
+    "mode": "c2c",
+    "task": "click_bell",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Find the lightweight bell with smooth surface and click its top center."
+  },
+  {
+    "case": "c2c/click_bell/seed-100004",
+    "mode": "c2c",
+    "task": "click_bell",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Direct the left arm to click the blue bell with glossy finish's top."
+  },
+  {
+    "case": "c2c/dump_bin_bigbin/seed-100002",
+    "mode": "c2c",
+    "task": "dump_bin_bigbin",
+    "seed": 100002,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Lift the plastic tiny trashbin for tables and transfer the contents."
+  },
+  {
+    "case": "c2c/dump_bin_bigbin/seed-100004",
+    "mode": "c2c",
+    "task": "dump_bin_bigbin",
+    "seed": 100004,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Pour the small bin for table waste into the big bin."
+  },
+  {
+    "case": "c2c/dump_bin_bigbin/seed-100005",
+    "mode": "c2c",
+    "task": "dump_bin_bigbin",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Lift the plastic tiny trashbin for tables and transfer the contents."
+  },
+  {
+    "case": "c2c/dump_bin_bigbin/seed-100007",
+    "mode": "c2c",
+    "task": "dump_bin_bigbin",
+    "seed": 100007,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Pick up the rectangular light gray trash bin and pour it."
+  },
+  {
+    "case": "c2c/dump_bin_bigbin/seed-100010",
+    "mode": "c2c",
+    "task": "dump_bin_bigbin",
+    "seed": 100010,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Pick up the lightweight round tabletop trashbin and pour it."
+  },
+  {
+    "case": "c2c/grab_roller/seed-100000",
+    "mode": "c2c",
+    "task": "grab_roller",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Use both arms to grab the light brown cylindrical roller."
+  },
+  {
+    "case": "c2c/grab_roller/seed-100001",
+    "mode": "c2c",
+    "task": "grab_roller",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the roller with tapered ends on the table with arms."
+  },
+  {
+    "case": "c2c/grab_roller/seed-100002",
+    "mode": "c2c",
+    "task": "grab_roller",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use arms to grab the smooth wooden roller."
+  },
+  {
+    "case": "c2c/grab_roller/seed-100003",
+    "mode": "c2c",
+    "task": "grab_roller",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Reach and grab the smooth wooden roller with both arms"
+  },
+  {
+    "case": "c2c/grab_roller/seed-100004",
+    "mode": "c2c",
+    "task": "grab_roller",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the roller with tapered ends on the table using arms"
+  },
+  {
+    "case": "c2c/handover_block/seed-100000",
+    "mode": "c2c",
+    "task": "handover_block",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Grab the red block using the left arm."
+  },
+  {
+    "case": "c2c/handover_block/seed-100002",
+    "mode": "c2c",
+    "task": "handover_block",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm, switch to the right arm, and set it on the blue pad."
+  },
+  {
+    "case": "c2c/handover_block/seed-100003",
+    "mode": "c2c",
+    "task": "handover_block",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Pass the red block to the right arm and set it down."
+  },
+  {
+    "case": "c2c/handover_block/seed-100004",
+    "mode": "c2c",
+    "task": "handover_block",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm."
+  },
+  {
+    "case": "c2c/handover_block/seed-100005",
+    "mode": "c2c",
+    "task": "handover_block",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm, switch to the right arm, and set it on the blue pad."
+  },
+  {
+    "case": "c2c/handover_mic/seed-100000",
+    "mode": "c2c",
+    "task": "handover_mic",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Pick up the black and white plastic microphone and hand it over"
+  },
+  {
+    "case": "c2c/handover_mic/seed-100001",
+    "mode": "c2c",
+    "task": "handover_mic",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Pick up the lightweight handheld microphone and hand it over"
+  },
+  {
+    "case": "c2c/handover_mic/seed-100002",
+    "mode": "c2c",
+    "task": "handover_mic",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Use one arm to hold the compact microphone with two parts and hand it over."
+  },
+  {
+    "case": "c2c/handover_mic/seed-100003",
+    "mode": "c2c",
+    "task": "handover_mic",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Pick up the long teal microphone with white grooves and hand it over"
+  },
+  {
+    "case": "c2c/handover_mic/seed-100005",
+    "mode": "c2c",
+    "task": "handover_mic",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Pick up the microphone used for audio input and transfer it to the other hand."
+  },
+  {
+    "case": "c2c/hanging_mug/seed-100000",
+    "mode": "c2c",
+    "task": "hanging_mug",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 900,
+    "instruction": "Grab the white coffee mug, turn it, set it on the table, then hang it on the medium-sized rack."
+  },
+  {
+    "case": "c2c/hanging_mug/seed-100001",
+    "mode": "c2c",
+    "task": "hanging_mug",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 900,
+    "instruction": "Grab the ceramic mug, turn it, set it on the table, then hang it on the rack with straight and slanted rods."
+  },
+  {
+    "case": "c2c/hanging_mug/seed-100002",
+    "mode": "c2c",
+    "task": "hanging_mug",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 900,
+    "instruction": "Pick up the cylindrical mug, rotate it, place it on the table, and hang it on the medium-sized rack."
+  },
+  {
+    "case": "c2c/hanging_mug/seed-100003",
+    "mode": "c2c",
+    "task": "hanging_mug",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 900,
+    "instruction": "Grab the mug with rounded bottom and handle on the table, rotate it, set it down in the middle, then hang it onto the dark gray rack with flat back."
+  },
+  {
+    "case": "c2c/hanging_mug/seed-100004",
+    "mode": "c2c",
+    "task": "hanging_mug",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 900,
+    "instruction": "Grab the printed beige mug on the table, rotate it, set it down in the middle, then hang it onto the medium-sized rack."
+  },
+  {
+    "case": "c2c/lift_pot/seed-100000",
+    "mode": "c2c",
+    "task": "lift_pot",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Hold the gray kitchenpot with rounded edges firmly and lift it"
+  },
+  {
+    "case": "c2c/lift_pot/seed-100002",
+    "mode": "c2c",
+    "task": "lift_pot",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Lift the dark gray cooking kitchenpot using both arms"
+  },
+  {
+    "case": "c2c/lift_pot/seed-100003",
+    "mode": "c2c",
+    "task": "lift_pot",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Together lift the dark gray cooking kitchenpot up"
+  },
+  {
+    "case": "c2c/lift_pot/seed-100005",
+    "mode": "c2c",
+    "task": "lift_pot",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use both arms to lift the gray kitchenpot with rounded edges"
+  },
+  {
+    "case": "c2c/lift_pot/seed-100009",
+    "mode": "c2c",
+    "task": "lift_pot",
+    "seed": 100009,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Hold the dark gray cooking kitchenpot firmly and lift it"
+  },
+  {
+    "case": "c2c/move_can_pot/seed-100000",
+    "mode": "c2c",
+    "task": "move_can_pot",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the metal body sauce can and move it near the kitchenpot for stovetop boiling"
+  },
+  {
+    "case": "c2c/move_can_pot/seed-100001",
+    "mode": "c2c",
+    "task": "move_can_pot",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the medium-size cylindrical sauce can and set it beside the kitchenpot with smooth matte body"
+  },
+  {
+    "case": "c2c/move_can_pot/seed-100002",
+    "mode": "c2c",
+    "task": "move_can_pot",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the smooth sauce can and place it by the kitchenpot for stovetop boiling"
+  },
+  {
+    "case": "c2c/move_can_pot/seed-100003",
+    "mode": "c2c",
+    "task": "move_can_pot",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to pick up the yellow label on sauce can and move it beside the shiny black kitchenpot"
+  },
+  {
+    "case": "c2c/move_can_pot/seed-100004",
+    "mode": "c2c",
+    "task": "move_can_pot",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the medium sauce can with white label and place it beside the blue kitchenpot"
+  },
+  {
+    "case": "c2c/move_pillbottle_pad/seed-100001",
+    "mode": "c2c",
+    "task": "move_pillbottle_pad",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick the hand-sized bottle with screw cap and set it on the pad"
+  },
+  {
+    "case": "c2c/move_pillbottle_pad/seed-100002",
+    "mode": "c2c",
+    "task": "move_pillbottle_pad",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the orange capped bottle and set it on the pad"
+  },
+  {
+    "case": "c2c/move_pillbottle_pad/seed-100004",
+    "mode": "c2c",
+    "task": "move_pillbottle_pad",
+    "seed": 100004,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick the white bottle for storing items and set it on the pad"
+  },
+  {
+    "case": "c2c/move_pillbottle_pad/seed-100005",
+    "mode": "c2c",
+    "task": "move_pillbottle_pad",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the cylindrical bottle with ribbed cap and place it"
+  },
+  {
+    "case": "c2c/move_pillbottle_pad/seed-100006",
+    "mode": "c2c",
+    "task": "move_pillbottle_pad",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the white bottle with teal ends and set it on the pad"
+  },
+  {
+    "case": "c2c/move_playingcard_away/seed-100000",
+    "mode": "c2c",
+    "task": "move_playingcard_away",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the gold text on playing cards box and move it outward."
+  },
+  {
+    "case": "c2c/move_playingcard_away/seed-100001",
+    "mode": "c2c",
+    "task": "move_playingcard_away",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the black box with smooth surface and relocate it."
+  },
+  {
+    "case": "c2c/move_playingcard_away/seed-100002",
+    "mode": "c2c",
+    "task": "move_playingcard_away",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the small packet of playingcards and relocate it."
+  },
+  {
+    "case": "c2c/move_playingcard_away/seed-100003",
+    "mode": "c2c",
+    "task": "move_playingcard_away",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Lift the hard black box for card deck from the table and shift it."
+  },
+  {
+    "case": "c2c/move_playingcard_away/seed-100004",
+    "mode": "c2c",
+    "task": "move_playingcard_away",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick up the rectangular playingcards pack and move it outward."
+  },
+  {
+    "case": "c2c/move_stapler_pad/seed-100000",
+    "mode": "c2c",
+    "task": "move_stapler_pad",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Move the rectangular stapler with curved corners to the Cyan colored mat"
+  },
+  {
+    "case": "c2c/move_stapler_pad/seed-100001",
+    "mode": "c2c",
+    "task": "move_stapler_pad",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the right arm to move the white stapler to Magenta mat"
+  },
+  {
+    "case": "c2c/move_stapler_pad/seed-100002",
+    "mode": "c2c",
+    "task": "move_stapler_pad",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Place the red stapler with silver chamber on the Black colored mat."
+  },
+  {
+    "case": "c2c/move_stapler_pad/seed-100003",
+    "mode": "c2c",
+    "task": "move_stapler_pad",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the stapler with white loading section and set it on Cyan mat"
+  },
+  {
+    "case": "c2c/move_stapler_pad/seed-100004",
+    "mode": "c2c",
+    "task": "move_stapler_pad",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Place the red stapler with silver chamber on the Green colored mat."
+  },
+  {
+    "case": "c2c/open_laptop/seed-100000",
+    "mode": "c2c",
+    "task": "open_laptop",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Lift the laptop with glossy black display using the left arm."
+  },
+  {
+    "case": "c2c/open_laptop/seed-100001",
+    "mode": "c2c",
+    "task": "open_laptop",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Open the foldable laptop using the right arm."
+  },
+  {
+    "case": "c2c/open_laptop/seed-100002",
+    "mode": "c2c",
+    "task": "open_laptop",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Open the sleek laptop with one motion."
+  },
+  {
+    "case": "c2c/open_laptop/seed-100003",
+    "mode": "c2c",
+    "task": "open_laptop",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Open the medium laptop with black case with care"
+  },
+  {
+    "case": "c2c/open_laptop/seed-100004",
+    "mode": "c2c",
+    "task": "open_laptop",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Lift the black laptop with shiny hinges using the left arm"
+  },
+  {
+    "case": "c2c/open_microwave/seed-100000",
+    "mode": "c2c",
+    "task": "open_microwave",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1500,
+    "instruction": "Open the gray and yellow rectangular microwave by pulling its door handle."
+  },
+  {
+    "case": "c2c/open_microwave/seed-100001",
+    "mode": "c2c",
+    "task": "open_microwave",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1500,
+    "instruction": "Open the medium-sized microwave with angled walls by pulling its door handle."
+  },
+  {
+    "case": "c2c/open_microwave/seed-100002",
+    "mode": "c2c",
+    "task": "open_microwave",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1500,
+    "instruction": "Use the left arm to pull the handle of the medium-sized rectangular microwave with textured top."
+  },
+  {
+    "case": "c2c/open_microwave/seed-100003",
+    "mode": "c2c",
+    "task": "open_microwave",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1500,
+    "instruction": "Grab the medium-sized rectangular microwave with textured top's handle and pull to open it."
+  },
+  {
+    "case": "c2c/open_microwave/seed-100004",
+    "mode": "c2c",
+    "task": "open_microwave",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1500,
+    "instruction": "Locate the medium-sized microwave with angled walls and open it using the left arm."
+  },
+  {
+    "case": "c2c/pick_diverse_bottles/seed-100000",
+    "mode": "c2c",
+    "task": "pick_diverse_bottles",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up both the liquid container dark brown plastic and the bottle with white and yellow label together."
+  },
+  {
+    "case": "c2c/pick_diverse_bottles/seed-100002",
+    "mode": "c2c",
+    "task": "pick_diverse_bottles",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use each arm to grab the hand-sized bottle with ridged bottom and the hand-sized yellow plastic bottle."
+  },
+  {
+    "case": "c2c/pick_diverse_bottles/seed-100007",
+    "mode": "c2c",
+    "task": "pick_diverse_bottles",
+    "seed": 100007,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the yellow bottle for liquid storage and the glossy brown bottle together."
+  },
+  {
+    "case": "c2c/pick_diverse_bottles/seed-100009",
+    "mode": "c2c",
+    "task": "pick_diverse_bottles",
+    "seed": 100009,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Lift the bottle with green label and white lid using one arm and lift the plastic soda bottle using the other."
+  },
+  {
+    "case": "c2c/pick_diverse_bottles/seed-100012",
+    "mode": "c2c",
+    "task": "pick_diverse_bottles",
+    "seed": 100012,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Lift the green bottle with white label using one arm and lift the bottle with white cap using the other."
+  },
+  {
+    "case": "c2c/pick_dual_bottles/seed-100000",
+    "mode": "c2c",
+    "task": "pick_dual_bottles",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the plastic soda bottle with one arm, grab the green plastic bottle with ridged bottom with the other."
+  },
+  {
+    "case": "c2c/pick_dual_bottles/seed-100001",
+    "mode": "c2c",
+    "task": "pick_dual_bottles",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Take hold of the bottle with red screw cap and the green bottle with white label at once."
+  },
+  {
+    "case": "c2c/pick_dual_bottles/seed-100003",
+    "mode": "c2c",
+    "task": "pick_dual_bottles",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the bottle with red screw cap and the green plastic bottle with ridged bottom simultaneously."
+  },
+  {
+    "case": "c2c/pick_dual_bottles/seed-100004",
+    "mode": "c2c",
+    "task": "pick_dual_bottles",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick up the plastic soda bottle and the green bottle with white label simultaneously."
+  },
+  {
+    "case": "c2c/pick_dual_bottles/seed-100005",
+    "mode": "c2c",
+    "task": "pick_dual_bottles",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use one arm to grab the plastic soda bottle, the other for the green plastic bottle with ridged bottom."
+  },
+  {
+    "case": "c2c/place_a2b_left/seed-100000",
+    "mode": "c2c",
+    "task": "place_a2b_left",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the soap bar shaped rectangular and place left of the toycar with rounded edges"
+  },
+  {
+    "case": "c2c/place_a2b_left/seed-100001",
+    "mode": "c2c",
+    "task": "place_a2b_left",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Place the rounded loaf bread to the left of the small rounded plastic mouse using the right arm"
+  },
+  {
+    "case": "c2c/place_a2b_left/seed-100003",
+    "mode": "c2c",
+    "task": "place_a2b_left",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Set the smooth metal bell down to the left of the hand-sized dark gray mouse"
+  },
+  {
+    "case": "c2c/place_a2b_left/seed-100004",
+    "mode": "c2c",
+    "task": "place_a2b_left",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Set the rectangular playingcards case with patterns down to the left of the beige box with golden decoration"
+  },
+  {
+    "case": "c2c/place_a2b_left/seed-100005",
+    "mode": "c2c",
+    "task": "place_a2b_left",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Set the red stapler with silver chamber on the left side of the woodenblock with circular sides."
+  },
+  {
+    "case": "c2c/place_a2b_right/seed-100000",
+    "mode": "c2c",
+    "task": "place_a2b_right",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Place the soap bar shaped rectangular on the right of the toycar with rounded edges."
+  },
+  {
+    "case": "c2c/place_a2b_right/seed-100001",
+    "mode": "c2c",
+    "task": "place_a2b_right",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Set the rounded loaf bread on the right of the small rounded plastic mouse."
+  },
+  {
+    "case": "c2c/place_a2b_right/seed-100002",
+    "mode": "c2c",
+    "task": "place_a2b_right",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Place the small loaf-shaped bread on the toycar with smooth finish's right side."
+  },
+  {
+    "case": "c2c/place_a2b_right/seed-100003",
+    "mode": "c2c",
+    "task": "place_a2b_right",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Set the smooth metal bell to the right of the hand-sized dark gray mouse."
+  },
+  {
+    "case": "c2c/place_a2b_right/seed-100004",
+    "mode": "c2c",
+    "task": "place_a2b_right",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Put the coffee-box rectangular with smooth texture to the right of the rectangular phone."
+  },
+  {
+    "case": "c2c/place_bread_basket/seed-100000",
+    "mode": "c2c",
+    "task": "place_bread_basket",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Use one arm to grab the spongy golden brown bread, drop in the rectangular light brown breadbasket."
+  },
+  {
+    "case": "c2c/place_bread_basket/seed-100001",
+    "mode": "c2c",
+    "task": "place_bread_basket",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the rectangular bread loaf and the bread with golden crust and drop them into the rectangular breadbasket."
+  },
+  {
+    "case": "c2c/place_bread_basket/seed-100002",
+    "mode": "c2c",
+    "task": "place_bread_basket",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the round braided loaf and drop it into the light wooden breadbasket."
+  },
+  {
+    "case": "c2c/place_bread_basket/seed-100004",
+    "mode": "c2c",
+    "task": "place_bread_basket",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Pick the bread loaf with soft surface and drop it in the round beige breadbasket"
+  },
+  {
+    "case": "c2c/place_bread_basket/seed-100005",
+    "mode": "c2c",
+    "task": "place_bread_basket",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Use one arm to grab the soft bread with golden edges and the soft rectangular bread loaf, drop in the beige breadbasket."
+  },
+  {
+    "case": "c2c/place_bread_skillet/seed-100004",
+    "mode": "c2c",
+    "task": "place_bread_skillet",
+    "seed": 100004,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Pick the spongy golden brown bread up and place it in the dark skillet with shiny finish"
+  },
+  {
+    "case": "c2c/place_bread_skillet/seed-100005",
+    "mode": "c2c",
+    "task": "place_bread_skillet",
+    "seed": 100005,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Pick up the bread loaf with soft surface and drop it into the round cast-iron skillet"
+  },
+  {
+    "case": "c2c/place_bread_skillet/seed-100006",
+    "mode": "c2c",
+    "task": "place_bread_skillet",
+    "seed": 100006,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the rounded oval bread and place it into the iron skillet for frying foods."
+  },
+  {
+    "case": "c2c/place_bread_skillet/seed-100015",
+    "mode": "c2c",
+    "task": "place_bread_skillet",
+    "seed": 100015,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Grab the oval-shaped soft bread and drop it into the pan-shaped skillet with hole in handle."
+  },
+  {
+    "case": "c2c/place_bread_skillet/seed-100018",
+    "mode": "c2c",
+    "task": "place_bread_skillet",
+    "seed": 100018,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Use the left arm to move the oval bread to the dark skillet with shiny finish."
+  },
+  {
+    "case": "c2c/place_burger_fries/seed-100000",
+    "mode": "c2c",
+    "task": "place_burger_fries",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Use both arms to place the small rectangular hamburg and the golden crispy fries inside red box on the green tray."
+  },
+  {
+    "case": "c2c/place_burger_fries/seed-100001",
+    "mode": "c2c",
+    "task": "place_burger_fries",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Use both arms to grab the cardboard hamburg box and the golden fries in red holder and set them on the medium flat tray."
+  },
+  {
+    "case": "c2c/place_burger_fries/seed-100003",
+    "mode": "c2c",
+    "task": "place_burger_fries",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the small yellow-marked hamburg wrapper and the Golden fries in red carton box together, setting them on the medium green tray for carrying."
+  },
+  {
+    "case": "c2c/place_burger_fries/seed-100004",
+    "mode": "c2c",
+    "task": "place_burger_fries",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Use both arms to grab the hamburg with white and orange and the Crispy potato fries with red box and set them on the beige tray with soft edges."
+  },
+  {
+    "case": "c2c/place_burger_fries/seed-100005",
+    "mode": "c2c",
+    "task": "place_burger_fries",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Pick up the compact hamburg box and the golden crispy fries inside red box together, then drop on the medium beige plastic tray"
+  },
+  {
+    "case": "c2c/place_can_basket/seed-100000",
+    "mode": "c2c",
+    "task": "place_can_basket",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Pick the palm-sized red metal Coca-Cola can, put it in the yellow rectangular basket with dual grips, then lift the yellow rectangular basket with dual grips."
+  },
+  {
+    "case": "c2c/place_can_basket/seed-100001",
+    "mode": "c2c",
+    "task": "place_can_basket",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the can with red body, drop it in the medium basket with smooth texture, and lift the medium basket with smooth texture."
+  },
+  {
+    "case": "c2c/place_can_basket/seed-100002",
+    "mode": "c2c",
+    "task": "place_can_basket",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the cylindrical can with bright colors and put it in the yellow basket with open slots, then lift the yellow basket with open slots."
+  },
+  {
+    "case": "c2c/place_can_basket/seed-100003",
+    "mode": "c2c",
+    "task": "place_can_basket",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Use the left arm to pick the small red soda can, drop it into the yellow rectangular basket with dual grips, then lift the yellow rectangular basket with dual grips."
+  },
+  {
+    "case": "c2c/place_can_basket/seed-100004",
+    "mode": "c2c",
+    "task": "place_can_basket",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Use the right arm to pick the cylindrical can with smooth surface, drop it into the yellow basket with open slots, then lift the yellow basket with open slots."
+  },
+  {
+    "case": "c2c/place_cans_plasticbox/seed-100000",
+    "mode": "c2c",
+    "task": "place_cans_plasticbox",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Grab the small red soda can, drop it into the medium-sized smooth plasticbox. Repeat for the cylindrical can with smooth surface."
+  },
+  {
+    "case": "c2c/place_cans_plasticbox/seed-100001",
+    "mode": "c2c",
+    "task": "place_cans_plasticbox",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 800,
+    "instruction": "Grab the red can with white top and drop it into the rectangular plasticbox, then do the same for the hand-sized can with metallic finish."
+  },
+  {
+    "case": "c2c/place_cans_plasticbox/seed-100002",
+    "mode": "c2c",
+    "task": "place_cans_plasticbox",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Grab the light brown cylindrical can and drop it into the rectangular plasticbox with locking clips, then do the same for the red can."
+  },
+  {
+    "case": "c2c/place_cans_plasticbox/seed-100003",
+    "mode": "c2c",
+    "task": "place_cans_plasticbox",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Grab the cylindrical can with smooth surface, drop it in the rectangular plasticbox with locking clips, and do the same for the red can."
+  },
+  {
+    "case": "c2c/place_cans_plasticbox/seed-100004",
+    "mode": "c2c",
+    "task": "place_cans_plasticbox",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Grab the can with gold logo design and drop it into the rectangular plasticbox with locking clips, then do the same for the can with red body."
+  },
+  {
+    "case": "c2c/place_container_plate/seed-100000",
+    "mode": "c2c",
+    "task": "place_container_plate",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab container with the small smooth brown-rimmed bowl, place it on the smooth round plate for serving."
+  },
+  {
+    "case": "c2c/place_container_plate/seed-100003",
+    "mode": "c2c",
+    "task": "place_container_plate",
+    "seed": 100003,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab container with the cup made of metal, place it on the gray plate for dining."
+  },
+  {
+    "case": "c2c/place_container_plate/seed-100004",
+    "mode": "c2c",
+    "task": "place_container_plate",
+    "seed": 100004,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Move the brown cylinder cup holds liquids to set the container on the gray plate"
+  },
+  {
+    "case": "c2c/place_container_plate/seed-100005",
+    "mode": "c2c",
+    "task": "place_container_plate",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Place the container onto the gray plate for dining with the smooth bowl with glossy finish"
+  },
+  {
+    "case": "c2c/place_container_plate/seed-100006",
+    "mode": "c2c",
+    "task": "place_container_plate",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Move the cup made of metal to set the container on the gray plate for dining"
+  },
+  {
+    "case": "c2c/place_dual_shoes/seed-100001",
+    "mode": "c2c",
+    "task": "place_dual_shoes",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Grab two the white shoe, point tips left, place in the rectangular Nike box for shoes."
+  },
+  {
+    "case": "c2c/place_dual_shoes/seed-100002",
+    "mode": "c2c",
+    "task": "place_dual_shoes",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Pick up two the shoe with black stripes, tips left, into the medium cardboard shoe-box."
+  },
+  {
+    "case": "c2c/place_dual_shoes/seed-100003",
+    "mode": "c2c",
+    "task": "place_dual_shoes",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Pick up two the beige-soled walking sneaker, tips left, into the orange box for keeping shoes."
+  },
+  {
+    "case": "c2c/place_dual_shoes/seed-100004",
+    "mode": "c2c",
+    "task": "place_dual_shoes",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Put a pair of the black-striped white shoe in the the medium cardboard shoe-box, tips pointing left."
+  },
+  {
+    "case": "c2c/place_dual_shoes/seed-100007",
+    "mode": "c2c",
+    "task": "place_dual_shoes",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Lift two the black-accented white shoe, tips pointing left, into the orange box for keeping shoes."
+  },
+  {
+    "case": "c2c/place_empty_cup/seed-100000",
+    "mode": "c2c",
+    "task": "place_empty_cup",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Pick the handheld round blue cup and position it on the small drink-protecting wooden coaster"
+  },
+  {
+    "case": "c2c/place_empty_cup/seed-100001",
+    "mode": "c2c",
+    "task": "place_empty_cup",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Place the small smooth cup onto the light gray coaster"
+  },
+  {
+    "case": "c2c/place_empty_cup/seed-100002",
+    "mode": "c2c",
+    "task": "place_empty_cup",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Set the blue cup on top of the disc-shaped light gray coaster."
+  },
+  {
+    "case": "c2c/place_empty_cup/seed-100004",
+    "mode": "c2c",
+    "task": "place_empty_cup",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Place the small smooth cup onto the light gray coaster."
+  },
+  {
+    "case": "c2c/place_empty_cup/seed-100005",
+    "mode": "c2c",
+    "task": "place_empty_cup",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Place the small smooth cup on top of the light gray coaster."
+  },
+  {
+    "case": "c2c/place_fan/seed-100002",
+    "mode": "c2c",
+    "task": "place_fan",
+    "seed": 100002,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Place the white desk fan onto the Tan colored mat facing the robot."
+  },
+  {
+    "case": "c2c/place_fan/seed-100003",
+    "mode": "c2c",
+    "task": "place_fan",
+    "seed": 100003,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the fan with small round shape and set it on the Beige mat facing the robot."
+  },
+  {
+    "case": "c2c/place_fan/seed-100004",
+    "mode": "c2c",
+    "task": "place_fan",
+    "seed": 100004,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Grab the plastic fan with the left arm and position it on the Turquoise mat facing the robot."
+  },
+  {
+    "case": "c2c/place_fan/seed-100005",
+    "mode": "c2c",
+    "task": "place_fan",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the plastic fan with the right arm and position it on the Brown mat facing the robot."
+  },
+  {
+    "case": "c2c/place_fan/seed-100006",
+    "mode": "c2c",
+    "task": "place_fan",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the portable curved handle fan and place it on the Silver mat facing the robot."
+  },
+  {
+    "case": "c2c/place_mouse_pad/seed-100000",
+    "mode": "c2c",
+    "task": "place_mouse_pad",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the wireless mouse with left and right buttons with the left arm and drop it onto the Cyan mat."
+  },
+  {
+    "case": "c2c/place_mouse_pad/seed-100001",
+    "mode": "c2c",
+    "task": "place_mouse_pad",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the flat-bottomed mouse and set it on the Black mat."
+  },
+  {
+    "case": "c2c/place_mouse_pad/seed-100002",
+    "mode": "c2c",
+    "task": "place_mouse_pad",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick the small rounded plastic mouse and position it on the Black colored mat."
+  },
+  {
+    "case": "c2c/place_mouse_pad/seed-100003",
+    "mode": "c2c",
+    "task": "place_mouse_pad",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick up the the wireless mouse with left and right buttons and set it on the Cyan mat."
+  },
+  {
+    "case": "c2c/place_mouse_pad/seed-100004",
+    "mode": "c2c",
+    "task": "place_mouse_pad",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the the small rounded plastic mouse and position it on the Green mat."
+  },
+  {
+    "case": "c2c/place_object_basket/seed-100000",
+    "mode": "c2c",
+    "task": "place_object_basket",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Grab the playable toycar with rolling wheels and put it into the yellow rectangular basket with dual grips."
+  },
+  {
+    "case": "c2c/place_object_basket/seed-100003",
+    "mode": "c2c",
+    "task": "place_object_basket",
+    "seed": 100003,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the toycar with rounded body, put it in the yellow basket with open slots, move the yellow basket with open slots."
+  },
+  {
+    "case": "c2c/place_object_basket/seed-100008",
+    "mode": "c2c",
+    "task": "place_object_basket",
+    "seed": 100008,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the hard black box for card deck, put it in the yellow basket with open slots, move the yellow basket with open slots."
+  },
+  {
+    "case": "c2c/place_object_basket/seed-100010",
+    "mode": "c2c",
+    "task": "place_object_basket",
+    "seed": 100010,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Grab the tiny pink car with four wheels and put it into the yellow basket with open slots."
+  },
+  {
+    "case": "c2c/place_object_basket/seed-100011",
+    "mode": "c2c",
+    "task": "place_object_basket",
+    "seed": 100011,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Pick up the rectangular red playingcards holder and drop in the medium basket with smooth texture."
+  },
+  {
+    "case": "c2c/place_object_scale/seed-100000",
+    "mode": "c2c",
+    "task": "place_object_scale",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the bell with raised round top and put it on the lightweight electronicscale for measuring weight"
+  },
+  {
+    "case": "c2c/place_object_scale/seed-100002",
+    "mode": "c2c",
+    "task": "place_object_scale",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the mouse with scroll wheel and drop it on the electronicscale with rectangular base"
+  },
+  {
+    "case": "c2c/place_object_scale/seed-100003",
+    "mode": "c2c",
+    "task": "place_object_scale",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the lightweight bell with smooth surface and set it on the electronicscale flat base and stand"
+  },
+  {
+    "case": "c2c/place_object_scale/seed-100004",
+    "mode": "c2c",
+    "task": "place_object_scale",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick the dark gray wireless mouse up and put it on the electronicscale with circular platform"
+  },
+  {
+    "case": "c2c/place_object_scale/seed-100006",
+    "mode": "c2c",
+    "task": "place_object_scale",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the red plastic stapler and put it on the electronicscale featuring gold accents"
+  },
+  {
+    "case": "c2c/place_object_stand/seed-100000",
+    "mode": "c2c",
+    "task": "place_object_stand",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Use the right arm to place the small rounded plastic mouse on the rectangular base displaystand"
+  },
+  {
+    "case": "c2c/place_object_stand/seed-100001",
+    "mode": "c2c",
+    "task": "place_object_stand",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to place the small stapler with simple design on the black frame displaystand with open sides."
+  },
+  {
+    "case": "c2c/place_object_stand/seed-100002",
+    "mode": "c2c",
+    "task": "place_object_stand",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Set the teal toycar onto the rectangular base displaystand using the right arm."
+  },
+  {
+    "case": "c2c/place_object_stand/seed-100003",
+    "mode": "c2c",
+    "task": "place_object_stand",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the stapler with silver metal top, then place it on the displaystand with angled sides"
+  },
+  {
+    "case": "c2c/place_object_stand/seed-100004",
+    "mode": "c2c",
+    "task": "place_object_stand",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Place the dark gray computer mouse with logo on the displaystand with angled sides using the left arm."
+  },
+  {
+    "case": "c2c/place_phone_stand/seed-100000",
+    "mode": "c2c",
+    "task": "place_phone_stand",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Set the modern phone on the silver arm phonestand."
+  },
+  {
+    "case": "c2c/place_phone_stand/seed-100001",
+    "mode": "c2c",
+    "task": "place_phone_stand",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Set the phone with rounded edges on the silver arm phonestand."
+  },
+  {
+    "case": "c2c/place_phone_stand/seed-100002",
+    "mode": "c2c",
+    "task": "place_phone_stand",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Set the palm-sized phone with glossy finish on the angled brown phonestand."
+  },
+  {
+    "case": "c2c/place_phone_stand/seed-100005",
+    "mode": "c2c",
+    "task": "place_phone_stand",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Set the handheld phone with silver frame on the L-shaped smooth brown phonestand."
+  },
+  {
+    "case": "c2c/place_phone_stand/seed-100006",
+    "mode": "c2c",
+    "task": "place_phone_stand",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Set the smartphone with black display on the adjustable phone holder."
+  },
+  {
+    "case": "c2c/place_shoe/seed-100000",
+    "mode": "c2c",
+    "task": "place_shoe",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Grab the brown footwear with smooth texture and set it on the mat"
+  },
+  {
+    "case": "c2c/place_shoe/seed-100001",
+    "mode": "c2c",
+    "task": "place_shoe",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Pick up the casual brown shoe from the table and set it on the mat"
+  },
+  {
+    "case": "c2c/place_shoe/seed-100002",
+    "mode": "c2c",
+    "task": "place_shoe",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the shoe model with ribbed sole and set it on the mat"
+  },
+  {
+    "case": "c2c/place_shoe/seed-100003",
+    "mode": "c2c",
+    "task": "place_shoe",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Grab the brown footwear with smooth texture off the table and drop it on the mat"
+  },
+  {
+    "case": "c2c/place_shoe/seed-100004",
+    "mode": "c2c",
+    "task": "place_shoe",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Use the right arm to grab the casual brown shoe from the table and place it on the mat"
+  },
+  {
+    "case": "c2c/press_stapler/seed-100000",
+    "mode": "c2c",
+    "task": "press_stapler",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Use the left arm to press the rectangular stapler with curved corners."
+  },
+  {
+    "case": "c2c/press_stapler/seed-100002",
+    "mode": "c2c",
+    "task": "press_stapler",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Press the red plastic stapler firmly using your arm."
+  },
+  {
+    "case": "c2c/press_stapler/seed-100003",
+    "mode": "c2c",
+    "task": "press_stapler",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the right arm to press the stapler the plastic stapler."
+  },
+  {
+    "case": "c2c/press_stapler/seed-100004",
+    "mode": "c2c",
+    "task": "press_stapler",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Press down on the red stapler with silver chamber firmly using the left arm."
+  },
+  {
+    "case": "c2c/press_stapler/seed-100005",
+    "mode": "c2c",
+    "task": "press_stapler",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the right arm to press down on the paper stapler with curved handle."
+  },
+  {
+    "case": "c2c/put_bottles_dustbin/seed-100002",
+    "mode": "c2c",
+    "task": "put_bottles_dustbin",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1700,
+    "instruction": "Pick up the yellow bottle with elongated cylinder body, the bottle with blue highlights, and the bottle with red screw cap one by one and drop them into the curved rectangular trash can."
+  },
+  {
+    "case": "c2c/put_bottles_dustbin/seed-100004",
+    "mode": "c2c",
+    "task": "put_bottles_dustbin",
+    "seed": 100004,
+    "ordinal": 2,
+    "limit": 1700,
+    "instruction": "Pick up the yellow plastic bottle, the bottle with ridges, and the bottle with red screw cap one by one and drop them into the smooth surface dustbin."
+  },
+  {
+    "case": "c2c/put_bottles_dustbin/seed-100005",
+    "mode": "c2c",
+    "task": "put_bottles_dustbin",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 1700,
+    "instruction": "Pick up the yellow plastic bottle, the bottle with blue highlights, and the bottle with red screw cap one by one and drop them into the smooth surface dustbin."
+  },
+  {
+    "case": "c2c/put_bottles_dustbin/seed-100006",
+    "mode": "c2c",
+    "task": "put_bottles_dustbin",
+    "seed": 100006,
+    "ordinal": 3,
+    "limit": 1700,
+    "instruction": "Grab the yellow bottle with elongated cylinder body and place it in the smooth surface dustbin, then do the same for the bottle with blue highlights and the bottle with red screw cap."
+  },
+  {
+    "case": "c2c/put_bottles_dustbin/seed-100007",
+    "mode": "c2c",
+    "task": "put_bottles_dustbin",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 1700,
+    "instruction": "Use arms to grab the yellow bottle with elongated cylinder body, the bottle with ridges, and the plastic bottle with ridges near bottom, placing each into the simple black garbage bin."
+  },
+  {
+    "case": "c2c/put_object_cabinet/seed-100017",
+    "mode": "c2c",
+    "task": "put_object_cabinet",
+    "seed": 100017,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the cabinet with light wood panels and set the toy cube with orange and blue squares into it."
+  },
+  {
+    "case": "c2c/put_object_cabinet/seed-100026",
+    "mode": "c2c",
+    "task": "put_object_cabinet",
+    "seed": 100026,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the cabinet with light wood panels and set the handheld rubikscube into it."
+  },
+  {
+    "case": "c2c/put_object_cabinet/seed-100027",
+    "mode": "c2c",
+    "task": "put_object_cabinet",
+    "seed": 100027,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Open the cabinet with smooth finish's drawer and set the spongy golden brown bread inside with the other arm."
+  },
+  {
+    "case": "c2c/put_object_cabinet/seed-100030",
+    "mode": "c2c",
+    "task": "put_object_cabinet",
+    "seed": 100030,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the slanted wooden cabinet and set the wireless mouse with left and right buttons into it."
+  },
+  {
+    "case": "c2c/put_object_cabinet/seed-100050",
+    "mode": "c2c",
+    "task": "put_object_cabinet",
+    "seed": 100050,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the slanted wooden cabinet and set the flat-edged rectangular phone into it."
+  },
+  {
+    "case": "c2c/rotate_qrcode/seed-100000",
+    "mode": "c2c",
+    "task": "rotate_qrcode",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Catch the black stand with angled display on the table and pick it up."
+  },
+  {
+    "case": "c2c/rotate_qrcode/seed-100001",
+    "mode": "c2c",
+    "task": "rotate_qrcode",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Catch the medium paymentsign with QR section from the table and rotate it"
+  },
+  {
+    "case": "c2c/rotate_qrcode/seed-100002",
+    "mode": "c2c",
+    "task": "rotate_qrcode",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the tabletop paymentsign and rotate it to face its QR code toward you."
+  },
+  {
+    "case": "c2c/rotate_qrcode/seed-100003",
+    "mode": "c2c",
+    "task": "rotate_qrcode",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the QR code payment sign, lift it, and rotate until the QR code faces you."
+  },
+  {
+    "case": "c2c/rotate_qrcode/seed-100004",
+    "mode": "c2c",
+    "task": "rotate_qrcode",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the paymentsign with QR code up from the table and rotate it."
+  },
+  {
+    "case": "c2c/scan_object/seed-100002",
+    "mode": "c2c",
+    "task": "scan_object",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Take the trigger scanner, pick the black tea-box with golden details, and use the scanner to perform the scan."
+  },
+  {
+    "case": "c2c/scan_object/seed-100006",
+    "mode": "c2c",
+    "task": "scan_object",
+    "seed": 100006,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the handheld scanner, then pick up the small tea-box, and use the handheld scanner to scan the small tea-box."
+  },
+  {
+    "case": "c2c/scan_object/seed-100014",
+    "mode": "c2c",
+    "task": "scan_object",
+    "seed": 100014,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the yellow and black scanner with one arm, take the rectangular green box for tea with the other, then scan the rectangular green box for tea using the yellow and black scanner"
+  },
+  {
+    "case": "c2c/scan_object/seed-100017",
+    "mode": "c2c",
+    "task": "scan_object",
+    "seed": 100017,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Take the scanner with black tip, pick the glossy tea-box, and use the scanner to perform the scan."
+  },
+  {
+    "case": "c2c/scan_object/seed-100019",
+    "mode": "c2c",
+    "task": "scan_object",
+    "seed": 100019,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Pick the handheld scanner with blue activation trigger, grab the compact tea box, and scan the compact tea box with the handheld scanner with blue activation trigger."
+  },
+  {
+    "case": "c2c/shake_bottle/seed-100000",
+    "mode": "c2c",
+    "task": "shake_bottle",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Shake the bottle with printed label after picking it with the right arm."
+  },
+  {
+    "case": "c2c/shake_bottle/seed-100001",
+    "mode": "c2c",
+    "task": "shake_bottle",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the blue-capped plastic bottle, shake it properly, then set it down."
+  },
+  {
+    "case": "c2c/shake_bottle/seed-100003",
+    "mode": "c2c",
+    "task": "shake_bottle",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Pick up the plastic Starbucks bottle and shake it."
+  },
+  {
+    "case": "c2c/shake_bottle/seed-100004",
+    "mode": "c2c",
+    "task": "shake_bottle",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Pick up the bottle with curved neck design with the left arm and shake."
+  },
+  {
+    "case": "c2c/shake_bottle/seed-100005",
+    "mode": "c2c",
+    "task": "shake_bottle",
+    "seed": 100005,
+    "ordinal": 5,
+    "limit": 700,
+    "instruction": "Grab the curvy yellow plastic bottle, shake it properly, then set it down."
+  },
+  {
+    "case": "c2c/shake_bottle_horizontally/seed-100000",
+    "mode": "c2c",
+    "task": "shake_bottle_horizontally",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Grab the bottle with printed label with the right arm and shake horizontally."
+  },
+  {
+    "case": "c2c/shake_bottle_horizontally/seed-100001",
+    "mode": "c2c",
+    "task": "shake_bottle_horizontally",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Use the left arm to pick the blue-capped plastic bottle and shake it."
+  },
+  {
+    "case": "c2c/shake_bottle_horizontally/seed-100003",
+    "mode": "c2c",
+    "task": "shake_bottle_horizontally",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Shake the plastic Starbucks bottle side-to-side after picking it up."
+  },
+  {
+    "case": "c2c/shake_bottle_horizontally/seed-100004",
+    "mode": "c2c",
+    "task": "shake_bottle_horizontally",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Grab the bottle with curved neck design and shake it horizontally."
+  },
+  {
+    "case": "c2c/shake_bottle_horizontally/seed-100005",
+    "mode": "c2c",
+    "task": "shake_bottle_horizontally",
+    "seed": 100005,
+    "ordinal": 5,
+    "limit": 700,
+    "instruction": "Use the left arm to pick the curvy yellow plastic bottle and shake it."
+  },
+  {
+    "case": "c2c/stack_blocks_three/seed-100000",
+    "mode": "c2c",
+    "task": "stack_blocks_three",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack blue block on green block, and green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_three/seed-100001",
+    "mode": "c2c",
+    "task": "stack_blocks_three",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack blue block on green block and green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_three/seed-100002",
+    "mode": "c2c",
+    "task": "stack_blocks_three",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center of the table, then stack blue block on green block and green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_three/seed-100003",
+    "mode": "c2c",
+    "task": "stack_blocks_three",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack green block over red block and blue block over green block."
+  },
+  {
+    "case": "c2c/stack_blocks_three/seed-100004",
+    "mode": "c2c",
+    "task": "stack_blocks_three",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Place red block, green block, and blue block at the table's center, then stack blue block on green block and green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_two/seed-100000",
+    "mode": "c2c",
+    "task": "stack_blocks_two",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Grab red block, place it at the center, then stack green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_two/seed-100001",
+    "mode": "c2c",
+    "task": "stack_blocks_two",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 800,
+    "instruction": "Take red block and green block, move them to the table's center, then stack green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_two/seed-100002",
+    "mode": "c2c",
+    "task": "stack_blocks_two",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Move red block and green block to the center, then stack green block on red block."
+  },
+  {
+    "case": "c2c/stack_blocks_two/seed-100003",
+    "mode": "c2c",
+    "task": "stack_blocks_two",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Bring red block and green block to the center, then position green block above red block."
+  },
+  {
+    "case": "c2c/stack_blocks_two/seed-100004",
+    "mode": "c2c",
+    "task": "stack_blocks_two",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Bring red block and green block to the center, then position green block above red block."
+  },
+  {
+    "case": "c2c/stack_bowls_three/seed-100000",
+    "mode": "c2c",
+    "task": "stack_bowls_three",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Stack the small smooth brown-rimmed bowl by placing smallest on top."
+  },
+  {
+    "case": "c2c/stack_bowls_three/seed-100001",
+    "mode": "c2c",
+    "task": "stack_bowls_three",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Stack the small smooth brown-rimmed bowl together one by one."
+  },
+  {
+    "case": "c2c/stack_bowls_three/seed-100002",
+    "mode": "c2c",
+    "task": "stack_bowls_three",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Grab the first the light blue bowl with darkened rim and stack the others on top."
+  },
+  {
+    "case": "c2c/stack_bowls_three/seed-100004",
+    "mode": "c2c",
+    "task": "stack_bowls_three",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Pick up the first the smooth bowl with glossy finish and layer the rest above it."
+  },
+  {
+    "case": "c2c/stack_bowls_three/seed-100006",
+    "mode": "c2c",
+    "task": "stack_bowls_three",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Grab the first the small smooth brown-rimmed bowl and stack the others on top."
+  },
+  {
+    "case": "c2c/stack_bowls_two/seed-100000",
+    "mode": "c2c",
+    "task": "stack_bowls_two",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 900,
+    "instruction": "Grab the small smooth brown-rimmed bowl, then set the smooth bowl with glossy finish on top."
+  },
+  {
+    "case": "c2c/stack_bowls_two/seed-100001",
+    "mode": "c2c",
+    "task": "stack_bowls_two",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 900,
+    "instruction": "Take the smooth bowl with glossy finish, set it down, and stack the light blue bowl with darkened rim on top."
+  },
+  {
+    "case": "c2c/stack_bowls_two/seed-100002",
+    "mode": "c2c",
+    "task": "stack_bowls_two",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 900,
+    "instruction": "Pick up the smooth bowl with glossy finish and stack the small smooth brown-rimmed bowl above."
+  },
+  {
+    "case": "c2c/stack_bowls_two/seed-100003",
+    "mode": "c2c",
+    "task": "stack_bowls_two",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 900,
+    "instruction": "Take the smooth bowl with glossy finish, set it down, and stack the light blue bowl with darkened rim on top."
+  },
+  {
+    "case": "c2c/stack_bowls_two/seed-100004",
+    "mode": "c2c",
+    "task": "stack_bowls_two",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 900,
+    "instruction": "Stack the smooth bowl with glossy finish directly over the smooth bowl with glossy finish."
+  },
+  {
+    "case": "c2c/stamp_seal/seed-100000",
+    "mode": "c2c",
+    "task": "stamp_seal",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Stamp Brown using the small carved seal"
+  },
+  {
+    "case": "c2c/stamp_seal/seed-100001",
+    "mode": "c2c",
+    "task": "stamp_seal",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the round base seal and stamp Navy"
+  },
+  {
+    "case": "c2c/stamp_seal/seed-100004",
+    "mode": "c2c",
+    "task": "stamp_seal",
+    "seed": 100004,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Grab the reddish rectangular seal and stamp Navy"
+  },
+  {
+    "case": "c2c/stamp_seal/seed-100005",
+    "mode": "c2c",
+    "task": "stamp_seal",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the small rectangular seal for stamping and stamp Coral"
+  },
+  {
+    "case": "c2c/stamp_seal/seed-100006",
+    "mode": "c2c",
+    "task": "stamp_seal",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the seal used for pressing stamps, press onto Beige"
+  },
+  {
+    "case": "c2c/turn_switch/seed-100000",
+    "mode": "c2c",
+    "task": "turn_switch",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Activate the switch at the lightweight plastic switch angled edges"
+  },
+  {
+    "case": "c2c/turn_switch/seed-100001",
+    "mode": "c2c",
+    "task": "turn_switch",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Click the small beige switch with angular sides with the right arm."
+  },
+  {
+    "case": "c2c/turn_switch/seed-100002",
+    "mode": "c2c",
+    "task": "turn_switch",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Press the small flat switch tan top using the right arm"
+  },
+  {
+    "case": "c2c/turn_switch/seed-100004",
+    "mode": "c2c",
+    "task": "turn_switch",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Direct the left arm to click the rectangular black switch"
+  },
+  {
+    "case": "c2c/turn_switch/seed-100005",
+    "mode": "c2c",
+    "task": "turn_switch",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the right arm to press the hand-sized square electrical switch"
+  },
+  {
+    "case": "c2r/adjust_bottle/seed-100000",
+    "mode": "c2r",
+    "task": "adjust_bottle",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the brown bottle on the table and raise it."
+  },
+  {
+    "case": "c2r/adjust_bottle/seed-100002",
+    "mode": "c2r",
+    "task": "adjust_bottle",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the green plastic bottle with ridged bottom head-up."
+  },
+  {
+    "case": "c2r/adjust_bottle/seed-100003",
+    "mode": "c2r",
+    "task": "adjust_bottle",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the green bottle head-up."
+  },
+  {
+    "case": "c2r/adjust_bottle/seed-100004",
+    "mode": "c2r",
+    "task": "adjust_bottle",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the green bottle head-up."
+  },
+  {
+    "case": "c2r/adjust_bottle/seed-100005",
+    "mode": "c2r",
+    "task": "adjust_bottle",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the plastic soda bottle upright"
+  },
+  {
+    "case": "c2r/beat_block_hammer/seed-100000",
+    "mode": "c2r",
+    "task": "beat_block_hammer",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the hammer with claw and smooth head and hit the block"
+  },
+  {
+    "case": "c2r/beat_block_hammer/seed-100001",
+    "mode": "c2r",
+    "task": "beat_block_hammer",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the hammer with claw and smooth head and hit the block"
+  },
+  {
+    "case": "c2r/beat_block_hammer/seed-100002",
+    "mode": "c2r",
+    "task": "beat_block_hammer",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick the hammer with black handle up and hit the block"
+  },
+  {
+    "case": "c2r/beat_block_hammer/seed-100003",
+    "mode": "c2r",
+    "task": "beat_block_hammer",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the hammer with black handle then beat block"
+  },
+  {
+    "case": "c2r/beat_block_hammer/seed-100005",
+    "mode": "c2r",
+    "task": "beat_block_hammer",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the hammer with black handle, beat the block."
+  },
+  {
+    "case": "c2r/blocks_ranking_rgb/seed-100000",
+    "mode": "c2r",
+    "task": "blocks_ranking_rgb",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Arrange red block, green block, and blue block side by side, starting with red block on the left."
+  },
+  {
+    "case": "c2r/blocks_ranking_rgb/seed-100001",
+    "mode": "c2r",
+    "task": "blocks_ranking_rgb",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Set red block, green block, and blue block in a row from left to right in the order red, green, blue."
+  },
+  {
+    "case": "c2r/blocks_ranking_rgb/seed-100002",
+    "mode": "c2r",
+    "task": "blocks_ranking_rgb",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Use the right arm to arrange red block first, then use the left arm for green block, and finally use the right arm for blue block in a row."
+  },
+  {
+    "case": "c2r/blocks_ranking_rgb/seed-100003",
+    "mode": "c2r",
+    "task": "blocks_ranking_rgb",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Arrange red block, green block, and blue block in a row with red block on the left, green block in the middle, and blue block on the right."
+  },
+  {
+    "case": "c2r/blocks_ranking_rgb/seed-100004",
+    "mode": "c2r",
+    "task": "blocks_ranking_rgb",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Start by placing red block to the left, followed by green block next to red block, and end with blue block on the far right."
+  },
+  {
+    "case": "c2r/blocks_ranking_size/seed-100000",
+    "mode": "c2r",
+    "task": "blocks_ranking_size",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Place large block, medium block, and small block at the table center."
+  },
+  {
+    "case": "c2r/blocks_ranking_size/seed-100001",
+    "mode": "c2r",
+    "task": "blocks_ranking_size",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Take large block, medium block, and small block to the table center."
+  },
+  {
+    "case": "c2r/blocks_ranking_size/seed-100002",
+    "mode": "c2r",
+    "task": "blocks_ranking_size",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Take large block, medium block, and small block to the table center."
+  },
+  {
+    "case": "c2r/blocks_ranking_size/seed-100003",
+    "mode": "c2r",
+    "task": "blocks_ranking_size",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Move large block, medium block, and small block to the center table."
+  },
+  {
+    "case": "c2r/blocks_ranking_size/seed-100004",
+    "mode": "c2r",
+    "task": "blocks_ranking_size",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Place large block, medium block, and small block at the table center."
+  },
+  {
+    "case": "c2r/click_alarmclock/seed-100000",
+    "mode": "c2r",
+    "task": "click_alarmclock",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Click the top button of the alarm-clock with large numbers"
+  },
+  {
+    "case": "c2r/click_alarmclock/seed-100001",
+    "mode": "c2r",
+    "task": "click_alarmclock",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Press the top button on the compact alarm clock"
+  },
+  {
+    "case": "c2r/click_alarmclock/seed-100003",
+    "mode": "c2r",
+    "task": "click_alarmclock",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Press the compact alarm clock's top center button."
+  },
+  {
+    "case": "c2r/click_alarmclock/seed-100004",
+    "mode": "c2r",
+    "task": "click_alarmclock",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Press the blue alarm clock's top center button."
+  },
+  {
+    "case": "c2r/click_alarmclock/seed-100005",
+    "mode": "c2r",
+    "task": "click_alarmclock",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Click the central top button on the alarm-clock with beige screen."
+  },
+  {
+    "case": "c2r/click_bell/seed-100000",
+    "mode": "c2r",
+    "task": "click_bell",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Find the lightweight bell with smooth surface and click its top center."
+  },
+  {
+    "case": "c2r/click_bell/seed-100001",
+    "mode": "c2r",
+    "task": "click_bell",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to press the smooth metal bell's top center."
+  },
+  {
+    "case": "c2r/click_bell/seed-100002",
+    "mode": "c2r",
+    "task": "click_bell",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Direct the right arm to click the medium-sized bell's top."
+  },
+  {
+    "case": "c2r/click_bell/seed-100003",
+    "mode": "c2r",
+    "task": "click_bell",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Click the lightweight bell with smooth surface's top center on the table."
+  },
+  {
+    "case": "c2r/click_bell/seed-100004",
+    "mode": "c2r",
+    "task": "click_bell",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the right arm to press the bell with raised round top's top center."
+  },
+  {
+    "case": "c2r/dump_bin_bigbin/seed-100003",
+    "mode": "c2r",
+    "task": "dump_bin_bigbin",
+    "seed": 100003,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Grab the rectangular plastic bin and pour into big bin"
+  },
+  {
+    "case": "c2r/dump_bin_bigbin/seed-100006",
+    "mode": "c2r",
+    "task": "dump_bin_bigbin",
+    "seed": 100006,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Grab the little tabletrashbin with smooth texture and pour the balls."
+  },
+  {
+    "case": "c2r/dump_bin_bigbin/seed-100007",
+    "mode": "c2r",
+    "task": "dump_bin_bigbin",
+    "seed": 100007,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Pick up the plastic tiny trashbin for tables and pour it."
+  },
+  {
+    "case": "c2r/dump_bin_bigbin/seed-100013",
+    "mode": "c2r",
+    "task": "dump_bin_bigbin",
+    "seed": 100013,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Pick up the portable gray speckled tabletrashbin, pour balls into the bin."
+  },
+  {
+    "case": "c2r/dump_bin_bigbin/seed-100019",
+    "mode": "c2r",
+    "task": "dump_bin_bigbin",
+    "seed": 100019,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Lift the compact tabletop trashbin and transfer the contents."
+  },
+  {
+    "case": "c2r/grab_roller/seed-100000",
+    "mode": "c2r",
+    "task": "grab_roller",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Reach and grab the light brown cylindrical roller with both arms"
+  },
+  {
+    "case": "c2r/grab_roller/seed-100001",
+    "mode": "c2r",
+    "task": "grab_roller",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the smooth wooden roller on the table with arms."
+  },
+  {
+    "case": "c2r/grab_roller/seed-100002",
+    "mode": "c2r",
+    "task": "grab_roller",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Grab the roller with tapered tips on the table using arms"
+  },
+  {
+    "case": "c2r/grab_roller/seed-100004",
+    "mode": "c2r",
+    "task": "grab_roller",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the light brown wooden roller on the table."
+  },
+  {
+    "case": "c2r/grab_roller/seed-100006",
+    "mode": "c2r",
+    "task": "grab_roller",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use arms to grab the light brown wooden roller."
+  },
+  {
+    "case": "c2r/handover_block/seed-100001",
+    "mode": "c2r",
+    "task": "handover_block",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Pick up the red block and switch arms."
+  },
+  {
+    "case": "c2r/handover_block/seed-100002",
+    "mode": "c2r",
+    "task": "handover_block",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm, switch to the right arm, and set it on the blue pad."
+  },
+  {
+    "case": "c2r/handover_block/seed-100003",
+    "mode": "c2r",
+    "task": "handover_block",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm."
+  },
+  {
+    "case": "c2r/handover_block/seed-100004",
+    "mode": "c2r",
+    "task": "handover_block",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm."
+  },
+  {
+    "case": "c2r/handover_block/seed-100006",
+    "mode": "c2r",
+    "task": "handover_block",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Grab the red block with the left arm."
+  },
+  {
+    "case": "c2r/handover_mic/seed-100000",
+    "mode": "c2r",
+    "task": "handover_mic",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Grab the black and white plastic microphone and pass it to the other arm."
+  },
+  {
+    "case": "c2r/handover_mic/seed-100001",
+    "mode": "c2r",
+    "task": "handover_mic",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Take hold of the teal microphone with white bottom and hand it over."
+  },
+  {
+    "case": "c2r/handover_mic/seed-100002",
+    "mode": "c2r",
+    "task": "handover_mic",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Pick up the long teal microphone with white grooves and transfer it to the other hand."
+  },
+  {
+    "case": "c2r/handover_mic/seed-100003",
+    "mode": "c2r",
+    "task": "handover_mic",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Grab the microphone used for audio input from the table and pass it over."
+  },
+  {
+    "case": "c2r/handover_mic/seed-100004",
+    "mode": "c2r",
+    "task": "handover_mic",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Grab the compact microphone with two parts and pass it to the other arm."
+  },
+  {
+    "case": "c2r/hanging_mug/seed-100000",
+    "mode": "c2r",
+    "task": "hanging_mug",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 900,
+    "instruction": "Pick the beige mug with the left arm, rotate, place it, then hang it on the medium-sized rack."
+  },
+  {
+    "case": "c2r/hanging_mug/seed-100002",
+    "mode": "c2r",
+    "task": "hanging_mug",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 900,
+    "instruction": "Pick the mug beige smooth cylinder shape with the left arm, rotate, place it, then hang it on the medium-sized rack."
+  },
+  {
+    "case": "c2r/hanging_mug/seed-100003",
+    "mode": "c2r",
+    "task": "hanging_mug",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 900,
+    "instruction": "Grab the mug beige smooth cylinder shape from the table, rotate it, and set it in the center. Then hang the mug beige smooth cylinder shape on the rack with straight and slanted rods."
+  },
+  {
+    "case": "c2r/hanging_mug/seed-100004",
+    "mode": "c2r",
+    "task": "hanging_mug",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 900,
+    "instruction": "Grab the drinking mug made of ceramic, turn it, set it on the table, then hang it on the rack with straight and slanted rods."
+  },
+  {
+    "case": "c2r/hanging_mug/seed-100005",
+    "mode": "c2r",
+    "task": "hanging_mug",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 900,
+    "instruction": "Grab the mug shaped like a cylinder, turn it, set it on the table, then hang it on the dark gray rack with flat back."
+  },
+  {
+    "case": "c2r/lift_pot/seed-100000",
+    "mode": "c2r",
+    "task": "lift_pot",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Lift the kitchenpot with two side handles using both arms"
+  },
+  {
+    "case": "c2r/lift_pot/seed-100001",
+    "mode": "c2r",
+    "task": "lift_pot",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Lift the gray kitchenpot with rounded edges with both arms"
+  },
+  {
+    "case": "c2r/lift_pot/seed-100002",
+    "mode": "c2r",
+    "task": "lift_pot",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use both arms for the kitchenpot with two side handles"
+  },
+  {
+    "case": "c2r/lift_pot/seed-100007",
+    "mode": "c2r",
+    "task": "lift_pot",
+    "seed": 100007,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Lift the gray kitchenpot with rounded edges with both arms"
+  },
+  {
+    "case": "c2r/lift_pot/seed-100009",
+    "mode": "c2r",
+    "task": "lift_pot",
+    "seed": 100009,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Together lift the dark gray cooking kitchenpot up"
+  },
+  {
+    "case": "c2r/move_can_pot/seed-100000",
+    "mode": "c2r",
+    "task": "move_can_pot",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the smooth cylindrical sauce can and set it beside the kitchenpot for cooking food"
+  },
+  {
+    "case": "c2r/move_can_pot/seed-100001",
+    "mode": "c2r",
+    "task": "move_can_pot",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Lift the red sauce can and set it beside the kitchenpot for cooking food"
+  },
+  {
+    "case": "c2r/move_can_pot/seed-100002",
+    "mode": "c2r",
+    "task": "move_can_pot",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the left arm to pick up the medium sauce can with white label and move it beside the compact kitchenpot with lid-like surface"
+  },
+  {
+    "case": "c2r/move_can_pot/seed-100003",
+    "mode": "c2r",
+    "task": "move_can_pot",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick up the sauce can with red lid and set it beside the kitchenpot for cooking food"
+  },
+  {
+    "case": "c2r/move_can_pot/seed-100004",
+    "mode": "c2r",
+    "task": "move_can_pot",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the yellow label on sauce can and place it near the metal pot with curved handles"
+  },
+  {
+    "case": "c2r/move_pillbottle_pad/seed-100000",
+    "mode": "c2r",
+    "task": "move_pillbottle_pad",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick the bottle with printed white label and set it onto the pad."
+  },
+  {
+    "case": "c2r/move_pillbottle_pad/seed-100001",
+    "mode": "c2r",
+    "task": "move_pillbottle_pad",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the hand-sized orange capped bottle and place it"
+  },
+  {
+    "case": "c2r/move_pillbottle_pad/seed-100002",
+    "mode": "c2r",
+    "task": "move_pillbottle_pad",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick the orange capped bottle and set it on the pad"
+  },
+  {
+    "case": "c2r/move_pillbottle_pad/seed-100003",
+    "mode": "c2r",
+    "task": "move_pillbottle_pad",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick the plastic orange bottle with white lid and put it onto the pad"
+  },
+  {
+    "case": "c2r/move_pillbottle_pad/seed-100004",
+    "mode": "c2r",
+    "task": "move_pillbottle_pad",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the bottle with smooth brown texture and set it on the pad"
+  },
+  {
+    "case": "c2r/move_playingcard_away/seed-100000",
+    "mode": "c2r",
+    "task": "move_playingcard_away",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up the gold text on playing cards box and shift it outward."
+  },
+  {
+    "case": "c2r/move_playingcard_away/seed-100001",
+    "mode": "c2r",
+    "task": "move_playingcard_away",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the rectangular red playingcards holder and move it off the table."
+  },
+  {
+    "case": "c2r/move_playingcard_away/seed-100002",
+    "mode": "c2r",
+    "task": "move_playingcard_away",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the black box with smooth surface and move it outward."
+  },
+  {
+    "case": "c2r/move_playingcard_away/seed-100003",
+    "mode": "c2r",
+    "task": "move_playingcard_away",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to grab the hard black box for card deck and move it outward."
+  },
+  {
+    "case": "c2r/move_playingcard_away/seed-100004",
+    "mode": "c2r",
+    "task": "move_playingcard_away",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick up the rectangular red playingcards holder and move it outward."
+  },
+  {
+    "case": "c2r/move_stapler_pad/seed-100000",
+    "mode": "c2r",
+    "task": "move_stapler_pad",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Move the plastic stapler to the Yellow mat"
+  },
+  {
+    "case": "c2r/move_stapler_pad/seed-100001",
+    "mode": "c2r",
+    "task": "move_stapler_pad",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use the left arm to move the black stapler to the Green mat"
+  },
+  {
+    "case": "c2r/move_stapler_pad/seed-100002",
+    "mode": "c2r",
+    "task": "move_stapler_pad",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Move the white stapler with metal tray to the Green colored mat"
+  },
+  {
+    "case": "c2r/move_stapler_pad/seed-100003",
+    "mode": "c2r",
+    "task": "move_stapler_pad",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Move the white stapler with metal tray to the Yellow colored mat"
+  },
+  {
+    "case": "c2r/move_stapler_pad/seed-100004",
+    "mode": "c2r",
+    "task": "move_stapler_pad",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Move the shiny red plastic stapler to the Gray mat"
+  },
+  {
+    "case": "c2r/open_laptop/seed-100000",
+    "mode": "c2r",
+    "task": "open_laptop",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Lift the flat orange laptop using the left arm."
+  },
+  {
+    "case": "c2r/open_laptop/seed-100001",
+    "mode": "c2r",
+    "task": "open_laptop",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Open the laptop with colorful screen carefully using the left arm."
+  },
+  {
+    "case": "c2r/open_laptop/seed-100002",
+    "mode": "c2r",
+    "task": "open_laptop",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Pull up the compact laptop with orange exterior's lid."
+  },
+  {
+    "case": "c2r/open_laptop/seed-100004",
+    "mode": "c2r",
+    "task": "open_laptop",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Open the thin rectangular laptop with care"
+  },
+  {
+    "case": "c2r/open_laptop/seed-100006",
+    "mode": "c2r",
+    "task": "open_laptop",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Open the foldable laptop using the left arm."
+  },
+  {
+    "case": "c2r/open_microwave/seed-100000",
+    "mode": "c2r",
+    "task": "open_microwave",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1500,
+    "instruction": "Locate the medium gray microwave with top vents and open it using the left arm."
+  },
+  {
+    "case": "c2r/open_microwave/seed-100001",
+    "mode": "c2r",
+    "task": "open_microwave",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1500,
+    "instruction": "Use the left arm to pull the handle of the gray and yellow rectangular microwave."
+  },
+  {
+    "case": "c2r/open_microwave/seed-100002",
+    "mode": "c2r",
+    "task": "open_microwave",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1500,
+    "instruction": "Pull the medium-sized rectangular microwave with textured top open with the left arm."
+  },
+  {
+    "case": "c2r/open_microwave/seed-100003",
+    "mode": "c2r",
+    "task": "open_microwave",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1500,
+    "instruction": "Move the left arm and open the medium gray microwave with top vents."
+  },
+  {
+    "case": "c2r/open_microwave/seed-100004",
+    "mode": "c2r",
+    "task": "open_microwave",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1500,
+    "instruction": "Use the left arm to open the dark gray microwave."
+  },
+  {
+    "case": "c2r/pick_diverse_bottles/seed-100001",
+    "mode": "c2r",
+    "task": "pick_diverse_bottles",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick up both the blue-capped plastic bottle and the hand-sized yellow plastic bottle together."
+  },
+  {
+    "case": "c2r/pick_diverse_bottles/seed-100005",
+    "mode": "c2r",
+    "task": "pick_diverse_bottles",
+    "seed": 100005,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Use each arm to grab the bottle with ridged orange grip and the brown bottle with glossy swirls."
+  },
+  {
+    "case": "c2r/pick_diverse_bottles/seed-100007",
+    "mode": "c2r",
+    "task": "pick_diverse_bottles",
+    "seed": 100007,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the hand-sized bottle with ridged bottom with one arm, grab the bottle with curved body with the other."
+  },
+  {
+    "case": "c2r/pick_diverse_bottles/seed-100008",
+    "mode": "c2r",
+    "task": "pick_diverse_bottles",
+    "seed": 100008,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use each arm to grab the yellow bottle for liquid storage and the shiny red bottle."
+  },
+  {
+    "case": "c2r/pick_diverse_bottles/seed-100013",
+    "mode": "c2r",
+    "task": "pick_diverse_bottles",
+    "seed": 100013,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the medium plastic bottle and grab the medium-sized plastic bottle with capped top at once."
+  },
+  {
+    "case": "c2r/pick_dual_bottles/seed-100000",
+    "mode": "c2r",
+    "task": "pick_dual_bottles",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the plastic soda bottle with one arm, grab the green plastic bottle with ridged bottom with the other."
+  },
+  {
+    "case": "c2r/pick_dual_bottles/seed-100002",
+    "mode": "c2r",
+    "task": "pick_dual_bottles",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Lift the brown bottle and the green bottle using both arms."
+  },
+  {
+    "case": "c2r/pick_dual_bottles/seed-100003",
+    "mode": "c2r",
+    "task": "pick_dual_bottles",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Take hold of the plastic soda bottle and the green bottle at once."
+  },
+  {
+    "case": "c2r/pick_dual_bottles/seed-100004",
+    "mode": "c2r",
+    "task": "pick_dual_bottles",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick the brown bottle with one arm, the green bottle with white label with the other."
+  },
+  {
+    "case": "c2r/pick_dual_bottles/seed-100006",
+    "mode": "c2r",
+    "task": "pick_dual_bottles",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick up the bottle with red screw cap and the green bottle with white label simultaneously."
+  },
+  {
+    "case": "c2r/place_a2b_left/seed-100000",
+    "mode": "c2r",
+    "task": "place_a2b_left",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Position the rectangular silver phone with rounded edges on the left of the rectangular stapler with curved corners"
+  },
+  {
+    "case": "c2r/place_a2b_left/seed-100004",
+    "mode": "c2r",
+    "task": "place_a2b_left",
+    "seed": 100004,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Set the cardboard coffee-box on the left side of the lightweight bell with smooth surface."
+  },
+  {
+    "case": "c2r/place_a2b_left/seed-100005",
+    "mode": "c2r",
+    "task": "place_a2b_left",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the right arm to place the dark gray computer mouse with logo left of the small box for playingcards."
+  },
+  {
+    "case": "c2r/place_a2b_left/seed-100006",
+    "mode": "c2r",
+    "task": "place_a2b_left",
+    "seed": 100006,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Set the dark gray computer mouse with logo on the left side of the hand-sized rubikscube with colored squares."
+  },
+  {
+    "case": "c2r/place_a2b_left/seed-100007",
+    "mode": "c2r",
+    "task": "place_a2b_left",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the dark phone with shiny finish and set it left of the small box for playingcards."
+  },
+  {
+    "case": "c2r/place_a2b_right/seed-100000",
+    "mode": "c2r",
+    "task": "place_a2b_right",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Put the palm-sized bell to the right of the hand-sized gray soap."
+  },
+  {
+    "case": "c2r/place_a2b_right/seed-100001",
+    "mode": "c2r",
+    "task": "place_a2b_right",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Put the compact toycar with rotating wheels to the right of the black box with smooth surface."
+  },
+  {
+    "case": "c2r/place_a2b_right/seed-100002",
+    "mode": "c2r",
+    "task": "place_a2b_right",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Put the hand-sized wireless mouse to the right of the medium-sized bell."
+  },
+  {
+    "case": "c2r/place_a2b_right/seed-100004",
+    "mode": "c2r",
+    "task": "place_a2b_right",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Put the rectangular playingcards pack to the right of the soap bar shaped rectangular"
+  },
+  {
+    "case": "c2r/place_a2b_right/seed-100005",
+    "mode": "c2r",
+    "task": "place_a2b_right",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Place the cube tea box with shiny embossed patterns rightward of the cardboard box for storing coffee using the right arm"
+  },
+  {
+    "case": "c2r/place_bread_basket/seed-100000",
+    "mode": "c2r",
+    "task": "place_bread_basket",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Use the left arm to pick up the spongy golden brown bread and the rectangular bread loaf, then place them in the breadbasket with ridged texture."
+  },
+  {
+    "case": "c2r/place_bread_basket/seed-100001",
+    "mode": "c2r",
+    "task": "place_bread_basket",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the round braided loaf and the braided top round bread and put them in the white basket with beige bottom."
+  },
+  {
+    "case": "c2r/place_bread_basket/seed-100003",
+    "mode": "c2r",
+    "task": "place_bread_basket",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the square bread with light spots and drop it into the rectangular light brown breadbasket."
+  },
+  {
+    "case": "c2r/place_bread_basket/seed-100005",
+    "mode": "c2r",
+    "task": "place_bread_basket",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Grab the bread loaf with soft surface and put it in the breadbasket with woven pattern."
+  },
+  {
+    "case": "c2r/place_bread_basket/seed-100006",
+    "mode": "c2r",
+    "task": "place_bread_basket",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Place the soft rectangular bread loaf and the bread with golden crust into the white basket with beige bottom using the left arm"
+  },
+  {
+    "case": "c2r/place_bread_skillet/seed-100001",
+    "mode": "c2r",
+    "task": "place_bread_skillet",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Grab the soft bread with golden edges and drop it into the pan-shaped skillet with hole in handle."
+  },
+  {
+    "case": "c2r/place_bread_skillet/seed-100006",
+    "mode": "c2r",
+    "task": "place_bread_skillet",
+    "seed": 100006,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Move the bread with golden crust to the versatile skillet for frying and sauteing using the left arm."
+  },
+  {
+    "case": "c2r/place_bread_skillet/seed-100008",
+    "mode": "c2r",
+    "task": "place_bread_skillet",
+    "seed": 100008,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the soft bread with golden edges and set it in the versatile skillet for frying and sauteing"
+  },
+  {
+    "case": "c2r/place_bread_skillet/seed-100013",
+    "mode": "c2r",
+    "task": "place_bread_skillet",
+    "seed": 100013,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Use the right arm to move the oval bread to the pan-shaped skillet with hole in handle."
+  },
+  {
+    "case": "c2r/place_bread_skillet/seed-100017",
+    "mode": "c2r",
+    "task": "place_bread_skillet",
+    "seed": 100017,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Take the palm-sized braided golden bread and put it in the pan-shaped skillet with hole in handle"
+  },
+  {
+    "case": "c2r/place_burger_fries/seed-100000",
+    "mode": "c2r",
+    "task": "place_burger_fries",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Grab the hamburg with light brown top and the Golden fries in red carton box together, setting them on the green tray."
+  },
+  {
+    "case": "c2r/place_burger_fries/seed-100001",
+    "mode": "c2r",
+    "task": "place_burger_fries",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Grab the small yellow-marked hamburg wrapper and the golden crispy fries inside red box, then set them on the medium-sized tray with rounded corners"
+  },
+  {
+    "case": "c2r/place_burger_fries/seed-100002",
+    "mode": "c2r",
+    "task": "place_burger_fries",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Grab the rounded rectangular hamburg wrap and the golden crispy fries inside red box together, setting them on the medium beige plastic tray."
+  },
+  {
+    "case": "c2r/place_burger_fries/seed-100003",
+    "mode": "c2r",
+    "task": "place_burger_fries",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Place the cardboard hamburg box and the golden crispy fries inside red box onto the flat brown serving tray."
+  },
+  {
+    "case": "c2r/place_burger_fries/seed-100004",
+    "mode": "c2r",
+    "task": "place_burger_fries",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Pick up the hamburg with soft texture and the Crispy potato fries with red box together, then drop on the rectangular bright orange serving tray"
+  },
+  {
+    "case": "c2r/place_can_basket/seed-100001",
+    "mode": "c2r",
+    "task": "place_can_basket",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Pick up the small red soda can, place it in the yellow basket with open slots, then lift the yellow basket with open slots."
+  },
+  {
+    "case": "c2r/place_can_basket/seed-100002",
+    "mode": "c2r",
+    "task": "place_can_basket",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the cylindrical brown drink can with white markings and put it in the yellow rectangular basket with dual grips, then lift the yellow rectangular basket with dual grips."
+  },
+  {
+    "case": "c2r/place_can_basket/seed-100003",
+    "mode": "c2r",
+    "task": "place_can_basket",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Use the left arm to grab the gold and red soda can, put it in the yellow basket with open slots, and lift the yellow basket with open slots."
+  },
+  {
+    "case": "c2r/place_can_basket/seed-100004",
+    "mode": "c2r",
+    "task": "place_can_basket",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Grab the can with gold logo design and put it in the medium-sized basket with perforated texture, then lift the medium-sized basket with perforated texture."
+  },
+  {
+    "case": "c2r/place_can_basket/seed-100006",
+    "mode": "c2r",
+    "task": "place_can_basket",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Grab the light brown cylindrical can, drop it in the oval basket with medium storage space, and lift the oval basket with medium storage space."
+  },
+  {
+    "case": "c2r/place_cans_plasticbox/seed-100000",
+    "mode": "c2r",
+    "task": "place_cans_plasticbox",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Grab the lightweight cylindrical metal can and the small red soda can and place them in the medium-sized smooth plasticbox"
+  },
+  {
+    "case": "c2r/place_cans_plasticbox/seed-100002",
+    "mode": "c2r",
+    "task": "place_cans_plasticbox",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Pick the cylindrical can with smooth surface, place it into the portable light blue storage plasticbox, then repeat with the cylindrical can with bright colors."
+  },
+  {
+    "case": "c2r/place_cans_plasticbox/seed-100003",
+    "mode": "c2r",
+    "task": "place_cans_plasticbox",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Pick up the red can with white top and the cylindrical can with smooth surface, drop them together into the hard plastic rectangular box"
+  },
+  {
+    "case": "c2r/place_cans_plasticbox/seed-100004",
+    "mode": "c2r",
+    "task": "place_cans_plasticbox",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Lift the can with gold logo design and the cylindrical brown drink can with white markings, drop both into the rectangular plasticbox."
+  },
+  {
+    "case": "c2r/place_cans_plasticbox/seed-100005",
+    "mode": "c2r",
+    "task": "place_cans_plasticbox",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Pick the small aluminum can and place it into the rectangular plasticbox with locking clips. Then do the same for the hand-sized can with metallic finish."
+  },
+  {
+    "case": "c2r/place_container_plate/seed-100000",
+    "mode": "c2r",
+    "task": "place_container_plate",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Place the container onto the gray plate for dining with the curved bowl with smooth texture"
+  },
+  {
+    "case": "c2r/place_container_plate/seed-100001",
+    "mode": "c2r",
+    "task": "place_container_plate",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Set the container on the gray plate with the medium-sized white serving bowl."
+  },
+  {
+    "case": "c2r/place_container_plate/seed-100002",
+    "mode": "c2r",
+    "task": "place_container_plate",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Move the palm-sized glossy bowl to set the container on the smooth round plate for serving"
+  },
+  {
+    "case": "c2r/place_container_plate/seed-100003",
+    "mode": "c2r",
+    "task": "place_container_plate",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab container with the light blue bowl with darkened rim, place it on the smooth round plate for serving."
+  },
+  {
+    "case": "c2r/place_container_plate/seed-100005",
+    "mode": "c2r",
+    "task": "place_container_plate",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Move the small smooth brown-rimmed bowl to set the container on the smooth round plate for serving"
+  },
+  {
+    "case": "c2r/place_dual_shoes/seed-100000",
+    "mode": "c2r",
+    "task": "place_dual_shoes",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 600,
+    "instruction": "Grab two the shoe with adjustable laces and set them in the medium cardboard shoe-box, tips left."
+  },
+  {
+    "case": "c2r/place_dual_shoes/seed-100001",
+    "mode": "c2r",
+    "task": "place_dual_shoes",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 600,
+    "instruction": "Place two the brown footwear with smooth texture into the rectangular Nike box for shoes, tips left."
+  },
+  {
+    "case": "c2r/place_dual_shoes/seed-100002",
+    "mode": "c2r",
+    "task": "place_dual_shoes",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 600,
+    "instruction": "Grab a pair of the shoe with adjustable laces, place left tips in the medium cardboard shoe-box."
+  },
+  {
+    "case": "c2r/place_dual_shoes/seed-100003",
+    "mode": "c2r",
+    "task": "place_dual_shoes",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 600,
+    "instruction": "Put a pair of the walking shoe with grip sole in the the rectangular Nike box for shoes, tips pointing left."
+  },
+  {
+    "case": "c2r/place_dual_shoes/seed-100004",
+    "mode": "c2r",
+    "task": "place_dual_shoes",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 600,
+    "instruction": "Grab a pair of the brown shoe with sturdy sole, place left tips in the rectangular Nike box for shoes."
+  },
+  {
+    "case": "c2r/place_empty_cup/seed-100000",
+    "mode": "c2r",
+    "task": "place_empty_cup",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Place the handheld round blue cup carefully onto the disc-shaped light gray coaster"
+  },
+  {
+    "case": "c2r/place_empty_cup/seed-100001",
+    "mode": "c2r",
+    "task": "place_empty_cup",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Place the blue cup onto the light gray coaster."
+  },
+  {
+    "case": "c2r/place_empty_cup/seed-100002",
+    "mode": "c2r",
+    "task": "place_empty_cup",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Place the handheld round blue cup carefully onto the light gray coaster"
+  },
+  {
+    "case": "c2r/place_empty_cup/seed-100003",
+    "mode": "c2r",
+    "task": "place_empty_cup",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Place the handheld round blue cup onto the small drink-protecting wooden coaster gently."
+  },
+  {
+    "case": "c2r/place_empty_cup/seed-100004",
+    "mode": "c2r",
+    "task": "place_empty_cup",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Place the blue cup carefully onto the light gray coaster"
+  },
+  {
+    "case": "c2r/place_fan/seed-100000",
+    "mode": "c2r",
+    "task": "place_fan",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick the fan with small round shape, place it on the Lime mat, face it toward the robot"
+  },
+  {
+    "case": "c2r/place_fan/seed-100002",
+    "mode": "c2r",
+    "task": "place_fan",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the white desk fan and set it on the Maroon mat facing the robot."
+  },
+  {
+    "case": "c2r/place_fan/seed-100003",
+    "mode": "c2r",
+    "task": "place_fan",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Pick up the beige circular blade fan and set it on the Pink mat facing the robot."
+  },
+  {
+    "case": "c2r/place_fan/seed-100005",
+    "mode": "c2r",
+    "task": "place_fan",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the fan with small round shape and set it on the Lime mat facing the robot."
+  },
+  {
+    "case": "c2r/place_fan/seed-100006",
+    "mode": "c2r",
+    "task": "place_fan",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the beige circular blade fan and set it on the Purple mat facing the robot."
+  },
+  {
+    "case": "c2r/place_mouse_pad/seed-100000",
+    "mode": "c2r",
+    "task": "place_mouse_pad",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the dark gray wireless mouse and set it on Yellow mat."
+  },
+  {
+    "case": "c2r/place_mouse_pad/seed-100001",
+    "mode": "c2r",
+    "task": "place_mouse_pad",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the flat-bottomed mouse and set it on the Green mat."
+  },
+  {
+    "case": "c2r/place_mouse_pad/seed-100002",
+    "mode": "c2r",
+    "task": "place_mouse_pad",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the right arm to pick up the dark gray wireless mouse and drop it on Blue mat."
+  },
+  {
+    "case": "c2r/place_mouse_pad/seed-100003",
+    "mode": "c2r",
+    "task": "place_mouse_pad",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Lift the the wireless mouse with left and right buttons and drop it on the Gray mat."
+  },
+  {
+    "case": "c2r/place_mouse_pad/seed-100004",
+    "mode": "c2r",
+    "task": "place_mouse_pad",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick up the hand-sized wireless mouse with the right arm and drop it onto the Gray mat."
+  },
+  {
+    "case": "c2r/place_object_basket/seed-100000",
+    "mode": "c2r",
+    "task": "place_object_basket",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Grab the compact toycar with rotating wheels and put it into the basket with rounded edges."
+  },
+  {
+    "case": "c2r/place_object_basket/seed-100002",
+    "mode": "c2r",
+    "task": "place_object_basket",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Grab the gold text on playing cards box and put it in the yellow rectangular basket with dual grips."
+  },
+  {
+    "case": "c2r/place_object_basket/seed-100003",
+    "mode": "c2r",
+    "task": "place_object_basket",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the compact toycar with shiny black tires and put it into the medium-sized basket with perforated texture."
+  },
+  {
+    "case": "c2r/place_object_basket/seed-100007",
+    "mode": "c2r",
+    "task": "place_object_basket",
+    "seed": 100007,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Place the tiny pink car with four wheels in the yellow rectangular basket with dual grips and move it."
+  },
+  {
+    "case": "c2r/place_object_basket/seed-100008",
+    "mode": "c2r",
+    "task": "place_object_basket",
+    "seed": 100008,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Grab the black box with smooth surface and put it into the medium basket with smooth texture."
+  },
+  {
+    "case": "c2r/place_object_scale/seed-100000",
+    "mode": "c2r",
+    "task": "place_object_scale",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Grab the lightweight bell with smooth surface and set it on the electronicscale flat base and stand"
+  },
+  {
+    "case": "c2r/place_object_scale/seed-100001",
+    "mode": "c2r",
+    "task": "place_object_scale",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the blue stapler with smooth finish and set it on the scale with rounded edges"
+  },
+  {
+    "case": "c2r/place_object_scale/seed-100002",
+    "mode": "c2r",
+    "task": "place_object_scale",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "With the right arm, grab the smooth metal bell and position it on the electronicscale with gold round platform"
+  },
+  {
+    "case": "c2r/place_object_scale/seed-100004",
+    "mode": "c2r",
+    "task": "place_object_scale",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Grab the stapler with silver metal top and put it on the electronicscale with rectangular base"
+  },
+  {
+    "case": "c2r/place_object_scale/seed-100005",
+    "mode": "c2r",
+    "task": "place_object_scale",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Pick the dark gray computer mouse with logo up and put it on the gold circular platform electronicscale"
+  },
+  {
+    "case": "c2r/place_object_stand/seed-100001",
+    "mode": "c2r",
+    "task": "place_object_stand",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Place the blue stapler with smooth finish on the displaystand with angled sides using the left arm."
+  },
+  {
+    "case": "c2r/place_object_stand/seed-100002",
+    "mode": "c2r",
+    "task": "place_object_stand",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the palm-sized bell, then place it on the medium-sized displaystand"
+  },
+  {
+    "case": "c2r/place_object_stand/seed-100003",
+    "mode": "c2r",
+    "task": "place_object_stand",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Grab the rubikscube for twisting and turning using the right arm and place on the medium displaystand with smooth finish."
+  },
+  {
+    "case": "c2r/place_object_stand/seed-100004",
+    "mode": "c2r",
+    "task": "place_object_stand",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Place the smooth plastic remotecontrol on the compact black hollow displaystand with the right arm."
+  },
+  {
+    "case": "c2r/place_object_stand/seed-100005",
+    "mode": "c2r",
+    "task": "place_object_stand",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Grab the small rounded plastic mouse, then place it on the rectangular displaystand"
+  },
+  {
+    "case": "c2r/place_phone_stand/seed-100000",
+    "mode": "c2r",
+    "task": "place_phone_stand",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Set the rectangular phone with curved edges on the L-shaped smooth brown phonestand."
+  },
+  {
+    "case": "c2r/place_phone_stand/seed-100009",
+    "mode": "c2r",
+    "task": "place_phone_stand",
+    "seed": 100009,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Set the phone with shiny black back on the angled brown phonestand."
+  },
+  {
+    "case": "c2r/place_phone_stand/seed-100010",
+    "mode": "c2r",
+    "task": "place_phone_stand",
+    "seed": 100010,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Set the phone with rounded edges on the dark green phonestand."
+  },
+  {
+    "case": "c2r/place_phone_stand/seed-100012",
+    "mode": "c2r",
+    "task": "place_phone_stand",
+    "seed": 100012,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Set the rectangular phone on the brown angled plastic phonestand."
+  },
+  {
+    "case": "c2r/place_phone_stand/seed-100013",
+    "mode": "c2r",
+    "task": "place_phone_stand",
+    "seed": 100013,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Set the phone with shiny black back on the L-shaped smooth brown phonestand."
+  },
+  {
+    "case": "c2r/place_shoe/seed-100001",
+    "mode": "c2r",
+    "task": "place_shoe",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Grab the medium adult shoe from the table and place it on the mat"
+  },
+  {
+    "case": "c2r/place_shoe/seed-100002",
+    "mode": "c2r",
+    "task": "place_shoe",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Use the right arm to lift the shoe with ribbed sole and drop it on the mat"
+  },
+  {
+    "case": "c2r/place_shoe/seed-100003",
+    "mode": "c2r",
+    "task": "place_shoe",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Pick up the shoe with black stripe design from the table and set it on the mat"
+  },
+  {
+    "case": "c2r/place_shoe/seed-100004",
+    "mode": "c2r",
+    "task": "place_shoe",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Pick up the brown shoe with sturdy sole from the table and set it on the mat"
+  },
+  {
+    "case": "c2r/place_shoe/seed-100005",
+    "mode": "c2r",
+    "task": "place_shoe",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Pick up the shoe with padded collar and tongue from the table and set it down on the mat"
+  },
+  {
+    "case": "c2r/press_stapler/seed-100000",
+    "mode": "c2r",
+    "task": "press_stapler",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Press down on the blue stapler with smooth finish firmly using the left arm."
+  },
+  {
+    "case": "c2r/press_stapler/seed-100001",
+    "mode": "c2r",
+    "task": "press_stapler",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Push the black stapler down with one arm the left arm."
+  },
+  {
+    "case": "c2r/press_stapler/seed-100002",
+    "mode": "c2r",
+    "task": "press_stapler",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Press down on the small stapler with simple design with the right arm"
+  },
+  {
+    "case": "c2r/press_stapler/seed-100003",
+    "mode": "c2r",
+    "task": "press_stapler",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Press the stapler the compact stapler with the arm the right arm."
+  },
+  {
+    "case": "c2r/press_stapler/seed-100004",
+    "mode": "c2r",
+    "task": "press_stapler",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Press down on the stapler with smooth plastic body with the right arm"
+  },
+  {
+    "case": "c2r/put_bottles_dustbin/seed-100000",
+    "mode": "c2r",
+    "task": "put_bottles_dustbin",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1700,
+    "instruction": "Pick the yellow plastic bottle, drop it into the curved rectangular trash can, repeat for the bottle with ridges and the plastic bottle with ridges near bottom."
+  },
+  {
+    "case": "c2r/put_bottles_dustbin/seed-100003",
+    "mode": "c2r",
+    "task": "put_bottles_dustbin",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1700,
+    "instruction": "Pick up the yellow bottle with elongated cylinder body, drop it into the simple black garbage bin, then repeat for the bottle with ridges and the plastic bottle with ridges near bottom."
+  },
+  {
+    "case": "c2r/put_bottles_dustbin/seed-100005",
+    "mode": "c2r",
+    "task": "put_bottles_dustbin",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 1700,
+    "instruction": "Pick the yellow plastic bottle, drop it into the smooth surface dustbin, repeat for the bottle with blue highlights and the medium black bottle."
+  },
+  {
+    "case": "c2r/put_bottles_dustbin/seed-100008",
+    "mode": "c2r",
+    "task": "put_bottles_dustbin",
+    "seed": 100008,
+    "ordinal": 3,
+    "limit": 1700,
+    "instruction": "Pick up the yellow bottle with elongated cylinder body and toss it into the simple black garbage bin; repeat for the plastic bottle and the medium black bottle."
+  },
+  {
+    "case": "c2r/put_bottles_dustbin/seed-100010",
+    "mode": "c2r",
+    "task": "put_bottles_dustbin",
+    "seed": 100010,
+    "ordinal": 4,
+    "limit": 1700,
+    "instruction": "Move the plastic bottle with two distinct parts, the bottle with blue highlights, and the medium black bottle into the simple black garbage bin on the left of the table."
+  },
+  {
+    "case": "c2r/put_object_cabinet/seed-100010",
+    "mode": "c2r",
+    "task": "put_object_cabinet",
+    "seed": 100010,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the cabinet with light wood panels and set the light yellow cleaning soap into it."
+  },
+  {
+    "case": "c2r/put_object_cabinet/seed-100018",
+    "mode": "c2r",
+    "task": "put_object_cabinet",
+    "seed": 100018,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Open the cabinet with light wood panels's drawer and set the stapler with silver metal top inside with the other arm."
+  },
+  {
+    "case": "c2r/put_object_cabinet/seed-100026",
+    "mode": "c2r",
+    "task": "put_object_cabinet",
+    "seed": 100026,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the cabinet with light wood panels and set the small packet of playingcards into it."
+  },
+  {
+    "case": "c2r/put_object_cabinet/seed-100049",
+    "mode": "c2r",
+    "task": "put_object_cabinet",
+    "seed": 100049,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Pull out the drawer of the cabinet with light wood panels and set the rounded loaf bread into it."
+  },
+  {
+    "case": "c2r/put_object_cabinet/seed-100084",
+    "mode": "c2r",
+    "task": "put_object_cabinet",
+    "seed": 100084,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Open the cabinet with light wood panels's drawer and set the cardboard box for storing coffee inside with the other arm."
+  },
+  {
+    "case": "c2r/rotate_qrcode/seed-100000",
+    "mode": "c2r",
+    "task": "rotate_qrcode",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Catch the black stand with angled display on the table and pick it up."
+  },
+  {
+    "case": "c2r/rotate_qrcode/seed-100002",
+    "mode": "c2r",
+    "task": "rotate_qrcode",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Pick up the sign for payment processing and rotate it facing you."
+  },
+  {
+    "case": "c2r/rotate_qrcode/seed-100003",
+    "mode": "c2r",
+    "task": "rotate_qrcode",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Grab the medium paymentsign with QR section, lift it, and rotate until the QR code faces you."
+  },
+  {
+    "case": "c2r/rotate_qrcode/seed-100005",
+    "mode": "c2r",
+    "task": "rotate_qrcode",
+    "seed": 100005,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick the paymentsign with angled stand up from the table and rotate it."
+  },
+  {
+    "case": "c2r/rotate_qrcode/seed-100006",
+    "mode": "c2r",
+    "task": "rotate_qrcode",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Catch the QR code paymentsign from the table and make it face you."
+  },
+  {
+    "case": "c2r/scan_object/seed-100004",
+    "mode": "c2r",
+    "task": "scan_object",
+    "seed": 100004,
+    "ordinal": 0,
+    "limit": 500,
+    "instruction": "Grab the black scanner with ergonomic handle, take the box with green leafy patterns, and scan the box with green leafy patterns using the black scanner with ergonomic handle."
+  },
+  {
+    "case": "c2r/scan_object/seed-100007",
+    "mode": "c2r",
+    "task": "scan_object",
+    "seed": 100007,
+    "ordinal": 1,
+    "limit": 500,
+    "instruction": "Pick the black scanner with ergonomic handle, grab the beige box with golden decoration, and scan the beige box with golden decoration with the black scanner with ergonomic handle."
+  },
+  {
+    "case": "c2r/scan_object/seed-100009",
+    "mode": "c2r",
+    "task": "scan_object",
+    "seed": 100009,
+    "ordinal": 2,
+    "limit": 500,
+    "instruction": "Pick the scanner for barcode scanning, grab the decorative golden tea box, and scan it with the scanner for barcode scanning."
+  },
+  {
+    "case": "c2r/scan_object/seed-100013",
+    "mode": "c2r",
+    "task": "scan_object",
+    "seed": 100013,
+    "ordinal": 3,
+    "limit": 500,
+    "instruction": "Grab the black scanner with ergonomic handle, then pick up the tea-box with smooth glossy finish, and use the black scanner with ergonomic handle to scan the tea-box with smooth glossy finish."
+  },
+  {
+    "case": "c2r/scan_object/seed-100015",
+    "mode": "c2r",
+    "task": "scan_object",
+    "seed": 100015,
+    "ordinal": 4,
+    "limit": 500,
+    "instruction": "Grab the handheld scanner with blue activation trigger with one arm, take the box with green leafy patterns with the other, then scan the box with green leafy patterns using the handheld scanner with blue activation trigger"
+  },
+  {
+    "case": "c2r/shake_bottle/seed-100001",
+    "mode": "c2r",
+    "task": "shake_bottle",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Use the left arm to pick the curvy yellow plastic bottle."
+  },
+  {
+    "case": "c2r/shake_bottle/seed-100002",
+    "mode": "c2r",
+    "task": "shake_bottle",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Use the right arm to grab the medium-sized plastic bottle with capped top and shake."
+  },
+  {
+    "case": "c2r/shake_bottle/seed-100003",
+    "mode": "c2r",
+    "task": "shake_bottle",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Grab the medium bottle, shake it properly, then set it down."
+  },
+  {
+    "case": "c2r/shake_bottle/seed-100004",
+    "mode": "c2r",
+    "task": "shake_bottle",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Use the right arm to grab the bottle with yellow sticker label and shake."
+  },
+  {
+    "case": "c2r/shake_bottle/seed-100007",
+    "mode": "c2r",
+    "task": "shake_bottle",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Pick and shake the the medium-sized plastic bottle with capped top with the left arm."
+  },
+  {
+    "case": "c2r/shake_bottle_horizontally/seed-100001",
+    "mode": "c2r",
+    "task": "shake_bottle_horizontally",
+    "seed": 100001,
+    "ordinal": 0,
+    "limit": 700,
+    "instruction": "Grab the curvy yellow plastic bottle, shake it horizontally."
+  },
+  {
+    "case": "c2r/shake_bottle_horizontally/seed-100002",
+    "mode": "c2r",
+    "task": "shake_bottle_horizontally",
+    "seed": 100002,
+    "ordinal": 1,
+    "limit": 700,
+    "instruction": "Shake the medium-sized plastic bottle with capped top horizontally after grabbing it."
+  },
+  {
+    "case": "c2r/shake_bottle_horizontally/seed-100003",
+    "mode": "c2r",
+    "task": "shake_bottle_horizontally",
+    "seed": 100003,
+    "ordinal": 2,
+    "limit": 700,
+    "instruction": "Use the right arm to pick the medium bottle and shake it."
+  },
+  {
+    "case": "c2r/shake_bottle_horizontally/seed-100004",
+    "mode": "c2r",
+    "task": "shake_bottle_horizontally",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 700,
+    "instruction": "Shake the bottle with yellow sticker label horizontally after grabbing it."
+  },
+  {
+    "case": "c2r/shake_bottle_horizontally/seed-100007",
+    "mode": "c2r",
+    "task": "shake_bottle_horizontally",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 700,
+    "instruction": "Grip the medium-sized plastic bottle with capped top and shake it horizontally."
+  },
+  {
+    "case": "c2r/stack_blocks_three/seed-100000",
+    "mode": "c2r",
+    "task": "stack_blocks_three",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack blue block on green block, and green block on red block."
+  },
+  {
+    "case": "c2r/stack_blocks_three/seed-100001",
+    "mode": "c2r",
+    "task": "stack_blocks_three",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack green block over red block and blue block over green block."
+  },
+  {
+    "case": "c2r/stack_blocks_three/seed-100002",
+    "mode": "c2r",
+    "task": "stack_blocks_three",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the table's center and stack them."
+  },
+  {
+    "case": "c2r/stack_blocks_three/seed-100003",
+    "mode": "c2r",
+    "task": "stack_blocks_three",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack green block over red block and blue block over green block."
+  },
+  {
+    "case": "c2r/stack_blocks_three/seed-100004",
+    "mode": "c2r",
+    "task": "stack_blocks_three",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Move red block, green block, and blue block to the center, then stack green block over red block and blue block over green block."
+  },
+  {
+    "case": "c2r/stack_blocks_two/seed-100000",
+    "mode": "c2r",
+    "task": "stack_blocks_two",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 800,
+    "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+  },
+  {
+    "case": "c2r/stack_blocks_two/seed-100001",
+    "mode": "c2r",
+    "task": "stack_blocks_two",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 800,
+    "instruction": "Move red block to the center, then put green block on top."
+  },
+  {
+    "case": "c2r/stack_blocks_two/seed-100002",
+    "mode": "c2r",
+    "task": "stack_blocks_two",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 800,
+    "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+  },
+  {
+    "case": "c2r/stack_blocks_two/seed-100003",
+    "mode": "c2r",
+    "task": "stack_blocks_two",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 800,
+    "instruction": "Grab red block, place it at the center, then stack green block on red block."
+  },
+  {
+    "case": "c2r/stack_blocks_two/seed-100004",
+    "mode": "c2r",
+    "task": "stack_blocks_two",
+    "seed": 100004,
+    "ordinal": 4,
+    "limit": 800,
+    "instruction": "Move red block and green block to the table's center, then stack green block on red block."
+  },
+  {
+    "case": "c2r/stack_bowls_three/seed-100000",
+    "mode": "c2r",
+    "task": "stack_bowls_three",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 1200,
+    "instruction": "Stack the three the small smooth brown-rimmed bowl one above the other."
+  },
+  {
+    "case": "c2r/stack_bowls_three/seed-100001",
+    "mode": "c2r",
+    "task": "stack_bowls_three",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 1200,
+    "instruction": "Grab the first the small smooth brown-rimmed bowl and stack the others on top."
+  },
+  {
+    "case": "c2r/stack_bowls_three/seed-100002",
+    "mode": "c2r",
+    "task": "stack_bowls_three",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 1200,
+    "instruction": "Stack the light blue bowl with darkened rim together one by one."
+  },
+  {
+    "case": "c2r/stack_bowls_three/seed-100006",
+    "mode": "c2r",
+    "task": "stack_bowls_three",
+    "seed": 100006,
+    "ordinal": 3,
+    "limit": 1200,
+    "instruction": "Grab the first the small smooth brown-rimmed bowl and stack the others on top."
+  },
+  {
+    "case": "c2r/stack_bowls_three/seed-100007",
+    "mode": "c2r",
+    "task": "stack_bowls_three",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 1200,
+    "instruction": "Stack the first the smooth bowl with glossy finish, then the second, then the third."
+  },
+  {
+    "case": "c2r/stack_bowls_two/seed-100000",
+    "mode": "c2r",
+    "task": "stack_bowls_two",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 900,
+    "instruction": "Stack the light blue bowl with darkened rim directly over the smooth bowl with glossy finish."
+  },
+  {
+    "case": "c2r/stack_bowls_two/seed-100001",
+    "mode": "c2r",
+    "task": "stack_bowls_two",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 900,
+    "instruction": "Place the light blue bowl with darkened rim carefully over the light blue bowl with darkened rim to stack them."
+  },
+  {
+    "case": "c2r/stack_bowls_two/seed-100002",
+    "mode": "c2r",
+    "task": "stack_bowls_two",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 900,
+    "instruction": "Place the light blue bowl with darkened rim down, then put the small smooth brown-rimmed bowl on top."
+  },
+  {
+    "case": "c2r/stack_bowls_two/seed-100004",
+    "mode": "c2r",
+    "task": "stack_bowls_two",
+    "seed": 100004,
+    "ordinal": 3,
+    "limit": 900,
+    "instruction": "Take the light blue bowl with darkened rim, set it down, and stack the smooth bowl with glossy finish on top."
+  },
+  {
+    "case": "c2r/stack_bowls_two/seed-100006",
+    "mode": "c2r",
+    "task": "stack_bowls_two",
+    "seed": 100006,
+    "ordinal": 4,
+    "limit": 900,
+    "instruction": "Grab the small smooth brown-rimmed bowl and stack the light blue bowl with darkened rim on it."
+  },
+  {
+    "case": "c2r/stamp_seal/seed-100003",
+    "mode": "c2r",
+    "task": "stamp_seal",
+    "seed": 100003,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Pick the small slanted-edged brown seal to stamp Blue"
+  },
+  {
+    "case": "c2r/stamp_seal/seed-100004",
+    "mode": "c2r",
+    "task": "stamp_seal",
+    "seed": 100004,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Grab the small rectangular seal for stamping, press onto Yellow"
+  },
+  {
+    "case": "c2r/stamp_seal/seed-100005",
+    "mode": "c2r",
+    "task": "stamp_seal",
+    "seed": 100005,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the smooth stone seal with writing, stamp Maroon."
+  },
+  {
+    "case": "c2r/stamp_seal/seed-100006",
+    "mode": "c2r",
+    "task": "stamp_seal",
+    "seed": 100006,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Pick the small slanted-edged brown seal to stamp Magenta"
+  },
+  {
+    "case": "c2r/stamp_seal/seed-100007",
+    "mode": "c2r",
+    "task": "stamp_seal",
+    "seed": 100007,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the left arm to grab the solid brown seal, stamp Orange."
+  },
+  {
+    "case": "c2r/turn_switch/seed-100000",
+    "mode": "c2r",
+    "task": "turn_switch",
+    "seed": 100000,
+    "ordinal": 0,
+    "limit": 400,
+    "instruction": "Press the hand-sized square electrical switch using the left arm"
+  },
+  {
+    "case": "c2r/turn_switch/seed-100001",
+    "mode": "c2r",
+    "task": "turn_switch",
+    "seed": 100001,
+    "ordinal": 1,
+    "limit": 400,
+    "instruction": "Click the smooth gray base switch with the left arm."
+  },
+  {
+    "case": "c2r/turn_switch/seed-100002",
+    "mode": "c2r",
+    "task": "turn_switch",
+    "seed": 100002,
+    "ordinal": 2,
+    "limit": 400,
+    "instruction": "Click the flat square gray switch with the left arm."
+  },
+  {
+    "case": "c2r/turn_switch/seed-100003",
+    "mode": "c2r",
+    "task": "turn_switch",
+    "seed": 100003,
+    "ordinal": 3,
+    "limit": 400,
+    "instruction": "Use the right arm to press the hand-sized square electrical switch"
+  },
+  {
+    "case": "c2r/turn_switch/seed-100005",
+    "mode": "c2r",
+    "task": "turn_switch",
+    "seed": 100005,
+    "ordinal": 4,
+    "limit": 400,
+    "instruction": "Use the right arm to press the red toggle switch."
+  }
+]

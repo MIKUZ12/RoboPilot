@@ -1,0 +1,8 @@
+{
+  "cli": "0.179.0",
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "readback": true,
+  "model_hash": "fd41246ea7d9c43033e90997198c0d613496070ba5af625b469af65648fd7e97"
+}

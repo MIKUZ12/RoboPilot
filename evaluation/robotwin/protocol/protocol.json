@@ -1,0 +1,26 @@
+{
+  "checkpoint": "19d25288a1b5415f5f626d291677be519b7c9cddefc870dffa5840f58f57eef4",
+  "formal": 500,
+  "task_count": 50,
+  "per_task": {
+    "c2c": 5,
+    "c2r": 5
+  },
+  "practice": 0,
+  "cross_episode_memory": false,
+  "cases": "c058606ae376f0d984bc2ea6aa3867799dcf8b2369b29c388956e37a617dfa78",
+  "static_checker": "f92c83f63131302d2a42b7d2879ba4e5e9b6e1b6094e944b3ff456e670e0b802",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "first": "WAM",
+  "routes": [
+    "WAM",
+    "KEYPOSE"
+  ],
+  "stride": 32,
+  "budget": "native task step limit",
+  "retry_episodes": 0,
+  "score": "env.eval_success",
+  "noise": "sha256(rt37-350-{task}/seed-{seed}-{chunk})[0:4] big % (2**31)",
+  "images": "Terra head RGB; WAM head + both wrists"
+}
