@@ -1,0 +1,1049 @@
+{
+  "c2c": {
+    "whole": {
+      "n": 250,
+      "both": 189,
+      "gained": 6,
+      "lost": 36,
+      "neither": 19,
+      "success": 195,
+      "old_success": 225,
+      "net": -30,
+      "p_gain": 24.0,
+      "p_loss": 16.0,
+      "delta_pp": -12.0
+    },
+    "takeover": {
+      "n": 111,
+      "both": 52,
+      "gained": 4,
+      "lost": 36,
+      "neither": 19,
+      "success": 56,
+      "old_success": 88,
+      "net": -32,
+      "p_gain": 17.391,
+      "p_loss": 40.909,
+      "delta_pp": -28.829
+    },
+    "never": {
+      "n": 139,
+      "both": 137,
+      "gained": 2,
+      "lost": 0,
+      "neither": 0,
+      "success": 139,
+      "old_success": 137,
+      "net": 2,
+      "p_gain": 100.0,
+      "p_loss": 0.0,
+      "delta_pp": 1.439
+    },
+    "n_entries": 264,
+    "reentries": 153,
+    "episodes_reentering": 61,
+    "n_returns": 171,
+    "direct_blocks": 1257,
+    "direct_steps": 38763,
+    "median_first_step": 65.0,
+    "median_first_budget_pct": 16.0,
+    "median_direct_steps": 96.0,
+    "categories": {
+      "S": {
+        "n": 37,
+        "both": 18,
+        "gained": 2,
+        "lost": 12,
+        "neither": 5,
+        "success": 20,
+        "old_success": 30,
+        "net": -10,
+        "reentries": 33,
+        "n_entries": 70,
+        "episode_ends_successfully_in_run": 18
+      },
+      "G": {
+        "n": 30,
+        "both": 14,
+        "gained": 0,
+        "lost": 12,
+        "neither": 4,
+        "success": 14,
+        "old_success": 26,
+        "net": -12,
+        "reentries": 55,
+        "n_entries": 85,
+        "episode_ends_successfully_in_run": 12
+      },
+      "W": {
+        "n": 18,
+        "both": 5,
+        "gained": 0,
+        "lost": 6,
+        "neither": 7,
+        "success": 5,
+        "old_success": 11,
+        "net": -6,
+        "reentries": 18,
+        "n_entries": 36,
+        "episode_ends_successfully_in_run": 3
+      },
+      "P": {
+        "n": 4,
+        "both": 2,
+        "gained": 0,
+        "lost": 1,
+        "neither": 1,
+        "success": 2,
+        "old_success": 3,
+        "net": -1,
+        "reentries": 18,
+        "n_entries": 22,
+        "episode_ends_successfully_in_run": 3
+      },
+      "T": {
+        "n": 6,
+        "both": 3,
+        "gained": 1,
+        "lost": 1,
+        "neither": 1,
+        "success": 4,
+        "old_success": 4,
+        "net": 0,
+        "reentries": 10,
+        "n_entries": 16,
+        "episode_ends_successfully_in_run": 4
+      },
+      "R": {
+        "n": 5,
+        "both": 1,
+        "gained": 1,
+        "lost": 2,
+        "neither": 1,
+        "success": 2,
+        "old_success": 3,
+        "net": -1,
+        "reentries": 13,
+        "n_entries": 18,
+        "episode_ends_successfully_in_run": 1
+      },
+      "F": {
+        "n": 11,
+        "both": 9,
+        "gained": 0,
+        "lost": 2,
+        "neither": 0,
+        "success": 9,
+        "old_success": 11,
+        "net": -2,
+        "reentries": 6,
+        "n_entries": 17,
+        "episode_ends_successfully_in_run": 6
+      },
+      "U": {
+        "n": 0,
+        "both": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0,
+        "success": 0,
+        "old_success": 0,
+        "net": 0,
+        "reentries": 0,
+        "n_entries": 0,
+        "episode_ends_successfully_in_run": 0
+      }
+    },
+    "timing": {
+      "33": {
+        "n": 17,
+        "both": 5,
+        "gained": 0,
+        "lost": 6,
+        "neither": 6,
+        "success": 5,
+        "old_success": 11,
+        "net": -6,
+        "reentries": 0,
+        "n_entries": 17,
+        "episode_ends_successfully_in_run": 1
+      },
+      "65": {
+        "n": 41,
+        "both": 17,
+        "gained": 0,
+        "lost": 16,
+        "neither": 8,
+        "success": 17,
+        "old_success": 33,
+        "net": -16,
+        "reentries": 0,
+        "n_entries": 41,
+        "episode_ends_successfully_in_run": 11
+      },
+      "97": {
+        "n": 17,
+        "both": 9,
+        "gained": 2,
+        "lost": 2,
+        "neither": 4,
+        "success": 11,
+        "old_success": 11,
+        "net": 0,
+        "reentries": 2,
+        "n_entries": 19,
+        "episode_ends_successfully_in_run": 9
+      },
+      "129": {
+        "n": 16,
+        "both": 7,
+        "gained": 1,
+        "lost": 7,
+        "neither": 1,
+        "success": 8,
+        "old_success": 14,
+        "net": -6,
+        "reentries": 13,
+        "n_entries": 29,
+        "episode_ends_successfully_in_run": 7
+      },
+      "161–256": {
+        "n": 14,
+        "both": 10,
+        "gained": 1,
+        "lost": 3,
+        "neither": 0,
+        "success": 11,
+        "old_success": 13,
+        "net": -2,
+        "reentries": 24,
+        "n_entries": 38,
+        "episode_ends_successfully_in_run": 7
+      },
+      "257+": {
+        "n": 6,
+        "both": 4,
+        "gained": 0,
+        "lost": 2,
+        "neither": 0,
+        "success": 4,
+        "old_success": 6,
+        "net": -2,
+        "reentries": 114,
+        "n_entries": 120,
+        "episode_ends_successfully_in_run": 12
+      }
+    },
+    "risk_by_step": {
+      "33": {
+        "at_risk": 250,
+        "first_direct": 17,
+        "pct": 6.8
+      },
+      "65": {
+        "at_risk": 226,
+        "first_direct": 41,
+        "pct": 18.142
+      },
+      "97": {
+        "at_risk": 163,
+        "first_direct": 17,
+        "pct": 10.429
+      },
+      "129": {
+        "at_risk": 116,
+        "first_direct": 16,
+        "pct": 13.793
+      },
+      "161": {
+        "at_risk": 55,
+        "first_direct": 6,
+        "pct": 10.909
+      },
+      "193": {
+        "at_risk": 45,
+        "first_direct": 2,
+        "pct": 4.444
+      },
+      "225": {
+        "at_risk": 31,
+        "first_direct": 6,
+        "pct": 19.355
+      },
+      "257": {
+        "at_risk": 19,
+        "first_direct": 1,
+        "pct": 5.263
+      },
+      "289": {
+        "at_risk": 15,
+        "first_direct": 2,
+        "pct": 13.333
+      },
+      "321": {
+        "at_risk": 11,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "353": {
+        "at_risk": 11,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "385": {
+        "at_risk": 11,
+        "first_direct": 1,
+        "pct": 9.091
+      },
+      "417": {
+        "at_risk": 7,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "449": {
+        "at_risk": 4,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "481": {
+        "at_risk": 2,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "513": {
+        "at_risk": 2,
+        "first_direct": 1,
+        "pct": 50.0
+      },
+      "545": {
+        "at_risk": 1,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "577": {
+        "at_risk": 1,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "609": {
+        "at_risk": 1,
+        "first_direct": 1,
+        "pct": 100.0
+      }
+    },
+    "first_65": {
+      "n": 58,
+      "both": 22,
+      "gained": 0,
+      "lost": 22,
+      "neither": 14,
+      "success": 22,
+      "old_success": 44,
+      "net": -22
+    },
+    "first_97_plus": {
+      "n": 53,
+      "both": 30,
+      "gained": 4,
+      "lost": 14,
+      "neither": 5,
+      "success": 34,
+      "old_success": 44,
+      "net": -10
+    },
+    "stall": {
+      "explicit": {
+        "n": 20,
+        "both": 7,
+        "gained": 0,
+        "lost": 10,
+        "neither": 3,
+        "success": 7,
+        "old_success": 17,
+        "net": -10
+      },
+      "active": {
+        "n": 20,
+        "both": 7,
+        "gained": 0,
+        "lost": 10,
+        "neither": 3,
+        "success": 7,
+        "old_success": 17,
+        "net": -10
+      },
+      "thresholds": {
+        "10": {
+          "quiet": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "low_request": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "other_moved": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "near_prefix": {
+            "n": 15,
+            "both": 4,
+            "gained": 0,
+            "lost": 8,
+            "neither": 3,
+            "success": 4,
+            "old_success": 12,
+            "net": -8
+          },
+          "median_named_mm": 2.502,
+          "median_command_mm": 2.554,
+          "median_other_mm": 108.186,
+          "median_other_pixel_gap": 165.405,
+          "pixel_gap_n": 20
+        },
+        "20": {
+          "quiet": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "low_request": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "other_moved": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "near_prefix": {
+            "n": 15,
+            "both": 4,
+            "gained": 0,
+            "lost": 8,
+            "neither": 3,
+            "success": 4,
+            "old_success": 12,
+            "net": -8
+          },
+          "median_named_mm": 2.502,
+          "median_command_mm": 2.554,
+          "median_other_mm": 108.186,
+          "median_other_pixel_gap": 165.405,
+          "pixel_gap_n": 20
+        },
+        "30": {
+          "quiet": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "low_request": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "other_moved": {
+            "n": 20,
+            "both": 7,
+            "gained": 0,
+            "lost": 10,
+            "neither": 3,
+            "success": 7,
+            "old_success": 17,
+            "net": -10
+          },
+          "near_prefix": {
+            "n": 15,
+            "both": 4,
+            "gained": 0,
+            "lost": 8,
+            "neither": 3,
+            "success": 4,
+            "old_success": 12,
+            "net": -8
+          },
+          "median_named_mm": 2.502,
+          "median_command_mm": 2.554,
+          "median_other_mm": 108.186,
+          "median_other_pixel_gap": 165.405,
+          "pixel_gap_n": 20
+        }
+      }
+    },
+    "open_after_close": {
+      "n": 30,
+      "both": 12,
+      "gained": 0,
+      "lost": 12,
+      "neither": 6,
+      "success": 12,
+      "old_success": 24,
+      "net": -12
+    }
+  },
+  "c2r": {
+    "whole": {
+      "n": 250,
+      "both": 60,
+      "gained": 56,
+      "lost": 34,
+      "neither": 100,
+      "success": 116,
+      "old_success": 94,
+      "net": 22,
+      "p_gain": 35.897,
+      "p_loss": 36.17,
+      "delta_pp": 8.8
+    },
+    "takeover": {
+      "n": 209,
+      "both": 22,
+      "gained": 53,
+      "lost": 34,
+      "neither": 100,
+      "success": 75,
+      "old_success": 56,
+      "net": 19,
+      "p_gain": 34.641,
+      "p_loss": 60.714,
+      "delta_pp": 9.091
+    },
+    "never": {
+      "n": 41,
+      "both": 38,
+      "gained": 3,
+      "lost": 0,
+      "neither": 0,
+      "success": 41,
+      "old_success": 38,
+      "net": 3,
+      "p_gain": 100.0,
+      "p_loss": 0.0,
+      "delta_pp": 7.317
+    },
+    "n_entries": 477,
+    "reentries": 268,
+    "episodes_reentering": 145,
+    "n_returns": 292,
+    "direct_blocks": 2332,
+    "direct_steps": 72036,
+    "median_first_step": 65.0,
+    "median_first_budget_pct": 16.0,
+    "median_direct_steps": 115.0,
+    "categories": {
+      "S": {
+        "n": 83,
+        "both": 11,
+        "gained": 25,
+        "lost": 8,
+        "neither": 39,
+        "success": 36,
+        "old_success": 19,
+        "net": 17,
+        "reentries": 57,
+        "n_entries": 140,
+        "episode_ends_successfully_in_run": 29
+      },
+      "G": {
+        "n": 64,
+        "both": 5,
+        "gained": 15,
+        "lost": 15,
+        "neither": 29,
+        "success": 20,
+        "old_success": 20,
+        "net": 0,
+        "reentries": 85,
+        "n_entries": 149,
+        "episode_ends_successfully_in_run": 18
+      },
+      "W": {
+        "n": 26,
+        "both": 3,
+        "gained": 4,
+        "lost": 8,
+        "neither": 11,
+        "success": 7,
+        "old_success": 11,
+        "net": -4,
+        "reentries": 13,
+        "n_entries": 39,
+        "episode_ends_successfully_in_run": 5
+      },
+      "P": {
+        "n": 15,
+        "both": 1,
+        "gained": 4,
+        "lost": 0,
+        "neither": 10,
+        "success": 5,
+        "old_success": 1,
+        "net": 4,
+        "reentries": 61,
+        "n_entries": 76,
+        "episode_ends_successfully_in_run": 12
+      },
+      "T": {
+        "n": 10,
+        "both": 1,
+        "gained": 3,
+        "lost": 0,
+        "neither": 6,
+        "success": 4,
+        "old_success": 1,
+        "net": 3,
+        "reentries": 17,
+        "n_entries": 27,
+        "episode_ends_successfully_in_run": 4
+      },
+      "R": {
+        "n": 7,
+        "both": 0,
+        "gained": 2,
+        "lost": 2,
+        "neither": 3,
+        "success": 2,
+        "old_success": 2,
+        "net": 0,
+        "reentries": 31,
+        "n_entries": 38,
+        "episode_ends_successfully_in_run": 0
+      },
+      "F": {
+        "n": 4,
+        "both": 1,
+        "gained": 0,
+        "lost": 1,
+        "neither": 2,
+        "success": 1,
+        "old_success": 2,
+        "net": -1,
+        "reentries": 4,
+        "n_entries": 8,
+        "episode_ends_successfully_in_run": 1
+      },
+      "U": {
+        "n": 0,
+        "both": 0,
+        "gained": 0,
+        "lost": 0,
+        "neither": 0,
+        "success": 0,
+        "old_success": 0,
+        "net": 0,
+        "reentries": 0,
+        "n_entries": 0,
+        "episode_ends_successfully_in_run": 0
+      }
+    },
+    "timing": {
+      "33": {
+        "n": 40,
+        "both": 3,
+        "gained": 11,
+        "lost": 4,
+        "neither": 22,
+        "success": 14,
+        "old_success": 7,
+        "net": 7,
+        "reentries": 0,
+        "n_entries": 40,
+        "episode_ends_successfully_in_run": 8
+      },
+      "65": {
+        "n": 74,
+        "both": 8,
+        "gained": 21,
+        "lost": 8,
+        "neither": 37,
+        "success": 29,
+        "old_success": 16,
+        "net": 13,
+        "reentries": 0,
+        "n_entries": 74,
+        "episode_ends_successfully_in_run": 18
+      },
+      "97": {
+        "n": 27,
+        "both": 1,
+        "gained": 6,
+        "lost": 8,
+        "neither": 12,
+        "success": 7,
+        "old_success": 9,
+        "net": -2,
+        "reentries": 9,
+        "n_entries": 36,
+        "episode_ends_successfully_in_run": 6
+      },
+      "129": {
+        "n": 23,
+        "both": 4,
+        "gained": 4,
+        "lost": 6,
+        "neither": 9,
+        "success": 8,
+        "old_success": 10,
+        "net": -2,
+        "reentries": 9,
+        "n_entries": 32,
+        "episode_ends_successfully_in_run": 5
+      },
+      "161–256": {
+        "n": 39,
+        "both": 6,
+        "gained": 10,
+        "lost": 6,
+        "neither": 17,
+        "success": 16,
+        "old_success": 12,
+        "net": 4,
+        "reentries": 53,
+        "n_entries": 92,
+        "episode_ends_successfully_in_run": 11
+      },
+      "257+": {
+        "n": 6,
+        "both": 0,
+        "gained": 1,
+        "lost": 2,
+        "neither": 3,
+        "success": 1,
+        "old_success": 2,
+        "net": -1,
+        "reentries": 197,
+        "n_entries": 203,
+        "episode_ends_successfully_in_run": 21
+      }
+    },
+    "risk_by_step": {
+      "33": {
+        "at_risk": 250,
+        "first_direct": 40,
+        "pct": 16.0
+      },
+      "65": {
+        "at_risk": 206,
+        "first_direct": 74,
+        "pct": 35.922
+      },
+      "97": {
+        "at_risk": 121,
+        "first_direct": 27,
+        "pct": 22.314
+      },
+      "129": {
+        "at_risk": 90,
+        "first_direct": 23,
+        "pct": 25.556
+      },
+      "161": {
+        "at_risk": 56,
+        "first_direct": 18,
+        "pct": 32.143
+      },
+      "193": {
+        "at_risk": 36,
+        "first_direct": 9,
+        "pct": 25.0
+      },
+      "225": {
+        "at_risk": 23,
+        "first_direct": 12,
+        "pct": 52.174
+      },
+      "257": {
+        "at_risk": 10,
+        "first_direct": 2,
+        "pct": 20.0
+      },
+      "289": {
+        "at_risk": 8,
+        "first_direct": 1,
+        "pct": 12.5
+      },
+      "321": {
+        "at_risk": 6,
+        "first_direct": 1,
+        "pct": 16.667
+      },
+      "353": {
+        "at_risk": 5,
+        "first_direct": 1,
+        "pct": 20.0
+      },
+      "385": {
+        "at_risk": 3,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "417": {
+        "at_risk": 3,
+        "first_direct": 0,
+        "pct": 0.0
+      },
+      "449": {
+        "at_risk": 1,
+        "first_direct": 1,
+        "pct": 100.0
+      }
+    },
+    "first_65": {
+      "n": 114,
+      "both": 11,
+      "gained": 32,
+      "lost": 12,
+      "neither": 59,
+      "success": 43,
+      "old_success": 23,
+      "net": 20
+    },
+    "first_97_plus": {
+      "n": 95,
+      "both": 11,
+      "gained": 21,
+      "lost": 22,
+      "neither": 41,
+      "success": 32,
+      "old_success": 33,
+      "net": -1
+    },
+    "stall": {
+      "explicit": {
+        "n": 64,
+        "both": 6,
+        "gained": 20,
+        "lost": 6,
+        "neither": 32,
+        "success": 26,
+        "old_success": 12,
+        "net": 14
+      },
+      "active": {
+        "n": 64,
+        "both": 6,
+        "gained": 20,
+        "lost": 6,
+        "neither": 32,
+        "success": 26,
+        "old_success": 12,
+        "net": 14
+      },
+      "thresholds": {
+        "10": {
+          "quiet": {
+            "n": 44,
+            "both": 4,
+            "gained": 17,
+            "lost": 3,
+            "neither": 20,
+            "success": 21,
+            "old_success": 7,
+            "net": 14
+          },
+          "low_request": {
+            "n": 42,
+            "both": 4,
+            "gained": 16,
+            "lost": 3,
+            "neither": 19,
+            "success": 20,
+            "old_success": 7,
+            "net": 13
+          },
+          "other_moved": {
+            "n": 39,
+            "both": 4,
+            "gained": 15,
+            "lost": 2,
+            "neither": 18,
+            "success": 19,
+            "old_success": 6,
+            "net": 13
+          },
+          "near_prefix": {
+            "n": 20,
+            "both": 2,
+            "gained": 8,
+            "lost": 1,
+            "neither": 9,
+            "success": 10,
+            "old_success": 3,
+            "net": 7
+          },
+          "median_named_mm": 6.188,
+          "median_command_mm": 6.236,
+          "median_other_mm": 202.786,
+          "median_other_pixel_gap": 187.48,
+          "pixel_gap_n": 39
+        },
+        "20": {
+          "quiet": {
+            "n": 61,
+            "both": 6,
+            "gained": 20,
+            "lost": 6,
+            "neither": 29,
+            "success": 26,
+            "old_success": 12,
+            "net": 14
+          },
+          "low_request": {
+            "n": 61,
+            "both": 6,
+            "gained": 20,
+            "lost": 6,
+            "neither": 29,
+            "success": 26,
+            "old_success": 12,
+            "net": 14
+          },
+          "other_moved": {
+            "n": 57,
+            "both": 6,
+            "gained": 19,
+            "lost": 5,
+            "neither": 27,
+            "success": 25,
+            "old_success": 11,
+            "net": 14
+          },
+          "near_prefix": {
+            "n": 29,
+            "both": 2,
+            "gained": 11,
+            "lost": 2,
+            "neither": 14,
+            "success": 13,
+            "old_success": 4,
+            "net": 9
+          },
+          "median_named_mm": 7.621,
+          "median_command_mm": 7.933,
+          "median_other_mm": 200.397,
+          "median_other_pixel_gap": 196.73,
+          "pixel_gap_n": 57
+        },
+        "30": {
+          "quiet": {
+            "n": 62,
+            "both": 6,
+            "gained": 20,
+            "lost": 6,
+            "neither": 30,
+            "success": 26,
+            "old_success": 12,
+            "net": 14
+          },
+          "low_request": {
+            "n": 62,
+            "both": 6,
+            "gained": 20,
+            "lost": 6,
+            "neither": 30,
+            "success": 26,
+            "old_success": 12,
+            "net": 14
+          },
+          "other_moved": {
+            "n": 58,
+            "both": 6,
+            "gained": 19,
+            "lost": 5,
+            "neither": 28,
+            "success": 25,
+            "old_success": 11,
+            "net": 14
+          },
+          "near_prefix": {
+            "n": 29,
+            "both": 2,
+            "gained": 11,
+            "lost": 2,
+            "neither": 14,
+            "success": 13,
+            "old_success": 4,
+            "net": 9
+          },
+          "median_named_mm": 7.765,
+          "median_command_mm": 7.941,
+          "median_other_mm": 198.831,
+          "median_other_pixel_gap": 195.26,
+          "pixel_gap_n": 58
+        }
+      }
+    },
+    "open_after_close": {
+      "n": 48,
+      "both": 4,
+      "gained": 14,
+      "lost": 13,
+      "neither": 17,
+      "success": 18,
+      "old_success": 17,
+      "net": 1
+    }
+  },
+  "difference": {
+    "delta_gap_pp": 20.8,
+    "baseline_mix_pp": 29.3617,
+    "change_in_gain_rates_pp": 4.3069,
+    "change_in_loss_rates_pp": -12.8686
+  },
+  "reason_labels": {
+    "S": "停滞或进展慢",
+    "G": "抓空、疑似脱手或开合不对",
+    "W": "错手、错物或误碰别的物体",
+    "P": "接近方向或姿态偏离",
+    "T": "搬运、放置或交互未达标",
+    "R": "遮挡、离开视野或需要避让",
+    "F": "接续或收尾，未指出明确故障",
+    "U": "原因不明确"
+  }
+}

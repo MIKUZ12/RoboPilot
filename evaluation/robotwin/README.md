@@ -54,3 +54,34 @@ bash evaluation/robotwin/run.sh gpu rthybrid-001 3
 若同一种子在不同进程中连续出现预检异常，可指定原始对照目录 `RTO`，用 `run.sh reserve CASE NUMBER [fresh|SEEDS...]` 预留一个未使用的进程编号，并在新 A800 上运行 `run.sh recheck NUMBER`。缺省使用上轮同任务、同域、紧邻该局且被专家筛除的前序种子。`fresh` 从空仿真进程开始。指定上轮同一仿真进程、同一任务、同一环境配置的前序种子时，按其原始顺序仅调用原生专家做初始化检查。早先 Clean 开发布局若参与仿真初始化，也不会发出任何 Terra 或 WAM 请求。验证进程不会加载任何其他场景的模型动作、规划、复盘或得分。预检完成后对照上轮首帧、公开位姿和相机矩阵，再进入唯一一次策略执行。额外进程执行完该局即退出。
 
 若同一冻结场景已出现至少两次专家预检失败，可在 `reserve CASE NUMBER fresh` 之后、`recheck NUMBER` 之前运行 `run.sh verify-start NUMBER`。该模式在一个进程内最多调用 8 次相同种子的专家检查，一旦合格即停止检查。继续之前要求三路图像与已锁定的上轮输入逐像素相同、场景物理量与相机参数通过复位校验。每次被拒绝的专家启动单独留档。这些检查既不执行 WAM，也不创建 Terra 对话。已有策略目录或分数收据会阻止重新派发。
+
+## 已完成的 500 局与离线复核
+
+[成绩与样例](../../results/v37/robotwin/handoff/README.md) 含全部逐局、逐块记录和双臂轨迹。以下两条命令在仓库根目录运行，不需仿真器、模型或云账号。第二条需要 NumPy。
+
+```bash
+python3 evaluation/robotwin/score_handoff.py
+python3 results/v37/robotwin/handoff/verify_files.py
+```
+
+若拥有两轮原始证据目录（含 `episodes`、`leases`、`receipts`、`protocol` 与 `audit`），还可核验初帧、关键位姿插值、上一块反馈、动作区间和媒体。`RTO` 为上轮原始目录，含 `reports/episodes.csv`。`ZR` 为本轮原始目录。历史文件与原始训练权重均无需修改。渲染需要 Python、SciPy、NumPy、PyAV 和可用的 FFmpeg，浏览器检查另需 Puppeteer Core 及本地 Chromium。
+
+```bash
+cd evaluation/robotwin
+OUT="$(mktemp -d)"
+MEDIA="$(mktemp -d)"
+python3 audit_handoff.py --root "$ZR" --previous "$RTO" --folder "$OUT"
+python3 export_tcp.py --root "$ZR" --folder "$OUT"
+python3 handoff_diagnostics.py --root "$ZR" --previous "$RTO" --folder "$OUT"
+python3 handoff_events.py --folder "$OUT" --root "$ZR" --previous "$RTO" --labels ../../results/v37/robotwin/handoff/switch_events.csv
+python3 handoff_examples.py --root "$ZR" --previous "$RTO" --cache "$MEDIA" --dest "$OUT"
+python3 media_handoff.py --root "$ZR" --previous "$RTO" --folder "$OUT" --cache "$MEDIA"
+python3 timing_report.py --folder "$OUT" --cache "$MEDIA"
+python3 atlas_handoff.py --root "$ZR" --folder "$OUT" --cache "$MEDIA"
+python3 check_embeds.py "$OUT"
+CHROME_BIN=/path/to/chrome node check_handoff.mjs "$OUT" "$OUT/checks"
+CHROME_BIN=/path/to/chrome node check_examples.mjs "$OUT" "$OUT/checks"
+CHROME_BIN=/path/to/chrome node check_timing.mjs "$OUT" "$OUT/checks"
+```
+
+`RoboTwin_Terra_Timing.html` 可按理由、时刻和成败筛选每次切入并回看 4 段录像。`RoboTwin_Handoff_Examples.html` 可同步查看三组对照，`index.html` 含全量分数与 16 对新旧录像，`RoboPilot_V37_RoboTwin_Terra_Full.html` 含本轮 500 段，`tasks/<任务名>.html` 各含同任务两轮 20 段。每页的视频均直接嵌入。`score_handoff.py` 仅凭 Git 中的公开表格即可复算配对结果，无法代替对原始仿真证据的核验。

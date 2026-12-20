@@ -1,5 +1,13 @@
 # RoboPilot V3.7 评测记录
 
+## 本轮 RoboTwin 接管评测
+
+同一版 Clean 权重在 C2C 成功 **195/250（78.0%）**，C2R 成功 **116/250（46.4%）**。 [结果、可下载录像和完整双臂轨迹](robotwin/handoff/README.md) · [本轮逐局](robotwin/handoff/episodes.csv) · [计分复核](../../evaluation/robotwin/score_handoff.py)
+
+每局重新建立上下文，保留本局控制历史，首块 WAM，后续 Terra 可直接给关键位姿。固定 500 个场景各执行一次。上轮使用了冻结 Skills，本轮同时取消 Skills、开放接管。两轮分差无法单独归因于任一改动。
+
+## 历史记录
+
 ## 历史 RoboTwin
 
 RoboTwin 以 `env.eval_success` 计分。每次完整执行最终取一个布尔值。下表的 C2C 为 Clean 训练后在 Clean 环境测试，C2R 为相同权重在 Randomized 环境测试。每项 5 个合格种子的实验是缩减预算的研究评测。不同策略使用的控制器、指令、练习条件和样本数见各行。

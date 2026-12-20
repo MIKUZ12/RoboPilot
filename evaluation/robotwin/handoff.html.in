@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src data: blob:; img-src data:">
+<title>RoboPilot V3.7 · Terra 接管与 WAM 协同评测</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;font:15px/1.62 system-ui,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#142c35;background:#f6f7f4;--teal:#006a65;--slate:#657985;--rust:#a04623;--line:#dce3df;--ink:#102d36;font-variant-numeric:tabular-nums}
+main,nav{max-width:1320px;padding:0 clamp(16px,3.6vw,52px);margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:16px;gap:12px;flex-wrap:wrap}
+nav a{text-decoration:none;color:inherit;padding:6px 0;margin-right:16px;font-size:14px}nav a:hover{color:var(--teal);text-decoration:underline}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px/1.2 system-ui;letter-spacing:-.35px}
+.logo svg{width:32px;height:32px}.mono{font:12px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;color:#526b75}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.6vw,47px);line-height:1.23;letter-spacing:-1.6px;margin:8px 0 14px;color:#0a2930}
+h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.7px;line-height:1.3}
+h3{font-size:18px;line-height:1.4}a{color:var(--teal)}
+.kicker{font-size:11.5px;letter-spacing:1.8px;font-weight:720;line-height:1.5;color:var(--teal);text-transform:uppercase}
+.tag{border:1px solid #c8d6d1;border-radius:18px;color:#3a535b;background:#fbfcfb;padding:4px 11px;font-size:12px;white-space:nowrap}
+header{border-top:1px solid #bfceca;padding:35px 0 23px}header p{max-width:960px;font-size:16px;color:#445e68}
+.stack{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.muted,.note,small{font-size:13px;color:#506970}.note{line-height:1.75}.note b{color:#203d47}
+.smalltags{margin-top:19px;gap:7px}.grid,.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box,.chart{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.box{padding:clamp(15px,2vw,24px)}.metric{padding:22px 24px}.metric .subtitle{letter-spacing:.2px;font-weight:680}
+.num{font-size:clamp(32px,3.7vw,46px);line-height:1.2;font-weight:680;letter-spacing:-1.6px;color:var(--ink)}
+.success{color:var(--teal)}.failure{color:var(--rust)}.neutral{color:var(--slate)}
+.delta,.badge{font-size:12px;font-weight:650;padding:4px 9px;border-radius:7px;display:inline-block;white-space:nowrap}
+.success.delta,.success.badge{background:#e3f3ec}.failure.delta,.failure.badge{background:#fcebe2}.neutral.delta,.neutral.badge{background:#edf2f3}
+.barrow{display:grid;grid-template-columns:72px 1fr 63px;gap:11px;align-items:center;margin:8px 0;color:#425b62;font-size:13px}
+.bar{height:10px;border-radius:3px;background:#edf2ee;overflow:hidden}.bar i{display:block;background:#9caeb5;height:100%}.bar.now i{background:var(--teal)}
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);gap:10px;padding-top:16px;margin:17px 0 11px}
+.pairs span{display:block;font-size:12px;color:#637782}.pairs b{display:block;line-height:1.45;font-size:22px}
+.caveat{background:#e7f0ec;padding:16px 19px;border-left:4px solid var(--teal);margin-top:15px;border-radius:2px 10px 10px 2px;font-size:14px}
+section{padding-top:37px}.title{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+.kicker+h2,.kicker+h3{margin-top:5px}
+button,select,input{font:inherit;font-size:13px;border-radius:8px;padding:9px 12px;color:#173741;border:1px solid #c7d5d2;background:#fff;max-width:100%;min-height:38px}
+button{cursor:pointer;transition:background .1s,border-color .1s}button:hover{background:#eaf3ef;border-color:#7daba1}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6cb9aa;outline-offset:2px}
+button.solid,button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}button:disabled{cursor:default;opacity:.4}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.toolbar select:first-child{flex:1 0 210px}.toolbar select{min-width:112px;flex:0 1 auto}
+#pick{width:100%;max-width:100%;flex:1 0 240px}
+.scrub{display:flex;gap:2px;background:#dfe8e7;padding:3px;border-radius:7px}
+.scrub button{font-size:11px;font-weight:680;color:#fff;border:0;min-width:0;min-height:30px;border-radius:4px;line-height:1;padding:0;overflow:hidden}
+.scrub .WAM{background:#116d72}.scrub .KEYPOSE{background:#ab542a}.scrub button.on{box-shadow:inset 0 0 0 2px white,0 0 0 1px #324959}
+#player{padding:18px}.stage{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(315px,.9fr);gap:18px;margin-top:15px;align-items:start}
+.playbox{position:relative;min-width:0}.stage video{display:block;aspect-ratio:22/15;background:#10222c;border-radius:9px;width:100%}
+#subtitle{font-size:15px;overflow-wrap:anywhere;line-height:1.45;max-width:880px}
+#deck{padding-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#deck button{padding:6px 11px;min-height:34px}
+.inspector{min-width:0}.inspector .stack{gap:6px}.explain{min-height:110px;margin-top:11px;overflow-wrap:anywhere}
+#reason{font-size:13px;color:#455f68}.controller{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:#116d72}
+.orange{background:#ab542a}#trace svg{width:100%;display:block;max-height:235px}.spark{border-top:1px solid #e1e7e4;padding-top:9px;margin-top:12px}
+#trackText{font-size:12px;line-height:1.6}#timeline{margin-top:16px}.videoMissing{background:#e9f0ee;border-radius:10px;padding:26px;min-height:220px}
+#samplebuttons{margin:0 0 13px}#samplebuttons button{padding:5px 12px;min-height:35px}
+[hidden]{display:none!important}.status{font-weight:700}.scroll{width:100%;overflow:auto;max-height:710px}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #e5eae7;padding:11px 15px;white-space:nowrap}
+th{position:sticky;top:0;z-index:3;color:#4d6269;background:#f0f4f1;font-weight:580;font-size:12px}
+td:first-child,th:first-child{text-align:left}td:first-child{position:sticky;left:0;background:white;z-index:2}th:first-child{left:0;z-index:5}
+tr:last-child td{border-bottom:0}.tasktitle{display:block;color:var(--ink);font-weight:650}.taskbtn{display:block;font-size:14px;font-weight:600;text-align:left;line-height:1.35;border:0;background:transparent;padding:1px 0;white-space:normal}
+.taskbtn:hover{background:transparent;color:var(--teal);text-decoration:underline}
+.pips{display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.pip{min-height:0;width:20px;height:20px;border:0;border-radius:4px;padding:0;display:grid;place-content:center;font-size:13px;background:#e2eee8}
+.pip.good{background:#097069;color:#fff}.pip.bad{background:#f3d7c7;color:#7a351c}
+.pip.dir{box-shadow:0 3px 0 #d48742}.pip:hover{outline:2px solid var(--ink)}
+strong,b{font-weight:670}.foot{padding:27px 0 45px;color:#5b7279;font-size:13px}
+.details{margin-top:11px}.details p{font-size:14px;margin-top:11px}.details b{color:#183e45}
+#guide{overflow-wrap:anywhere}.morerow{font-size:13px;padding:8px 0 0}
+@media(max-width:890px){.stage{grid-template-columns:minmax(0,1fr)}.metric{padding:17px}.stage video{width:100%}.explain{min-height:0}.inspector{margin-top:2px}#trace svg{max-height:218px}.pairs{gap:5px}.metric .stack{gap:6px}}
+@media(max-width:700px){.grid,.twins{grid-template-columns:minmax(0,1fr)}nav{gap:8px}nav a{font-size:13px;margin-right:11px}body{font-size:14px}h1{letter-spacing:-.8px}header{padding-top:22px}header p{font-size:14px}.title{align-items:start}.toolbar select{flex:auto}.toolbar select:first-child{flex-basis:100%}.box,#player{padding:13px}.metric{padding:17px}.barrow{grid-template-columns:67px 1fr 58px;gap:7px}td,th{padding:9px 10px}td:first-child,th:first-child{max-width:146px;white-space:normal}.taskbtn .mono{font-size:10px}#samplebuttons{gap:6px}#samplebuttons button{font-size:12px}section{padding-top:30px}.smalltags{gap:5px}.tag{font-size:11px;padding:3px 7px}.pairs b{font-size:20px}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" aria-hidden="true"><rect x="0" y="0" rx="8" width="34" height="34" fill="#0c363d"/><path d="M8 25V10h8.5a4.5 4.5 0 0 1 0 9H14l8 6" stroke="#95ebd5" stroke-width="3.1" fill="none" stroke-linejoin="round"/><circle cx="26" cy="8" r="2.5" fill="#ffc472"/></svg>RoboPilot <span class="mono">V3.7</span></div>
+<div><a href="#results">成绩</a><a href="#footage">逐局回放</a><a href="#controlstats">接管记录</a><a href="#all">任务明细</a><a href="#method">评测方法</a></div>
+</nav>
+<main>
+<header id="results">
+<div class="kicker" id="edition"></div>
+<h1>Terra 接管与 WAM 协同评测</h1>
+<p id="lead"></p>
+<div class="stack smalltags"><span class="tag">RoboTwin 2.0</span><span class="tag">Clean 训练 · 第 42,950 步</span><span class="tag">50 项 × 5 个场景 × 2 种环境</span><span class="tag">每局一次机会</span><span class="tag">无跨局 Skills</span></div>
+</header>
+<div class="grid" id="cards"></div>
+<div class="caveat"><b>怎样理解差值</b>　两轮锁定同一个 WAM 权重、相同场景种子、指令与控制步数。上轮用逐任务冻结的 Skills，全部动作由 WAM 输出。本轮取消跨局 Skills，同时允许 Terra 直接给出关键位姿。分差反映两套方案的整体变化，无法独立估计接管或移除 Skills 的贡献。</div>
+<div class="box details"><h3>怎样与 OpenWAM-α 对照？</h3>
+<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Clean 微调</th><th>Clean · C2C</th><th>Randomized · C2R</th><th>两域平均</th></tr></thead><tbody id="published"></tbody></table></div>
+<p class="note">OpenWAM 的 Clean2Random 是整组实验的名称。对照随机环境时看 Randomized 列，两域平均使用官方公布值。OpenWAM 每项每域 100 局，部署时用 10 步去噪并开启缓存。本轮每项每域 5 局，WAM 用 20 步且可由 Terra 接管，两组没有进行逐局配对。见 <a href="https://github.com/OpenWAM-Official/OpenWAM/blob/main/benchmarks/robotwin/README.md#4-results" target="_blank" rel="noreferrer">OpenWAM 官方表与协议</a>。</p></div>
+<section id="footage">
+<div class="title"><div><div class="kicker">01　/　Episode replay</div><h2>哪一步交给了 Terra？</h2></div><div class="muted" id="included"></div></div>
+<div class="stack" id="samplebuttons"></div>
+<div class="toolbar">
+<select id="task" aria-label="任务"></select>
+<select id="domain" aria-label="环境"><option value="">所有环境</option><option value="c2c">C2C · Clean</option><option value="c2r">C2R · Randomized</option></select>
+<select id="outcome" aria-label="结果"><option value="">全部结果</option><option value="won">新增成功</option><option value="lost">退步</option><option value="yes">本轮成功</option><option value="no">本轮失败</option></select>
+<select id="route" aria-label="执行方式"><option value="">全部控制方式</option><option value="direct">曾接管</option><option value="back">接管后交还</option><option value="pure">全程 WAM</option></select>
+<select id="scope" aria-label="录像范围"><option value="movie">有内嵌录像</option><option value="">全部记录</option></select>
+</div>
+<div class="toolbar"><select id="pick" aria-label="选择场景"></select><button id="prev">上一局</button><button id="next">下一局</button><span class="muted" id="count"></span></div>
+<div class="box" id="player">
+<div class="stack between"><h3 id="title"></h3><div class="stack" id="badges"></div></div>
+<p id="subtitle"></p>
+<div id="players" class="stage">
+<div class="playbox">
+<div class="videoMissing" id="missing" hidden>此文件收录了该局的所有决策和成绩。查看录像请打开同一报告目录里的 <span class="mono" id="where"></span>。也可切换到下一个有录像的场景。</div>
+<video id="movie" muted playsinline preload="metadata" controls></video>
+<div id="deck"><button id="current" aria-pressed="true">本轮</button><button id="previous" aria-pressed="false">上轮同场景</button><button id="first">首次接管 ↗</button><button id="back">首次交还 ↗</button></div>
+<div id="timeline"><div class="stack between" style="margin-bottom:6px"><span id="tick" class="muted"></span><span class="muted"><i class="controller"></i>WAM　<i class="controller orange"></i>关键位姿</span></div>
+<div id="scrub" class="scrub"></div><div class="morerow muted" id="guide"></div></div>
+</div>
+<div class="inspector">
+<div class="stack between"><strong id="block"></strong><span id="control" class="badge"></span></div>
+<div class="explain"><p id="subtask" style="font-weight:650"></p><p id="reason"></p></div>
+<div class="spark" id="plot"><div class="stack between"><b>夹爪中心轨迹</b><small>俯视 · 毫米</small></div>
+<div id="trace"></div>
+<p class="note">实线为实测轨迹，虚线为命令。<span class="success"><b>青色为左臂</b></span>，<span class="failure"><b>橙色为右臂</b></span>。圆点随视频播放移动。</p></div>
+<div id="trackText" class="spark"></div>
+</div>
+</div></div>
+<p class="note" style="margin-top:10px" id="cliprule"></p>
+</section>
+<section id="controlstats"><div class="title"><div><div class="kicker">02　/　Handoff</div><h2>接管与交还</h2></div><span class="muted">全量 500 局</span></div>
+<div class="chart"><div class="scroll"><table><thead><tr><th>执行情况</th><th>C2C</th><th>C2R</th></tr></thead><tbody id="routeTable"></tbody></table></div></div>
+<p class="note" style="margin-top:12px">“曾接管”按局去重。“交还”指至少一次从关键位姿切回 WAM。一次接管可以持续多个动作块。Terra 自主选择何时切换，接管组与全程 WAM 组的难度可能不同，组间成功率不能作为接管的因果效应。</p></section>
+<section id="timing">
+<div class="title"><h2>首次接管与指令执行</h2><span class="muted">全量 500 局</span></div>
+<p style="margin-bottom:14px">仿真器逐步观测和判断成功。Terra 在每个动作块开始时同步读取当前头部图、夹爪状态和上个动作块的执行摘要。第 1 块固定使用 WAM，最早可在第 33 步接管。提示词建议先尝试修正引导，程序没有设定失败次数门槛。</p>
+<div class="chart"><div class="scroll"><table><thead><tr><th>切换时机与实际跟踪</th><th>C2C</th><th>C2R</th></tr></thead><tbody id="switchTable"></tbody></table></div></div>
+<p class="note" style="margin-top:10px">“重新下发”指第一块之后、第一次接管前至少一臂收到新引导。合爪后要求张开指同一只手上块实际开度从 ≥0.6 降到 ≤0.3，接管首块指令又升至 ≥0.6。正常放置也可能出现这种序列。程序超过预算时只执行前 32 步，下一块重新决策。</p>
+<p class="note" style="margin-top:8px">跟踪统计按单臂、单块计算，保留指令相对块初实测位置的最大位移至少 20 毫米的记录。误差取最后一个实际执行步的指令与实测夹爪中心之间的距离。两组的任务状态、指令和难度不同。等待占比为各局规划等待之和除以各局耗时之和，含通信与重试，不能视为单卡实时延迟。</p>
+</section>
+<section id="all"><div class="title"><div><div class="kicker">03　/　Task breakdown</div><h2 id="tableTitle">逐任务结果</h2></div><div class="stack"><input id="search" placeholder="搜索任务名" aria-label="搜索任务"><select id="sort" aria-label="排序方式"><option value="name">任务名称</option><option value="gain">净增成功最多</option><option value="loss">净减成功最多</option><option value="direct">接管最多</option></select></div></div>
+<div class="chart"><div class="scroll"><table><thead><tr><th>任务</th><th>C2C 逐局</th><th>上轮 → 本轮</th><th>C2R 逐局</th><th>上轮 → 本轮</th><th>曾接管</th><th>净增成功</th></tr></thead><tbody id="tasks"></tbody></table></div></div>
+<p class="note" style="margin-top:10px">每格代表一次正式执行，按种子升序排列。绿色 ✓ 成功，浅橙色 × 失败。橙色下划线表示曾接管。点击方格可查看该局记录。</p>
+</section>
+<section id="method"><div class="title"><div><div class="kicker">04　/　Protocol &amp; audit</div><h2>计分与复核</h2></div></div>
+<div class="box details">
+<p style="margin-top:0"><b>测试预算</b>　V3.7 使用 2,500 条 Clean 示范训练 10 轮。C2C 在 demo_clean 上测试，C2R 在 demo_randomized 上测试。每个任务、每种环境各 5 个既定种子。沿用 RoboTwin 原生环境、unseen 指令和成功判据。本次为缩减预算的研究评测，不能直接当作官方全量榜单成绩。</p>
+<p><b>上下文</b>　每局新开会话，无练习、跨局经验或低分重试。Terra 可看当前头部画面、公开夹爪状态、相机几何接口、静态成功条件和本局已执行反馈。WAM 使用三路 RGB、机器人状态及引导。没有向策略提供仿真物体真值、专家动作或历史成绩。</p>
+<p><b>切换规则</b>　首个 32 步块必须使用 WAM，此后 Terra 每块做一次决定。WAM 用 20 步联合生成。接管时 Terra 提供 1 至 4 个关键位姿，按夹爪中心插值，单步位移、转角和开合量分别限制在 12 毫米、5 度和 0.1。两条路径共享每项任务的原生控制预算。切回 WAM 时须重新给出引导或选择空闲。</p>
+<p><b>原生判定</b>　仿真返回 <span class="mono">env.eval_success</span> 才算成功。超时和执行中规划失败都计入失败。对同一帧的指令格式修正不推进物理时钟。所有正式局的首帧都经历专家筛选与物理复位校验。</p>
+<p><b>训练预算</b>　OpenWAM-α 的 <a href="https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Clean2Random/blob/main/config.yaml" target="_blank" rel="noreferrer">Clean2Random</a> 用 2,500 条 Clean 示范，训练 5 轮，全局 batch 256，更新 10,740 步，开启 ColorJitter。<a href="https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Full/blob/main/config.yaml" target="_blank" rel="noreferrer">Full</a> 增加 25,000 条 Randomized 示范，同样 5 轮、全局 batch 256，更新 118,655 步，关闭 ColorJitter。RoboPilot 只用 Clean，训练 10 轮，全局 batch 128，更新 42,950 步，开启 ColorJitter。见 <a href="https://www.researchgate.net/publication/414115282_OpenWAM_An_Open_Modular_Exploration_Towards_Systematic_World-Action_Model_Pretraining" target="_blank" rel="noreferrer">论文表 10</a>。</p>
+<p id="integrity"></p><p id="evidence"></p>
+<p><b>统计</b>　成功率按每种环境的 250 局计算。配对差异按同一任务、种子和指令比较。区间对 50 个任务进行 10,000 次配对有放回重采样。双侧精确 McNemar 检验只使用两轮结果不同的局，未调整任务内相关性，作描述性参考。</p>
+</div></section>
+<div class="foot">RoboPilot V3.7 · RoboTwin 2.0　/　A800　/　gpt-6.1-terra · medium　/　离线报告</div>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
+<!--EMBEDDED-->
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('data').textContent), rows=data.records, S=data.stats
+const groups=['c2c','c2r'], labels={c2c:'Clean',c2r:'Randomized'}
+const tasks=[...new Set(rows.map(r=>r.task))].sort()
+const text=(id,str)=>$(id).textContent=str
+const rate=(x,n)=>n?((100*x/n).toFixed(1)+'%'):'—'
+const signed=n=>n===0?'0':n>0?'+'+n:'−'+Math.abs(n)
+const cls=n=>n>0?'success':n<0?'failure':'neutral'
+const sum=(a,k)=>a.reduce((v,r)=>v+r[k],0)
+const count=(x,n)=>`${x} / ${n}　${rate(x,n)}`
+const modes=groups.map(m=>S[m])
+const opt=(node,v,label)=>node.add(new Option(label,v))
+const edition=({sample:'配对录像选集',summary:'概要与配对录像',full:'本轮完整录像',task:data.titles[tasks[0]]+' · 双版本回放'})[data.edition]
+text('edition','RoboTwin 2.0   /   Evaluation　·　'+edition)
+text('lead',groups.map(m=>`${m.toUpperCase()} 成功 ${S[m].successes} / 250（${S[m].rate.toFixed(1)}%），相对上轮${S[m].delta_pp===0?'持平':(S[m].delta_pp>0?'提高':'下降')+Math.abs(S[m].delta_pp).toFixed(1)+' 个百分点'}`).join('。')+'。')
+$('cards').innerHTML=groups.map(m=>{
+  const x=S[m]
+  const bar=(name,num,active)=>`<div class="barrow"><span>${name}</span><span class="bar ${active}"><i style="width:${num}%"></i></span><b style="text-align:right">${num.toFixed(1)}%</b></div>`
+  return `<div class="box metric"><div class="stack between"><span class="subtitle">${m.toUpperCase()}　·　${labels[m]}</span><span class="delta ${cls(x.delta_pp)}">${signed(x.delta_pp)} 个百分点</span></div>
+  <div class="stack" style="margin:13px 0 17px;align-items:baseline"><div class="num">${x.rate.toFixed(1)}%</div><span class="muted">${x.successes} / ${x.n} 局</span></div>
+  ${bar('本轮协同',x.rate,'now')}${bar('上轮对照',x.old_rate,'')}
+  <div class="pairs">${[['都成功',x.both,''],['新增成功',x.gained,'success'],['退步',x.lost,'failure'],['都失败',x.neither,'']].map(a=>`<div><span>${a[0]}</span><b class="${a[2]}">${a[1]}</b></div>`).join('')}</div>
+  <div class="muted">任务配对差 95% 区间 [${x.delta_task_bootstrap_95_pp.map(signed).join(', ')}] 个百分点</div>
+  <div class="muted">${x.tasks_up} 项上升，${x.tasks_down} 项下降，${x.tasks_equal} 项持平。配对检验 p = ${x.exact_p<.0001?x.exact_p.toExponential(2):x.exact_p.toFixed(4)}</div></div>`
+}).join('')
+const external=[['本轮协同',S.c2c.rate,S.c2r.rate,(S.c2c.rate+S.c2r.rate)/2],['上轮冻结 Skills',S.c2c.old_rate,S.c2r.old_rate,(S.c2c.old_rate+S.c2r.old_rate)/2],['OpenWAM-α（官方）',89.4,48.7,69.0]]
+$('published').innerHTML=external.map(row=>'<tr><td>'+row[0]+'</td>'+row.slice(1).map(x=>'<td>'+x.toFixed(1)+'%</td>').join('')+'</tr>').join('')
+const metrics=[
+ ['发生过接管的局数',x=>count(x.took_over,x.n)],
+ ['接管过的局中成功',x=>count(x.took_over_successes,x.took_over)],
+ ['全程 WAM 的局中成功',x=>count(x.successes-x.took_over_successes,x.n-x.took_over)],
+ ['接管后曾交还的局数',x=>x.returned],
+ ['交还过的局中成功',x=>count(x.returned_successes,x.returned)],
+ ['终局由 Terra 直接执行的局中成功',x=>count(x.direct_last_successes,x.direct_last)],
+ ['新增成功中曾接管',x=>count(x.gained_with_takeover,x.gained)],
+ ['退步中曾接管',x=>count(x.lost_with_takeover,x.lost)],
+ ['切入次数 / 交还次数',x=>x.handovers+' / '+x.returns],
+ ['直接控制块 / 全部动作块',x=>count(x.direct_chunks,x.chunks)],
+ ['直接控制步 / 全部控制步',x=>count(x.direct_steps,x.steps)],
+ ['超时 / 规划失败',x=>x.timeout+' / '+x.planner_error]
+]
+$('routeTable').innerHTML=metrics.map(([k,f])=>`<tr><td>${k}</td>${modes.map(s=>`<td>${f(s)}</td>`).join('')}</tr>`).join('')
+if(data.timing){
+ const diag=[
+ ['首次接管在第 33 步 / 曾接管',d=>count(d.episodes.all.first_at_33,d.episodes.all.direct)],
+ ['首次接管在第 65 步 / 曾接管',d=>count(d.episodes.all.first_at_65,d.episodes.all.direct)],
+ ['未重新下发引导 / 曾接管',d=>count(d.episodes.all.no_reissue,d.episodes.all.direct)],
+ ['合爪后要求张开 / 曾接管',d=>count(d.episodes.all.first_reopens_after_close,d.episodes.all.direct)],
+ ['首次程序超过 32 步预算 / 曾接管',d=>count(d.episodes.all.first_program_over_budget,d.episodes.all.direct)],
+ ['第 65 步或之前接管 / 本轮新增成功',d=>count(d.episodes.gained.first_by_65,d.episodes.gained.n)],
+ ['第 65 步或之前接管 / 本轮退步',d=>count(d.episodes.lost.first_by_65,d.episodes.lost.n)],
+ ['WAM 末步跟踪误差超过 20 毫米',d=>{const a=d.arm_blocks_requesting_at_least_20mm.WAM;return count(a.final_error_over_20mm,a.n)}],
+ ['关键位姿末步跟踪误差超过 20 毫米',d=>{const a=d.arm_blocks_requesting_at_least_20mm.KEYPOSE;return count(a.final_error_over_20mm,a.n)}],
+ ['等待 Terra 的中位数 / 第 95 百分位',d=>d.runtime.planner_median_s.toFixed(2)+' 秒 / '+d.runtime.planner_p95_s.toFixed(2)+' 秒'],
+ ['等待 Terra 占累计单局耗时',d=>d.runtime.planner_share_pct.toFixed(1)+'%']
+ ]
+ $('switchTable').innerHTML=diag.map(([k,f])=>'<tr><td>'+k+'</td>'+groups.map(m=>'<td>'+f(data.timing[m])+'</td>').join('')+'</tr>').join('')
+}else{$('timing').hidden=true}
+function para(id,h,t){const title=document.createElement('b');title.textContent=h;$(id).replaceChildren(title,document.createTextNode('　'+t))}
+const worst=k=>Math.max(...modes.map(x=>x[k]))
+para('integrity','场景一致性',`全量 500 局中有 ${sum(modes,'initial_rgb_exact')} 局的三路初帧与上轮逐像素相同。单相机首帧最大的平均绝对像素差为 ${worst('initial_rgb_max_mae').toFixed(3)} / 255。两轮首帧公开位姿最大差为 ${worst('initial_pose_gap_max').toExponential(2)}，相机矩阵最大差为 ${worst('initial_camera_gap_max').toExponential(2)}。执行指令逐字一致。${sum(modes,'admission_rechecks')} 次专家开局检查未通过后按原种子重新初始化，均发生在策略出动作前。`)
+para('evidence','执行记录',`核对 ${sum(modes,'chunks').toLocaleString('en-US')} 个动作块和 ${sum(modes,'steps').toLocaleString('en-US')} 个实际控制步。${sum(modes,'wrist_flag_episodes')} 局记录到过低方差腕相机画面，均保留原分数。关键位姿块根据原始指令和公开状态重新编译，与执行记录逐步核对。引导与手臂轨迹在录像输出时绘制，视频按每秒 5 帧展示原时长。`)
+text('included',`本文件内嵌 ${data.selected.length*(data.ref?2:1)} 段实测视频　·　${rows.length} 局本轮记录`)
+text('cliprule',(data.edition==='sample'||data.edition==='summary'?'选片优先覆盖接管后的新增成功、退步、交还及全程 WAM。每类按场景标识的哈希排序选取，不参与成绩计算。':'')+(data.ref?'可在同一场景切换两个版本，时间轴和轨迹仅对应本轮。':'本页收录全部本轮录像，分任务页可切换上轮同场景。')+' 彩色线表示引导，白线表示实测夹爪轨迹。')
+if(data.edition==='task')text('tableTitle',data.titles[tasks[0]]+' · 10 局')
+const selected=rows.filter(r=>data.selected.includes(r.case))
+const byKey=new Map(rows.map(r=>[r.case,r]))
+const ok=r=>r.success?'成功':r.reason==='TIMEOUT'?'超时':'规划失败'
+const label=r=>`${r.stage.toUpperCase()} · ${data.titles[r.task]} · ${r.seed} · ${ok(r)} · ${r.direct_chunks?(r.returns?'接管后交还':'曾接管'):'全程 WAM'}${r.now?'':' · 仅记录'}`
+opt($('task'),'','全部任务')
+tasks.forEach(t=>opt($('task'),t,data.titles[t]+'　'+t))
+let active=null,playingRef=false,filtered=[],blockNum=-1,diagram=null
+const movie=$('movie')
+const predicates={
+ won:r=>r.success&&!r.old_success,lost:r=>!r.success&&r.old_success,
+ yes:r=>r.success,no:r=>!r.success,direct:r=>r.direct_chunks,
+ back:r=>r.returns,pure:r=>!r.direct_chunks,movie:r=>!!r.now
+}
+function filter(key){
+  const [t,m,o,r,s]=['task','domain','outcome','route','scope'].map(id=>$(id).value)
+  filtered=rows.filter(v=>(!t||v.task===t)&&(!m||m===v.stage)&&[o,r,s].every(k=>!k||predicates[k](v)))
+  $('pick').replaceChildren()
+  text('count',filtered.length+' 局')
+  $('pick').disabled=!filtered.length
+  $('prev').disabled=$('next').disabled=filtered.length<2
+  $('player').hidden=!filtered.length
+  if(!filtered.length){movie.pause();opt($('pick'),'','当前筛选无匹配记录，请放宽条件或选全部记录');return}
+  filtered.forEach(v=>opt($('pick'),v.case,label(v)))
+  choose(filtered.find(x=>x.case===key)||filtered[0])
+}
+function jump(row,scroll=true){
+  for(const id of ['task','domain','outcome','route'])$(id).value=''
+  $('scope').value=row.now?'movie':''
+  filter(row.case)
+  if(scroll)$('footage').scrollIntoView()
+}
+for(const id of ['task','domain','outcome','route','scope'])$(id).onchange=()=>filter(active?.case)
+$('pick').onchange=()=>choose(byKey.get($('pick').value))
+function move(delta){const idx=filtered.indexOf(active);choose(filtered[(idx+delta+filtered.length)%filtered.length])}
+$('prev').onclick=()=>move(-1)
+$('next').onclick=()=>move(1)
+const suggested=[['接管后新增成功',r=>r.direct_chunks&&predicates.won(r)],['接管后退步',r=>r.direct_chunks&&predicates.lost(r)],['交还 WAM 后成功',r=>r.returns&&r.success&&r.last_route==='WAM'],['全程 WAM',r=>!r.direct_chunks],['随机环境',r=>r.stage==='c2r']]
+for(const [txt,pred] of suggested){
+  const r=selected.find(pred)
+  if(!r)continue
+  let b=document.createElement('button')
+  b.textContent=txt
+  b.onclick=()=>jump(r,false)
+  $('samplebuttons').append(b)
+}
+function draw(r){
+  diagram=null
+  $('trace').replaceChildren()
+  if(!r.trace)return
+  const pts=r.trace
+  const xs=pts.flatMap(p=>[p[1],p[4],p[7],p[10]])
+  const ys=pts.flatMap(p=>[p[2],p[5],p[8],p[11]])
+  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys)
+  const scale=Math.min(337/Math.max(150,xmax-xmin),165/Math.max(100,ymax-ymin))
+  const X=x=>194+(x-(xmin+xmax)/2)*scale,Y=y=>100-(y-(ymin+ymax)/2)*scale
+  const pt=(p,i)=>X(p[i]).toFixed(2)+','+Y(p[i+1]).toFixed(2)
+  const gridX=Array.from({length:8},(_,i)=>`<path d="M${18+50*i} 10 V192"/>`).join('')
+  const gridY=Array.from({length:6},(_,i)=>`<path d="M16 ${10+36*i} H372"/>`).join('')
+  const lines=[7,10,1,4].map((i,j)=>`<polyline stroke="${j%2?'#ad522b':'#037872'}" stroke-width="${j<2?1.4:2.25}" opacity="${j<2?.6:1}" stroke-dasharray="${j<2?'4 4':'none'}" points="${pts.map(p=>pt(p,i)).join(' ')}"/>`).join('')
+  const dots=[1,4].map((i,j)=>`<circle id="arm${j}" cx="${X(pts[0][i])}" cy="${Y(pts[0][i+1])}" r="5" fill="${j?'#ad522b':'#037872'}" stroke="white" stroke-width="1.6"/>`).join('')
+  const mm=scale*100>135?50:100
+  $('trace').innerHTML=`<svg role="img" aria-label="俯视图显示双臂实测与命令轨迹" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387 222"><g stroke="#e1e8e6" stroke-width=".8">${gridX}${gridY}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${lines}</g>${dots}<path d="M18 204v4 h${mm*scale}v-4" stroke="#425861" fill="none"/><g font-size="11" fill="#536d73"><text x="${24+mm*scale}" y="211">${mm} mm</text><text x="306" y="211">X →　Y ↑</text></g></svg>`
+  diagram={pts,X,Y}
+}
+function renderBlock(i){
+  const r=active
+  if(playingRef)return
+  i=Math.min(r.blocks.length-1,Math.max(0,i))
+  if(blockNum===i)return
+  blockNum=i
+  const b=r.blocks[i],hand=b[0]==='KEYPOSE'
+  const mark=hand?'Terra 关键位姿':'WAM'
+  text('block',`第 ${i+1} / ${r.chunks} 块　·　${b[1]}–${b[2]} 步`)
+  text('control',mark)
+  $('control').className='badge '+(hand?'failure':'success')
+  text('subtask',b[3]);text('reason',b[4])
+  text('trackText',`实测净位移　左 ${b[5].toFixed(1)} mm　右 ${b[6].toFixed(1)} mm。平均位置跟踪误差　左 ${b[7].toFixed(1)} mm　右 ${b[8].toFixed(1)} mm。${hand?'本块给出 '+b[9]+' 个关键位姿。':''}`)
+  for(const [j,el] of [...$('scrub').children].entries())el.classList.toggle('on',i===j)
+}
+function sync(){
+  if(!active||playingRef||!active.now)return
+  const step=Math.min(active.steps,Math.round(movie.currentTime*10))
+  renderBlock(Math.floor(step/32))
+  if(!diagram)return
+  const {pts,X,Y}=diagram
+  const p=pts[Math.min(pts.length-1,Math.round(step/2))]
+  for(let j=0;j<=1;j++){
+    $('arm'+j).setAttribute('cx',X(p[3*j+1]));$('arm'+j).setAttribute('cy',Y(p[3*j+2]))
+  }
+}
+function seek(i){
+  if(playingRef)openFilm(false)
+  if(active.now){
+    const time=(active.blocks[i][1]-1)/10
+    if(movie.readyState>=1)movie.currentTime=time
+    else movie.onloadedmetadata=()=>{movie.currentTime=time;movie.onloadedmetadata=null}
+  }
+  renderBlock(i)
+}
+function openFilm(ref){
+  movie.pause()
+  movie.onloadedmetadata=null
+  playingRef=ref
+  const r=active, key=ref?r.ref:r.now
+  $('missing').hidden=!!key
+  movie.hidden=!key
+  if(key)movie.src='data:video/mp4;base64,'+$(key).textContent.trim()
+  else{movie.removeAttribute('src');movie.load()}
+  $('deck').hidden=!r.now
+  $('plot').hidden=ref||!r.trace
+  $('timeline').hidden=ref
+  $('previous').hidden=!r.ref
+  $('current').setAttribute('aria-pressed',String(!ref))
+  $('previous').setAttribute('aria-pressed',String(ref))
+  $('first').hidden=ref||!r.direct_chunks
+  $('back').hidden=ref||!r.returns
+  blockNum=-1
+  if(ref){
+    text('block','上轮同种子 · 冻结 Skills')
+    text('control','全程 WAM')
+    $('control').className='badge neutral'
+    text('subtask',`${r.old_success?'成功':'未完成'}　·　执行 ${r.old_steps} / ${r.step_limit} 步`)
+    text('reason','上轮使用冻结的逐任务 Skills。Terra 给出引导，所有动作均由 WAM 生成。点击“本轮”可回看执行切换的时间点。')
+    text('trackText','此片仅用于同一场景比较，未用于本轮决策。')
+  }else renderBlock(0)
+}
+function choose(r){
+  active=r
+  $('pick').value=r.case
+  text('title',`${data.titles[r.task]}　·　${r.stage.toUpperCase()}　·　种子 ${r.seed}`)
+  const badge=(s,x)=>`<span class="badge ${s?'success':'failure'}">${x}</span>`
+  $('badges').innerHTML=badge(r.old_success,r.old_success?'上轮成功':'上轮失败')+badge(r.success,'本轮'+ok(r))
+  text('subtitle',r.instruction)
+  text('guide',`执行 ${r.steps} / ${r.step_limit} 步。${r.handovers?'接管 '+r.handovers+' 次，直接执行 '+r.direct_steps+' 步，交还 '+r.returns+' 次。':'全部由 WAM 执行。'}点击动作块查看指令。`)
+  text('where','tasks/'+r.task+'.html')
+  text('tick',r.chunks+' 个动作块')
+  $('scrub').replaceChildren()
+  r.blocks.forEach((b,i)=>{
+    const tile=document.createElement('button')
+    tile.className=b[0]
+    tile.style.flex=String(b[2]-b[1]+1)+' 1 0'
+    tile.textContent=b[2]-b[1]<14?'':String(i+1)
+    tile.title=`第 ${i+1} 块 · ${b[0]} · ${b[1]}–${b[2]}`
+    tile.setAttribute('aria-label',tile.title)
+    tile.onclick=()=>seek(i)
+    $('scrub').append(tile)
+  })
+  draw(r)
+  openFilm(false)
+}
+movie.ontimeupdate=sync
+movie.onseeked=sync
+$('current').onclick=()=>openFilm(false)
+$('previous').onclick=()=>openFilm(true)
+$('first').onclick=()=>seek(active.blocks.findIndex(b=>b[0]==='KEYPOSE'))
+$('back').onclick=()=>seek(active.blocks.findIndex((b,i)=>i>0&&b[0]==='WAM'&&active.blocks[i-1][0]==='KEYPOSE'))
+function renderTasks(){
+  const term=$('search').value.trim().toLowerCase()
+  const ranked=tasks.filter(t=>(t+' '+data.titles[t]).toLowerCase().includes(term)).map(t=>{
+    const sub=rows.filter(r=>r.task===t)
+    return {t,sub,gap:sum(sub,'success')-sum(sub,'old_success'),direct:sub.filter(v=>v.direct_chunks).length}
+  })
+  const rule=$('sort').value
+  if(rule!=='name')ranked.sort((a,b)=>rule==='direct'?b.direct-a.direct:(rule==='gain'?-1:1)*(a.gap-b.gap))
+  const body=$('tasks')
+  body.replaceChildren()
+  for(const {t,sub,gap,direct} of ranked){
+    const tr=body.insertRow()
+    const caption=document.createElement('button')
+    caption.className='taskbtn'
+    caption.innerHTML=`<span class="tasktitle">${data.titles[t]}</span><span class="mono">${t}</span>`
+    caption.onclick=()=>{jump(sub.find(r=>r.now)||sub[0]);$('task').value=t;filter(active.case)}
+    tr.insertCell().append(caption)
+    for(const m of groups){
+      const es=sub.filter(r=>r.stage===m).sort((a,b)=>a.seed-b.seed)
+      const cc=document.createElement('div')
+      cc.className='pips'
+      es.forEach(r=>{
+        let b=document.createElement('button')
+        b.textContent=r.success?'✓':'×'
+        b.className='pip '+(r.success?'good':'bad')+(r.direct_chunks?' dir':'')
+        b.title=label(r)
+        b.setAttribute('aria-label',b.title)
+        b.onclick=()=>jump(r)
+        cc.append(b)
+      })
+      tr.insertCell().append(cc)
+      tr.insertCell().textContent=sum(es,'old_success')+'/5 → '+sum(es,'success')+'/5'
+    }
+    tr.insertCell().textContent=direct+' / 10'
+    const change=tr.insertCell()
+    change.textContent=signed(gap)
+    change.className=cls(gap)
+  }
+}
+$('search').oninput=renderTasks
+$('sort').onchange=renderTasks
+renderTasks()
+filter(data.selected[0])
+</script>
+</body>
+</html>

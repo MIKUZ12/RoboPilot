@@ -2,7 +2,9 @@
 
 ## RoboPilot V3.7 训练与评测
 
-[评测代码](evaluation/README.md) · [RoboTwin Terra 接管与 WAM 评测代码](evaluation/robotwin/README.md) · [评测结果总览](results/v37/README.md) · [RoboTwin 逐局记录](results/v37/robotwin/frozen/episodes.csv) · [RoboDojo 42 项逐局记录](results/v37/robodojo/hybrid_42/episodes.csv)
+[Terra 接管与 WAM 的 500 局结果、录像样例及轨迹](results/v37/robotwin/handoff/README.md)　·　[复核脚本](evaluation/robotwin/score_handoff.py)
+
+[评测代码](evaluation/README.md) · [RoboTwin Terra 接管与 WAM 评测代码](evaluation/robotwin/README.md) · [评测结果总览](results/v37/README.md) · [RoboTwin 上轮冻结 Skills 逐局记录](results/v37/robotwin/frozen/episodes.csv) · [RoboDojo 42 项逐局记录](results/v37/robodojo/hybrid_42/episodes.csv)
 
 [训练入口和复现步骤](training/README.md) · [RoboTwin 10 轮](training/robotwin/rt37_cos10/train.py) · [RoboDojo 原版与 CF 续训](training/robodojo/cf37_recovery/train.py) · [模型文件校验](training/records/weights.json)
 
@@ -10,7 +12,7 @@
 
 [标注标准、复现和 RefinedDataset](robopilot_v3_7_data/README.md) · [标注配置](robopilot_v3_7_data/configs/grasp.yaml) · [35 项任务覆盖](robopilot_v3_7_data/reports/coverage_by_task.csv) · [静止支撑](robopilot_v3_7_data/reports/hold_summary.json) · [抓持参考退出](robopilot_v3_7_data/reports/reference_summary.json)
 
-保留全部 1,856,102 个原生窗口，其中 1,238,216 个具有有效空间引导。单臂长期静止时结束该臂指令。同一次抓持的后续搬运计划撤下输入参考，保留完整路径和有效的未来实体监督。数据入口为 `dataset37.RefinedDataset`。现有训练脚本默认仍使用 V3.5。
+保留全部 1,856,102 个原生窗口，其中 1,238,216 个具有有效空间引导。单臂长期静止时结束该臂指令。同一次抓持的后续搬运计划撤下输入参考，保留完整路径和有效的未来实体监督。数据入口为 `dataset37.RefinedDataset`。该段描述早期标注工具。当前 V3.7 训练入口和配置见 [训练复现](training/README.md)。
 
 ## RoboPilot V3.6 · 物理抓持与短指令
 

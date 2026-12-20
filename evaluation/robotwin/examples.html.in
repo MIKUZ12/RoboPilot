@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoboTwin · 接管前后</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f3;color:#1d3038;font:16px/1.65 system-ui,"Microsoft Yahei",sans-serif;margin:0 auto;width:min(96%,1520px);padding:24px 0}small,#meta,footer,.hint{color:#4b646a;font-size:14px}h1,h2,p{margin:0 0 9px}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-1px}h2{font-size:20px}header{border-top:3px solid teal;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}header small{font-weight:700;color:#087977;letter-spacing:1.2px}nav,section,.ctrl,article{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{margin:10px 0}button,select{background:white;color:inherit;padding:9px 14px;border:1px solid #bbc9c9;cursor:pointer;border-radius:8px;font:inherit;font-size:14px}button.active,#run{background:#095858;color:white;border-color:#095858}button:hover{border-color:#083339}#switch{color:#854916;background:#fff4e6;border-color:#e0c095}.pair,.metrics{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:12px 0}.pair>div{min-width:0}video{display:block;background:#112432;width:100%;border-radius:0 0 10px 10px}.pair section{background:#fff;padding:8px 13px;border-radius:10px 10px 0 0;justify-content:space-between}.ok{color:#00765a}.miss{color:#a74821}#bar{position:relative;flex:1;min-width:165px;display:flex;align-items:center;height:32px}input{margin:0;width:100%;accent-color:#08645e;cursor:pointer}#tick{position:absolute;background:#ed8f39;pointer-events:none;height:26px;width:2px}#read{font-variant-numeric:tabular-nums;font-size:14px;min-width:145px}.copy{border-radius:12px;background:white;border:1px solid #dde3dd;padding:16px;margin-top:15px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.metrics div{background:#edf4f1;padding:12px;border-radius:7px}.metrics b{display:block;font-variant-numeric:tabular-nums;font-size:20px}details,footer{margin:10px 0;font-size:14px}summary{cursor:pointer}#meta{overflow-wrap:anywhere}#reason{font-weight:500}code{color:#2f6165}footer{border-top:1px solid #b8c9c3;padding-top:12px}
+@media(max-width:760px){body{font-size:14px;padding-top:14px}.metrics{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}small{font-size:12px}.pair section{font-size:13px}#bar{order:5;flex-basis:100%}button,select{font-size:13px;padding:7px 9px}.metrics b{font-size:16px}.metrics div{padding:8px}.copy{padding:11px}.pair video{max-height:55vh}}
+</style></head>
+<body><header><div><small>ROBOPILOT V3.7　 /　 ROBOTWIN</small><h1>接管的那一刻发生了什么？</h1></div><div id="meta"></div></header>
+<nav id="tabs" aria-label="切换案例"></nav>
+<div class="hint" id="intro"></div>
+<div class="pair">
+<div><section><strong>上轮 · 冻结 Skills，WAM 执行</strong><b id="l"></b></section><video id="left" muted playsinline preload="auto" aria-label="上轮同场景"></video></div>
+<div><section><strong>本轮 · 无跨局 Skills，可接管</strong><b id="r"></b></section><video id="right" muted playsinline preload="auto" aria-label="本轮同场景"></video></div>
+</div>
+<div class="ctrl"><button id="run">同步播放</button><button id="begin">从头看</button><button id="switch">首次接管</button>
+<div id="bar"><input type="range" min="0" max="400" value="0" step="1" aria-label="控制步" id="scrub"><i id="tick"></i></div><div id="read" aria-live="off"></div>
+<select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div class="copy"><h2 id="head"></h2><p id="why"></p><div id="reason"></div><div class="metrics" id="metrics"></div>
+<div class="hint">前缀差取接管前两版左右夹爪中心在相同步数的最大距离。后三项均取本轮首次接管的 32 步，指令位移以块起始的实测右爪为原点，跟踪误差比较末步命令与实际右爪中心。开度 0 表示合拢，1 表示张开。</div></div>
+<footer>三组均为同任务、种子、指令与权重的实测录像，专为解释动作差异挑选。上轮和本轮的规划提示与跨局信息也有变化，即使夹爪接近，也不能据此假定接触状态一致或将成绩变化全部归因于接管。视频按每秒 10 个控制步对齐，内嵌预览每秒 5 帧。短片结束后保留末帧。橙色竖线标出首次接管，白线为实测夹爪轨迹。</footer>
+%%FILMS%%
+<script>
+const scenes=%%DATA%%, $=id=>document.getElementById(id), txt=(id,s)=>{$(id).textContent=s}, vs=[$('left'),$('right')], slider=$('scrub')
+let i=0, seq=0, playing=false, clock=0, lead=0
+const urlMap=new Map()
+function src(id){
+ if(!urlMap.has(id)){
+  const raw=atob($(id).textContent), bytes=new Uint8Array(raw.length)
+  for(let z=0;z<bytes.length;z++)bytes[z]=raw.charCodeAt(z)
+  urlMap.set(id,URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})))
+ }
+ return urlMap.get(id)
+}
+function show(t){
+ clock=Math.min(+slider.max,Math.max(0,Math.floor(t+.001)));slider.value=clock
+ const s=scenes[i], p=clock+1
+ txt('read',p<=s.episodes[1].steps?'第 '+p+' 步　'+(p<s.step?'接管前':p<=s.end?'首次接管':'接管后'):'本轮已结束')
+}
+function pause(){playing=false;vs.forEach(v=>v.pause());txt('run','同步播放')}
+function seek(t){
+ pause();show(t)
+ vs.forEach(v=>{if(v.readyState>=1)v.currentTime=Math.min(clock/10,v.duration-.04)})
+}
+function update(){
+ if(!playing)return
+ const t=vs[lead].currentTime
+ show(t*10)
+ if(t*10>=+slider.max+.9||vs[lead].ended){pause();return}
+ const other=vs[1-lead]
+ if(!other.ended&&other.duration>t+.05&&Math.abs(other.currentTime-t)>.125)other.currentTime=t
+ requestAnimationFrame(update)
+}
+async function play(){
+ if(playing){pause();return}
+ if(clock>=+slider.max)seek(0)
+ const q=seq
+ playing=true;txt('run','暂停')
+ try{
+  await Promise.all(vs.map(v=>{v.playbackRate=+$('speed').value;return v.duration>clock/10+.05&&!v.ended?v.play():Promise.resolve()}))
+  if(q===seq)requestAnimationFrame(update)
+ }catch(e){if(q===seq&&playing){pause();txt('read','请点击同步播放')}}
+}
+async function setCase(j){
+ pause();i=j;const version=++seq,s=scenes[j];$('run').disabled=true
+ document.querySelectorAll('#tabs button').forEach((el,z)=>{el.classList.toggle('active',j===z);el.setAttribute('aria-pressed',String(j===z))})
+ txt('meta',s.case);txt('intro',s.instruction);txt('head','第 '+s.step+'–'+s.end+' 步　'+s.name);txt('why',s.caption);txt('reason','Terra 的判断　“'+s.reason+'”')
+ $('metrics').replaceChildren()
+ ;['接管前最大位置差','右爪指令最大位移','右爪末步跟踪误差','右爪实际开度'].forEach((label,z)=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=s.stats[z];d.append(label,b);$('metrics').append(d)})
+ lead=s.episodes[1].steps>s.episodes[0].steps?1:0
+ slider.max=s.episodes[lead].steps-1;$('tick').style.left=(s.step-1)/slider.max*100+'%'
+ await Promise.all(vs.map((v,k)=>new Promise(resolve=>{
+  const e=s.episodes[k], b=$(k?'r':'l')
+  b.className=e.success?'ok':'miss';b.textContent=(e.success?'成功':'超时')+' · '+e.steps+' 步'
+  v.onloadedmetadata=resolve;v.muted=true;v.src=src(e.id)
+ })))
+ if(version!==seq)return
+ seek(s.step-1-12);$('run').disabled=false
+}
+scenes.forEach((s,j)=>{const b=document.createElement('button');b.textContent='0'+(j+1)+'　'+s.name;b.onclick=()=>setCase(j);$('tabs').append(b)})
+$('run').onclick=play;$('begin').onclick=()=>seek(0);$('switch').onclick=()=>seek(scenes[i].step-1)
+slider.oninput=()=>seek(+slider.value);$('speed').onchange=()=>vs.forEach(v=>v.playbackRate=+$('speed').value)
+vs.forEach(v=>v.onclick=play);setCase(0)
+</script></body></html>

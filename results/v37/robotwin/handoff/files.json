@@ -1,0 +1,70 @@
+{
+  "RoboTwin_Terra_Timing.html": {
+    "sha256": "dd059c3face334de9581371af5ee637e72f674ca4e6f91418b874777ac6385c8",
+    "bytes": 5808029
+  },
+  "arm_tracking.csv": {
+    "sha256": "7be61e41341390320d5a0bfa46f0dfc806632566d5da25073457e0fb364cec77",
+    "bytes": 1511119
+  },
+  "c2c.npz": {
+    "sha256": "f61b26f9f9d385d857e1cedd84efa4a380bddec206544fb366ef5b5940f74de3",
+    "bytes": 2754246
+  },
+  "c2r.npz": {
+    "sha256": "0fd543de79bb517047b5bb2000a71dc21e54868c136ba289add0455784caa080",
+    "bytes": 3604472
+  },
+  "clips/c2c_beat_block_hammer_seed-100006.mp4": {
+    "sha256": "2a3409838903d1156fbcefe9c15d0d89c6f5ce6fe53e35b7c9745df21cbb4c97",
+    "bytes": 404084
+  },
+  "clips/c2c_dump_bin_bigbin_seed-100007.mp4": {
+    "sha256": "fd664901dca53117b35999fb58ab7350b2e6afa5c45c053be3734c21df0b82d8",
+    "bytes": 1333938
+  },
+  "clips/c2r_handover_block_seed-100002.mp4": {
+    "sha256": "5cf41d1c97c5869f5dee4ad878fb79132a4cc5b0ff47f7e29249508890296a21",
+    "bytes": 2537866
+  },
+  "clips/c2r_stack_blocks_two_seed-100003.mp4": {
+    "sha256": "3ce00eb12b3e2562b3ef784453cfb871c8a7b878e0b6ee9b5c4afc68d80b39c5",
+    "bytes": 1056895
+  },
+  "decisions.csv": {
+    "sha256": "ad0edc71cf4b7635f9c7c5325c8b0ecd0a4bb6defb417af9562dffc62a4885a6",
+    "bytes": 2572724
+  },
+  "episodes.csv": {
+    "sha256": "044ffc67f283e26a1753f8ac8aa4a6c8be0b92ef687ade71e6ba8194e66a9bef",
+    "bytes": 279752
+  },
+  "ranges.csv": {
+    "sha256": "61c06248cc8eef0a5ff19400e710826a6e8edf8b85d025e5e2b14d7c8e26539c",
+    "bytes": 28144
+  },
+  "summary.json": {
+    "sha256": "b36d9daacdcfb083a6d804f4684dec15021f237bca83c5d86907e4b7ecb7d558",
+    "bytes": 3328
+  },
+  "switch_events.csv": {
+    "sha256": "bdcc665b6ed971e2286c89d230a7f1304e0b25c0c801445b8464703e6e7ee9b7",
+    "bytes": 327782
+  },
+  "switch_reasons.json": {
+    "sha256": "548087d696ed7239cb96aab85a026ed85eb33ae9e35d139767013fc50eb0a65b",
+    "bytes": 22766
+  },
+  "switch_summary.json": {
+    "sha256": "ce5d003d1c504373a9f9c71b91370f82a336874c21cbb4b4ea5995d29325b200",
+    "bytes": 16450
+  },
+  "switch_timing.csv": {
+    "sha256": "354cafee4a53d32ab0fd251830f170dc03a6d2564b67074b9cab791dc9bb6868",
+    "bytes": 139236
+  },
+  "tasks.csv": {
+    "sha256": "ef6bd5bb085a3bdf29e2a124c804a3dfbfde68d518134c3a0cf193da3c89bc15",
+    "bytes": 14331
+  }
+}
