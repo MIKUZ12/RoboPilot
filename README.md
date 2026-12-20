@@ -2,6 +2,8 @@
 
 ## RoboPilot V3.7 训练与评测
 
+[RoboPilot V3.7 研究思路 · 空间引导、异步推理与短时接管](docs/robopilot-v37-async.md)
+
 [Terra 接管与 WAM 的 500 局结果、录像样例及轨迹](results/v37/robotwin/handoff/README.md)　·　[复核脚本](evaluation/robotwin/score_handoff.py)
 
 [评测代码](evaluation/README.md) · [RoboTwin Terra 接管与 WAM 评测代码](evaluation/robotwin/README.md) · [评测结果总览](results/v37/README.md) · [RoboTwin 上轮冻结 Skills 逐局记录](results/v37/robotwin/frozen/episodes.csv) · [RoboDojo 42 项逐局记录](results/v37/robodojo/hybrid_42/episodes.csv)
