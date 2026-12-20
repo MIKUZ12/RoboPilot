@@ -1,13 +1,12 @@
-"""Recreate the rejected expert prefix of an already preselected scene, offline from the policy."""
+"""Recreate the native admission prefix of an already preselected scene, offline from the policy."""
 from .sim import *
 import gc
 def prefix(mod,env,spec,previous):
-    # Rejected scenes were never sent to the controller. They warm cuRobo in the
-    # same order as the original feasibility check on this simulator process.
+    # Only native play_once calls initialize cuRobo here. They do not advance an episode.
     log=X/'audit/pre_action'/spec['case']/os.environ['LANE']
     log.mkdir(exist_ok=True,parents=True)
     for z in previous:
-        assert z['task']==spec['task'] and z['mode']==spec['mode'] and z['seed']<spec['seed']
+        assert z['task']==spec['task'] and z['mode']==spec['mode'] and (z['seed']<spec['seed'] or spec['mode']=='c2c' and 3000000<=z['seed']<=3000002)
         a=task_args(z['task'],mod,z['config'])
         result=dict(z)
         try:

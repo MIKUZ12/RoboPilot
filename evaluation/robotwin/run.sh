@@ -23,6 +23,22 @@ case "$1" in
     trap 'rc=$?; echo "$rc" > "$ZD/coordinator.rc"; rm -rf -- "$ZH"' EXIT
     "$py" -B freeze_metadata.py
     "$py" -Bu manager.py 2>&1 | tee -a "$ZD/coordinator.log";;
+  reopen)
+    exec "$py" -Bu repair_admission.py;;
+  reserve)
+    : "$RTO"
+    shift
+    exec "$py" -Bu recover_seed.py "$@";;
+  verify-start)
+    [[ "$2" =~ ^[1-9][0-9]{0,2}$ ]]
+    exec "$py" -Bu retry_expert_only.py "$2";;
+  recheck)
+    : "$STEER_S1_ROOT"
+    [[ "$2" =~ ^[1-9][0-9]{0,2}$ ]]
+    job="$(printf 'rthybrid-%03d' "$2")"
+    test -f "$ZR/stations/$job-0/assigned.json"
+    test ! -e "$ZR/queue/$job"
+    exec bash "$ZR/worker_recheck_$2/worker.sh" "$job" 1;;
   gpu)
     [[ "$2" =~ ^rthybrid-[0-9]{3}$ ]]
     [[ "$3" =~ ^[1-6]$ ]]
@@ -30,6 +46,6 @@ case "$1" in
     test ! -e "$ZR/queue/$2/worker.log"
     exec bash "$base/worker.sh" "$2" "$3";;
   *)
-    echo 'usage: bash run.sh prepare|check|host|gpu rthybrid-001 3' >&2
+    echo 'usage: bash run.sh prepare|check|host|gpu rthybrid-001 3|reopen|reserve CASE NUMBER [fresh|SEEDS...]|verify-start NUMBER|recheck NUMBER' >&2
     exit 2;;
 esac

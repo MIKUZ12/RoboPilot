@@ -3,6 +3,9 @@ from pool37 import *
 import os,sys,numpy as np,shutil
 R=Path(os.environ['RTO'])
 case=sys.argv[1]; num=int(sys.argv[2])
+assert 1<=num<=999
+prior=sys.argv[3:]
+assert not prior or prior==['fresh'] or all(n.isdigit() for n in prior)
 job='rthybrid-%03d'%num
 newlane=job+'-0'
 spec=specs[case]
@@ -32,6 +35,28 @@ with np.load(R/'episodes'/case/'plans/000.npz',allow_pickle=False) as z:
     np.savez_compressed(dest/'public.npz',**{k:z[k]for k in ('state','K','E','images')})
 s={'case':spec,'prefix':prefix,'eligibility_verified':True,'expert_record':sha(R/'leases'/case/'expert.json')}
 record(dest/'reference.json',s)
+precheck=prefix
+if prior==['fresh']:
+    precheck=[]
+elif prior:
+    earlier=[int(seed) for seed in prior]
+    assert len(set(earlier))==len(earlier)
+    precheck=[]
+    original=sequence[:sequence.index(case)]
+    previous_index=-1
+    for i in earlier:
+        # A preceding Clean development layout may only initialize the native simulator.
+        # No earlier controller action, planning note or score enters this worker.
+        stage='practice' if 3000000<=i<=3000002 else spec['mode']
+        key=f"{stage}/{spec['task']}/seed-{i}"
+        pos=original.index(key)
+        assert previous_index<pos
+        previous_index=pos
+        exp=read(R/'leases'/key/'expert.json')
+        assert exp['case']==key and exp['config']==old['config'] and exp['task']==spec['task']
+        exp['mode']=spec['mode']
+        precheck.append({q:exp[q] for q in ('task','seed','mode','ordinal','config')})
+record(out/newlane/'prefix.json', dict(inputs=precheck,checked_only=True,model_calls=0))
 worker=X/f'worker_recheck_{num}'
 src=Path(__file__).resolve().parent
 worker.mkdir()
@@ -50,6 +75,8 @@ t=t.replace("        write(path.with_name('eligibility_failure.json'),r)","""   
         if 'plan_success' in r:check_observation(case,public(env.get_obs()))""")
 t=t.replace('    out=X/\'episodes\'/case','    check_observation(case,obs)\n    out=X/\'episodes\'/case')
 t=t.replace("        spec=call('next',prefer=task)","        spec=call('next',prefer=task) if last_count else read(X/'stations'/os.environ['LANE']/'assigned.json')")
+if prior:
+    t=t.replace("prefix(mod,env,spec,doc['prefix'])", "prefix(mod,env,spec,"+repr(precheck)+")")
 assert t.count('check_observation(')==2 and 'assigned.json' in t
 compile(t,str(f),'exec')
 f.write_text(t)
@@ -63,4 +90,4 @@ with sqlite3.connect(str(Q),timeout=60) as db:
     F.replace(out/(lane+'.raw'))
 with (Z/'known').open('a') as h:
     for x in [X/'stations'/lane/'exit',X/'queue'/lane.rsplit('-',1)[0]/'exit',X/'queue'/lane.rsplit('-',1)[0]/'scheduler_failure.json']:print(x,file=h)
-print('Reserved',case,newlane,len(prefix),'prior expert-only scenes')
+print('Reserved',case,newlane,len(precheck),'prior expert-only scenes')
