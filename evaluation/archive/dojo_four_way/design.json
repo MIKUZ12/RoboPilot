@@ -1,0 +1,1252 @@
+{
+  "tasks": [
+    "make_kong",
+    "classify_objects_by_language",
+    "build_tower",
+    "arrange_largest_number",
+    "classify_objects",
+    "fold_clothes",
+    "imitate_sorting_sequence",
+    "organize_table",
+    "pack_objects_into_box",
+    "put_bottles_into_dustbin"
+  ],
+  "layouts": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "cases": {
+    "read_l04_make_kong": {
+      "task": "make_kong",
+      "layout": 4,
+      "column": "read",
+      "asset": "make_kong_4.json",
+      "sha256": "b812e67a772cc35a7acaa39f3bc30be611e8aaaa54619121e0dcd28861e5fbec",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_make_kong": {
+      "task": "make_kong",
+      "layout": 4,
+      "column": "solo",
+      "asset": "make_kong_4.json",
+      "sha256": "b812e67a772cc35a7acaa39f3bc30be611e8aaaa54619121e0dcd28861e5fbec",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 4,
+      "column": "solo",
+      "asset": "classify_objects_by_language_4.json",
+      "sha256": "31915caf94e3da28f8085f8d769ce9565b2c7a08270e070cba27e6924a1ae456",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 4,
+      "column": "read",
+      "asset": "classify_objects_by_language_4.json",
+      "sha256": "31915caf94e3da28f8085f8d769ce9565b2c7a08270e070cba27e6924a1ae456",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_build_tower": {
+      "task": "build_tower",
+      "layout": 4,
+      "column": "read",
+      "asset": "build_tower_4.json",
+      "sha256": "42e7b4b1fbfde47886d5376c6ae9b090356eee17e9f36e8cfecb95d8fd17f7dd",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_build_tower": {
+      "task": "build_tower",
+      "layout": 4,
+      "column": "solo",
+      "asset": "build_tower_4.json",
+      "sha256": "42e7b4b1fbfde47886d5376c6ae9b090356eee17e9f36e8cfecb95d8fd17f7dd",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 4,
+      "column": "solo",
+      "asset": "arrange_largest_number_4.json",
+      "sha256": "44e705124da791baccb9d1b565a96b4752b3a2aa52270128343363723ca13e9d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 4,
+      "column": "read",
+      "asset": "arrange_largest_number_4.json",
+      "sha256": "44e705124da791baccb9d1b565a96b4752b3a2aa52270128343363723ca13e9d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_classify_objects": {
+      "task": "classify_objects",
+      "layout": 4,
+      "column": "read",
+      "asset": "classify_objects_4.json",
+      "sha256": "25ef3498146cc1abdca369058a6156222fdc005e6dd15f843b796a9e514ea72d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_classify_objects": {
+      "task": "classify_objects",
+      "layout": 4,
+      "column": "solo",
+      "asset": "classify_objects_4.json",
+      "sha256": "25ef3498146cc1abdca369058a6156222fdc005e6dd15f843b796a9e514ea72d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 4,
+      "column": "solo",
+      "asset": "fold_clothes_4.json",
+      "sha256": "c4b4b63359d7df42f9c1a6da46ef33c0a6c68d8697435200cf55fa4fdd9cd18a",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 4,
+      "column": "read",
+      "asset": "fold_clothes_4.json",
+      "sha256": "c4b4b63359d7df42f9c1a6da46ef33c0a6c68d8697435200cf55fa4fdd9cd18a",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 4,
+      "column": "read",
+      "asset": "imitate_sorting_sequence_4.json",
+      "sha256": "091496e0c8682c9e0b336d631d9bbd7faaee01e0c7e01bd7e213d71068df9f01",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 4,
+      "column": "solo",
+      "asset": "imitate_sorting_sequence_4.json",
+      "sha256": "091496e0c8682c9e0b336d631d9bbd7faaee01e0c7e01bd7e213d71068df9f01",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_organize_table": {
+      "task": "organize_table",
+      "layout": 4,
+      "column": "solo",
+      "asset": "organize_table_4.json",
+      "sha256": "404a297c639a9b62beedb7aea0d22e0e0c2b700ea885c15a48546884ce30fa35",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_organize_table": {
+      "task": "organize_table",
+      "layout": 4,
+      "column": "read",
+      "asset": "organize_table_4.json",
+      "sha256": "404a297c639a9b62beedb7aea0d22e0e0c2b700ea885c15a48546884ce30fa35",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 4,
+      "column": "read",
+      "asset": "pack_objects_into_box_4.json",
+      "sha256": "0f6975a67654555730ae7a0f013f0815c3a5029f8bfca414833a24b02fc31398",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 4,
+      "column": "solo",
+      "asset": "pack_objects_into_box_4.json",
+      "sha256": "0f6975a67654555730ae7a0f013f0815c3a5029f8bfca414833a24b02fc31398",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l04_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 4,
+      "column": "solo",
+      "asset": "put_bottles_into_dustbin_4.json",
+      "sha256": "dca624a0dcb2c3cef2aeae5f08e4d306da256a7c979675ba7daf9e7e0a2bc04e",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l04_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 4,
+      "column": "read",
+      "asset": "put_bottles_into_dustbin_4.json",
+      "sha256": "dca624a0dcb2c3cef2aeae5f08e4d306da256a7c979675ba7daf9e7e0a2bc04e",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l05_make_kong": {
+      "task": "make_kong",
+      "layout": 5,
+      "column": "solo",
+      "asset": "make_kong_5.json",
+      "sha256": "4c4ac7a2f0ecd31a7af4605a4fa40bbeb835a1514e4515fa6a128e8caa141865",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_make_kong": {
+      "task": "make_kong",
+      "layout": 5,
+      "column": "read",
+      "asset": "make_kong_5.json",
+      "sha256": "4c4ac7a2f0ecd31a7af4605a4fa40bbeb835a1514e4515fa6a128e8caa141865",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 5,
+      "column": "read",
+      "asset": "classify_objects_by_language_5.json",
+      "sha256": "e382e3e8c90c522f2a363343933bc49c5613bf56346bd20fdadcc1179e724395",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 5,
+      "column": "solo",
+      "asset": "classify_objects_by_language_5.json",
+      "sha256": "e382e3e8c90c522f2a363343933bc49c5613bf56346bd20fdadcc1179e724395",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_build_tower": {
+      "task": "build_tower",
+      "layout": 5,
+      "column": "solo",
+      "asset": "build_tower_5.json",
+      "sha256": "4a9715b181ccbeec5c3dfbf1177e6a6709c4bc1f4ae82f64a42977e721cca0fe",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_build_tower": {
+      "task": "build_tower",
+      "layout": 5,
+      "column": "read",
+      "asset": "build_tower_5.json",
+      "sha256": "4a9715b181ccbeec5c3dfbf1177e6a6709c4bc1f4ae82f64a42977e721cca0fe",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 5,
+      "column": "read",
+      "asset": "arrange_largest_number_5.json",
+      "sha256": "d0f5ec0b7fa1295c0eeb7e5eb3165a6680fc0b3cd86a82f43f454af712ba1305",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 5,
+      "column": "solo",
+      "asset": "arrange_largest_number_5.json",
+      "sha256": "d0f5ec0b7fa1295c0eeb7e5eb3165a6680fc0b3cd86a82f43f454af712ba1305",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_classify_objects": {
+      "task": "classify_objects",
+      "layout": 5,
+      "column": "solo",
+      "asset": "classify_objects_5.json",
+      "sha256": "959ffd41b67fee4bf60cd8d3c12e603c44f00e179f503eaba1664932d79d711a",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_classify_objects": {
+      "task": "classify_objects",
+      "layout": 5,
+      "column": "read",
+      "asset": "classify_objects_5.json",
+      "sha256": "959ffd41b67fee4bf60cd8d3c12e603c44f00e179f503eaba1664932d79d711a",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 5,
+      "column": "read",
+      "asset": "fold_clothes_5.json",
+      "sha256": "4db892868183e8b261dc7b9312141547d65a0e5ea8a624f3df938a62f219016f",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 5,
+      "column": "solo",
+      "asset": "fold_clothes_5.json",
+      "sha256": "4db892868183e8b261dc7b9312141547d65a0e5ea8a624f3df938a62f219016f",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 5,
+      "column": "solo",
+      "asset": "imitate_sorting_sequence_5.json",
+      "sha256": "c75862265b47611aeb6afbdc147ce3eb0fc5ae6b0203f60842cea505986a2888",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 5,
+      "column": "read",
+      "asset": "imitate_sorting_sequence_5.json",
+      "sha256": "c75862265b47611aeb6afbdc147ce3eb0fc5ae6b0203f60842cea505986a2888",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_organize_table": {
+      "task": "organize_table",
+      "layout": 5,
+      "column": "read",
+      "asset": "organize_table_5.json",
+      "sha256": "1cd37a15647b5a3978fa6ad1a172c0bf4f314f5755b4d7a43810b4480e897986",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_organize_table": {
+      "task": "organize_table",
+      "layout": 5,
+      "column": "solo",
+      "asset": "organize_table_5.json",
+      "sha256": "1cd37a15647b5a3978fa6ad1a172c0bf4f314f5755b4d7a43810b4480e897986",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 5,
+      "column": "solo",
+      "asset": "pack_objects_into_box_5.json",
+      "sha256": "0cf74cf995fab2860b48f2ebb094f88245bc0f8edc8a52bd32c658c979acac45",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 5,
+      "column": "read",
+      "asset": "pack_objects_into_box_5.json",
+      "sha256": "0cf74cf995fab2860b48f2ebb094f88245bc0f8edc8a52bd32c658c979acac45",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l05_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 5,
+      "column": "read",
+      "asset": "put_bottles_into_dustbin_5.json",
+      "sha256": "c886e61f19de1ee5ad5749d7e14f1a25acd4366a9fa49d8fa1ff32a4c1c44184",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l05_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 5,
+      "column": "solo",
+      "asset": "put_bottles_into_dustbin_5.json",
+      "sha256": "c886e61f19de1ee5ad5749d7e14f1a25acd4366a9fa49d8fa1ff32a4c1c44184",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_make_kong": {
+      "task": "make_kong",
+      "layout": 6,
+      "column": "read",
+      "asset": "make_kong_6.json",
+      "sha256": "d61461bc0390aca3ae9bad145e8fc6b14c0244ba7c5fffcfa9f2da3922393b32",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_make_kong": {
+      "task": "make_kong",
+      "layout": 6,
+      "column": "solo",
+      "asset": "make_kong_6.json",
+      "sha256": "d61461bc0390aca3ae9bad145e8fc6b14c0244ba7c5fffcfa9f2da3922393b32",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 6,
+      "column": "solo",
+      "asset": "classify_objects_by_language_6.json",
+      "sha256": "431dc66187645c395162c3fba8dc6830effca4605a4267e424f3bbe1fd6dbd63",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 6,
+      "column": "read",
+      "asset": "classify_objects_by_language_6.json",
+      "sha256": "431dc66187645c395162c3fba8dc6830effca4605a4267e424f3bbe1fd6dbd63",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_build_tower": {
+      "task": "build_tower",
+      "layout": 6,
+      "column": "read",
+      "asset": "build_tower_6.json",
+      "sha256": "c5fe587978c3b72d2eff6bd46a39f5b9976d5ba09a0d67b46e0413b92ed1d9fd",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_build_tower": {
+      "task": "build_tower",
+      "layout": 6,
+      "column": "solo",
+      "asset": "build_tower_6.json",
+      "sha256": "c5fe587978c3b72d2eff6bd46a39f5b9976d5ba09a0d67b46e0413b92ed1d9fd",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 6,
+      "column": "solo",
+      "asset": "arrange_largest_number_6.json",
+      "sha256": "e32cbd1eb3658dfb35a48e4acd40cd9ca484e2c686a058b281f0c3c6a78c6044",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 6,
+      "column": "read",
+      "asset": "arrange_largest_number_6.json",
+      "sha256": "e32cbd1eb3658dfb35a48e4acd40cd9ca484e2c686a058b281f0c3c6a78c6044",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_classify_objects": {
+      "task": "classify_objects",
+      "layout": 6,
+      "column": "read",
+      "asset": "classify_objects_6.json",
+      "sha256": "82e8b8db3e4d2af664854bbab2f3cd450d51f18d4c2350c8c0e325038e99c1a8",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_classify_objects": {
+      "task": "classify_objects",
+      "layout": 6,
+      "column": "solo",
+      "asset": "classify_objects_6.json",
+      "sha256": "82e8b8db3e4d2af664854bbab2f3cd450d51f18d4c2350c8c0e325038e99c1a8",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 6,
+      "column": "solo",
+      "asset": "fold_clothes_6.json",
+      "sha256": "7a3fdfb70151b55fb383aa4b85b6d3cadad74f25805cabc52577f9040759d07f",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 6,
+      "column": "read",
+      "asset": "fold_clothes_6.json",
+      "sha256": "7a3fdfb70151b55fb383aa4b85b6d3cadad74f25805cabc52577f9040759d07f",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 6,
+      "column": "read",
+      "asset": "imitate_sorting_sequence_6.json",
+      "sha256": "a2c51c1fd652c82f48b4cb09d82f2b88f876cc7c577aaec61ffcc39e30cb9393",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 6,
+      "column": "solo",
+      "asset": "imitate_sorting_sequence_6.json",
+      "sha256": "a2c51c1fd652c82f48b4cb09d82f2b88f876cc7c577aaec61ffcc39e30cb9393",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_organize_table": {
+      "task": "organize_table",
+      "layout": 6,
+      "column": "solo",
+      "asset": "organize_table_6.json",
+      "sha256": "fbfda2cce7b9fc5ad9b9663dab631284c12fc900f5e3eedaab82486980922e4c",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_organize_table": {
+      "task": "organize_table",
+      "layout": 6,
+      "column": "read",
+      "asset": "organize_table_6.json",
+      "sha256": "fbfda2cce7b9fc5ad9b9663dab631284c12fc900f5e3eedaab82486980922e4c",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 6,
+      "column": "read",
+      "asset": "pack_objects_into_box_6.json",
+      "sha256": "ef2561d390d46b234e687173e4fd21a742cc15fce8cb13d15e2753eee6854355",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 6,
+      "column": "solo",
+      "asset": "pack_objects_into_box_6.json",
+      "sha256": "ef2561d390d46b234e687173e4fd21a742cc15fce8cb13d15e2753eee6854355",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l06_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 6,
+      "column": "solo",
+      "asset": "put_bottles_into_dustbin_6.json",
+      "sha256": "bf9f6918959693715d3d943ce86463c0ed34721ee39eedaf04290d97ef6addc3",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "read_l06_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 6,
+      "column": "read",
+      "asset": "put_bottles_into_dustbin_6.json",
+      "sha256": "bf9f6918959693715d3d943ce86463c0ed34721ee39eedaf04290d97ef6addc3",
+      "attempts": [
+        1,
+        2,
+        4,
+        3
+      ]
+    },
+    "solo_l07_make_kong": {
+      "task": "make_kong",
+      "layout": 7,
+      "column": "solo",
+      "asset": "make_kong_7.json",
+      "sha256": "fc9e77d32006a788e2e484a89ac6ef3d2f5a59e3a4a5d39ab5032dce72776665",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_make_kong": {
+      "task": "make_kong",
+      "layout": 7,
+      "column": "read",
+      "asset": "make_kong_7.json",
+      "sha256": "fc9e77d32006a788e2e484a89ac6ef3d2f5a59e3a4a5d39ab5032dce72776665",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 7,
+      "column": "read",
+      "asset": "classify_objects_by_language_7.json",
+      "sha256": "df98bc43e4c105475c33186669dcdb419ca159d3283234f5e0da9b10742e809c",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 7,
+      "column": "solo",
+      "asset": "classify_objects_by_language_7.json",
+      "sha256": "df98bc43e4c105475c33186669dcdb419ca159d3283234f5e0da9b10742e809c",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_build_tower": {
+      "task": "build_tower",
+      "layout": 7,
+      "column": "solo",
+      "asset": "build_tower_7.json",
+      "sha256": "a7d8aaacb63b5f17e9abc5bfdc308c9ec6536b8543b8e64bf1988ec5d20eed0d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_build_tower": {
+      "task": "build_tower",
+      "layout": 7,
+      "column": "read",
+      "asset": "build_tower_7.json",
+      "sha256": "a7d8aaacb63b5f17e9abc5bfdc308c9ec6536b8543b8e64bf1988ec5d20eed0d",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 7,
+      "column": "read",
+      "asset": "arrange_largest_number_7.json",
+      "sha256": "c62e64afe98de54109aa446f9d67d02bb4d242567950215dcb2b6ad397c4bc65",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 7,
+      "column": "solo",
+      "asset": "arrange_largest_number_7.json",
+      "sha256": "c62e64afe98de54109aa446f9d67d02bb4d242567950215dcb2b6ad397c4bc65",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_classify_objects": {
+      "task": "classify_objects",
+      "layout": 7,
+      "column": "solo",
+      "asset": "classify_objects_7.json",
+      "sha256": "3ac0ec8465254abfb0add9b4240ed38933c3caac6e489f129ba5fc91bcb640ff",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_classify_objects": {
+      "task": "classify_objects",
+      "layout": 7,
+      "column": "read",
+      "asset": "classify_objects_7.json",
+      "sha256": "3ac0ec8465254abfb0add9b4240ed38933c3caac6e489f129ba5fc91bcb640ff",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 7,
+      "column": "read",
+      "asset": "fold_clothes_7.json",
+      "sha256": "be774cfcedc6ba44849e8d8b5aa8c66af7593415bd01824b7f3875e642a2726e",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 7,
+      "column": "solo",
+      "asset": "fold_clothes_7.json",
+      "sha256": "be774cfcedc6ba44849e8d8b5aa8c66af7593415bd01824b7f3875e642a2726e",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 7,
+      "column": "solo",
+      "asset": "imitate_sorting_sequence_7.json",
+      "sha256": "fbe9cd6193b81cbcb6b74e4629cb71519ca5f3d8a0a8e48bd4cee6702f2b75ce",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 7,
+      "column": "read",
+      "asset": "imitate_sorting_sequence_7.json",
+      "sha256": "fbe9cd6193b81cbcb6b74e4629cb71519ca5f3d8a0a8e48bd4cee6702f2b75ce",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_organize_table": {
+      "task": "organize_table",
+      "layout": 7,
+      "column": "read",
+      "asset": "organize_table_7.json",
+      "sha256": "d6394147564b695136d7553d963de49e3289b43244a73d523321b79ca44e32fe",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_organize_table": {
+      "task": "organize_table",
+      "layout": 7,
+      "column": "solo",
+      "asset": "organize_table_7.json",
+      "sha256": "d6394147564b695136d7553d963de49e3289b43244a73d523321b79ca44e32fe",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 7,
+      "column": "solo",
+      "asset": "pack_objects_into_box_7.json",
+      "sha256": "a5b5d7f102a0875ab265c3bad89145e12927b92284e8754be0295da0e4b44243",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 7,
+      "column": "read",
+      "asset": "pack_objects_into_box_7.json",
+      "sha256": "a5b5d7f102a0875ab265c3bad89145e12927b92284e8754be0295da0e4b44243",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "read_l07_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 7,
+      "column": "read",
+      "asset": "put_bottles_into_dustbin_7.json",
+      "sha256": "443507500acc8829cd9e1507b4eeb20aacefb72dcc5c423f900c693aa84e4a8c",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "solo_l07_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 7,
+      "column": "solo",
+      "asset": "put_bottles_into_dustbin_7.json",
+      "sha256": "443507500acc8829cd9e1507b4eeb20aacefb72dcc5c423f900c693aa84e4a8c",
+      "attempts": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "shards": [
+    [
+      "read_l04_make_kong",
+      "solo_l04_make_kong"
+    ],
+    [
+      "solo_l04_classify_objects_by_language",
+      "read_l04_classify_objects_by_language"
+    ],
+    [
+      "read_l04_build_tower",
+      "solo_l04_build_tower"
+    ],
+    [
+      "solo_l04_arrange_largest_number",
+      "read_l04_arrange_largest_number"
+    ],
+    [
+      "read_l04_classify_objects",
+      "solo_l04_classify_objects"
+    ],
+    [
+      "solo_l04_fold_clothes",
+      "read_l04_fold_clothes"
+    ],
+    [
+      "read_l04_imitate_sorting_sequence",
+      "solo_l04_imitate_sorting_sequence"
+    ],
+    [
+      "solo_l04_organize_table",
+      "read_l04_organize_table"
+    ],
+    [
+      "read_l04_pack_objects_into_box",
+      "solo_l04_pack_objects_into_box"
+    ],
+    [
+      "solo_l04_put_bottles_into_dustbin",
+      "read_l04_put_bottles_into_dustbin"
+    ],
+    [
+      "solo_l05_make_kong",
+      "read_l05_make_kong"
+    ],
+    [
+      "read_l05_classify_objects_by_language",
+      "solo_l05_classify_objects_by_language"
+    ],
+    [
+      "solo_l05_build_tower",
+      "read_l05_build_tower"
+    ],
+    [
+      "read_l05_arrange_largest_number",
+      "solo_l05_arrange_largest_number"
+    ],
+    [
+      "solo_l05_classify_objects",
+      "read_l05_classify_objects"
+    ],
+    [
+      "read_l05_fold_clothes",
+      "solo_l05_fold_clothes"
+    ],
+    [
+      "solo_l05_imitate_sorting_sequence",
+      "read_l05_imitate_sorting_sequence"
+    ],
+    [
+      "read_l05_organize_table",
+      "solo_l05_organize_table"
+    ],
+    [
+      "solo_l05_pack_objects_into_box",
+      "read_l05_pack_objects_into_box"
+    ],
+    [
+      "read_l05_put_bottles_into_dustbin",
+      "solo_l05_put_bottles_into_dustbin"
+    ],
+    [
+      "read_l06_make_kong",
+      "solo_l06_make_kong"
+    ],
+    [
+      "solo_l06_classify_objects_by_language",
+      "read_l06_classify_objects_by_language"
+    ],
+    [
+      "read_l06_build_tower",
+      "solo_l06_build_tower"
+    ],
+    [
+      "solo_l06_arrange_largest_number",
+      "read_l06_arrange_largest_number"
+    ],
+    [
+      "read_l06_classify_objects",
+      "solo_l06_classify_objects"
+    ],
+    [
+      "solo_l06_fold_clothes",
+      "read_l06_fold_clothes"
+    ],
+    [
+      "read_l06_imitate_sorting_sequence",
+      "solo_l06_imitate_sorting_sequence"
+    ],
+    [
+      "solo_l06_organize_table",
+      "read_l06_organize_table"
+    ],
+    [
+      "read_l06_pack_objects_into_box",
+      "solo_l06_pack_objects_into_box"
+    ],
+    [
+      "solo_l06_put_bottles_into_dustbin",
+      "read_l06_put_bottles_into_dustbin"
+    ],
+    [
+      "solo_l07_make_kong",
+      "read_l07_make_kong"
+    ],
+    [
+      "read_l07_classify_objects_by_language",
+      "solo_l07_classify_objects_by_language"
+    ],
+    [
+      "solo_l07_build_tower",
+      "read_l07_build_tower"
+    ],
+    [
+      "read_l07_arrange_largest_number",
+      "solo_l07_arrange_largest_number"
+    ],
+    [
+      "solo_l07_classify_objects",
+      "read_l07_classify_objects"
+    ],
+    [
+      "read_l07_fold_clothes",
+      "solo_l07_fold_clothes"
+    ],
+    [
+      "solo_l07_imitate_sorting_sequence",
+      "read_l07_imitate_sorting_sequence"
+    ],
+    [
+      "read_l07_organize_table",
+      "solo_l07_organize_table"
+    ],
+    [
+      "solo_l07_pack_objects_into_box",
+      "read_l07_pack_objects_into_box"
+    ],
+    [
+      "read_l07_put_bottles_into_dustbin",
+      "solo_l07_put_bottles_into_dustbin"
+    ]
+  ],
+  "episodes": 320,
+  "noise": "42+block (WAM only)",
+  "denoise": 20,
+  "note": "Same public evaluator layout per cell. Two independent trials after the second practice review. No updates on final trials.",
+  "rubric": "verbatim public detailed instructions only, no Steer-S1 task notes",
+  "protocol": [
+    "empty memory WAM",
+    "one review, WAM with optional handoff",
+    "frozen WAM",
+    "same frozen card with optional handoff"
+  ],
+  "controller": "ARX X5 native EEF control. Ordered sparse grasp poses and gripper opening, max 32 ticks per block.",
+  "agent": "gpt-6.1-terra",
+  "skills": "isolated by task x layout x column. Zero historical cards. Same practice memory for both final tests.",
+  "access": "3 nearest by first public head image from original train, first shown automatically. 0 suppresses new sheets. No access to CF, evaluation actions, hidden states or tools.",
+  "references": {
+    "manifest.json": "3967ba50a96b26d54c7e88e5989bf1e43fdbb67f8d0bd164cfda543910512a3c",
+    "arrange_largest_number.npz": "842ec69c691404cbd22eac72c8801069efc3cef2a1283517cf8ed48892116a7f",
+    "build_tower.npz": "f63dc60da7ee196fb78935f7cc316d4813b38057892b459e449a4e3ae409c43a",
+    "classify_objects.npz": "a4549fd58429699577f35faa651749d2adca4c2f88cb5ac488e9d990bc0966e4",
+    "fold_clothes.npz": "20b416c1e226a024fb565b86fa403921b2acc83bc9813c2291b88a7ae661a44b",
+    "imitate_sorting_sequence.npz": "847328a2015097c50062a94999749ba7770a020e29406b64ea663cbcf63d581b",
+    "make_kong.npz": "596f890221e3b54f3d8662db7a45f7c838150925d6b942005c7bfd8634a109e2",
+    "organize_table.npz": "3820f0e6afde4ba487d53a1c5fe3936113131fc0193599fd7ef0607bb65f8673",
+    "pack_objects_into_box.npz": "94fb95cdbf4dcfe84c7d0b0f55d5521f7c747a93590132e6937f4647483bf4f3",
+    "put_bottles_into_dustbin.npz": "5d9cba756c36384781eba51ac68561714a02d676e60f308aade889dbcd035bc1"
+  },
+  "external_pose": "e9c8248bb4a6170557a2588be7202ba1afde440c45b0c539829c6ccaf17f3df1"
+}

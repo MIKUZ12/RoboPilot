@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    "arrange_largest_number",
+    "build_tower",
+    "classify_objects",
+    "classify_objects_by_language",
+    "fold_clothes",
+    "imitate_sorting_sequence",
+    "make_kong",
+    "organize_table",
+    "pack_objects_into_box",
+    "put_bottles_into_dustbin"
+  ],
+  "from_training": {
+    "arrange_largest_number": true,
+    "build_tower": true,
+    "classify_objects": true,
+    "classify_objects_by_language": false,
+    "fold_clothes": true,
+    "imitate_sorting_sequence": true,
+    "make_kong": true,
+    "organize_table": true,
+    "pack_objects_into_box": true,
+    "put_bottles_into_dustbin": true
+  },
+  "shards": [
+    [
+      "fold_clothes",
+      "make_kong"
+    ],
+    [
+      "organize_table",
+      "build_tower"
+    ],
+    [
+      "imitate_sorting_sequence",
+      "arrange_largest_number"
+    ],
+    [
+      "pack_objects_into_box",
+      "classify_objects_by_language"
+    ],
+    [
+      "put_bottles_into_dustbin",
+      "classify_objects"
+    ]
+  ],
+  "checkpoint": 193340,
+  "run": "dojo_v37_frozen",
+  "steps": 20,
+  "seed": 0,
+  "layout": 0,
+  "noise": "42+block",
+  "recipe": "official Steer-S1 visual instructions plus RoboPilot static EEF / OBJECT / EEF fields",
+  "outcome": "Native RoboDojo verdict. Counts from first attempts and at most two attempts separately.",
+  "retries": "Every scored failure is reviewed. Retry each first failure once in a fresh native simulator process, same layout and noise. Do not replace a valid result.",
+  "initial_skills": []
+}

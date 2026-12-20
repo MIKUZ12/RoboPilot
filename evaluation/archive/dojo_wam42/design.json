@@ -1,0 +1,702 @@
+{
+  "tasks": [
+    "align_blocks",
+    "arrange_largest_number",
+    "build_tower",
+    "classify_objects",
+    "classify_objects_by_language",
+    "cover_blocks",
+    "deposit_coin",
+    "fasten_screws",
+    "fill_egg_holder",
+    "fill_pen_holder",
+    "fold_clothes",
+    "general_pickup",
+    "hang_mugs",
+    "imitate_sorting_sequence",
+    "insert_key",
+    "insert_tubes",
+    "make_kong",
+    "make_toast",
+    "match_and_pick_from_conveyor",
+    "organize_table",
+    "pack_objects_into_box",
+    "pick_from_conveyor_by_image",
+    "play_Xylophone",
+    "play_stacking_toy",
+    "play_tic_tac_toe",
+    "plug_in_charger",
+    "pour_balls_into_vase",
+    "pour_by_language",
+    "pour_liquid_into_cup",
+    "press_by_number",
+    "push_T",
+    "put_bottles_into_dustbin",
+    "solve_equation",
+    "sort_nesting_dolls_by_size",
+    "stack_blocks",
+    "stack_blocks_by_language",
+    "stack_bowls",
+    "store_laptop_and_headphones",
+    "store_tools_in_toolbox",
+    "swap_T",
+    "swap_blocks",
+    "sweep_blocks"
+  ],
+  "layouts": [
+    0
+  ],
+  "cases": {
+    "solo_l00_align_blocks": {
+      "task": "align_blocks",
+      "layout": 0,
+      "column": "solo",
+      "asset": "align_blocks_0.json",
+      "sha256": "57c4d644783d0607dfb204523cf98ade746938f810c112b63b89598342654aeb",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_arrange_largest_number": {
+      "task": "arrange_largest_number",
+      "layout": 0,
+      "column": "solo",
+      "asset": "arrange_largest_number_0.json",
+      "sha256": "af518ba3859ab6a9c62eb80a1743d4ff8693fc7ae61fec418e1104cbbc698f0f",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_build_tower": {
+      "task": "build_tower",
+      "layout": 0,
+      "column": "solo",
+      "asset": "build_tower_0.json",
+      "sha256": "aa4e69e505448b0dfeeff497395936d2cae0a15e6a6ba4462e6722032ad52fa8",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_classify_objects": {
+      "task": "classify_objects",
+      "layout": 0,
+      "column": "solo",
+      "asset": "classify_objects_0.json",
+      "sha256": "e2808ede4b6d888d55fd003d61607c176b690f6f63d094e8ce13d5683e0b93f9",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_classify_objects_by_language": {
+      "task": "classify_objects_by_language",
+      "layout": 0,
+      "column": "solo",
+      "asset": "classify_objects_by_language_0.json",
+      "sha256": "9432a6ddc78d77f9c2bfe55f5e50326f6e94890206ec7f6cfaca8b0cc509d5ab",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_cover_blocks": {
+      "task": "cover_blocks",
+      "layout": 0,
+      "column": "solo",
+      "asset": "cover_blocks_0.json",
+      "sha256": "78a41b6230d844f86c73d94593784f2d00cde9caee3bd50b319ed837f945da3e",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_deposit_coin": {
+      "task": "deposit_coin",
+      "layout": 0,
+      "column": "solo",
+      "asset": "deposit_coin_0.json",
+      "sha256": "3d9d552dc8b7c7e60d2cba0234dc314406536ac3ad1a380d220bfb3d0caae2df",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_fasten_screws": {
+      "task": "fasten_screws",
+      "layout": 0,
+      "column": "solo",
+      "asset": "fasten_screws_0.json",
+      "sha256": "9007492429e01c5ad275127106afa733a0749990c00b33cf6c084a959ac98cb8",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_fill_egg_holder": {
+      "task": "fill_egg_holder",
+      "layout": 0,
+      "column": "solo",
+      "asset": "fill_egg_holder_0.json",
+      "sha256": "0f9f1c053f25ba6f872bfc192db9ee5251d4ebd8bbd9f86c3387fde47e900956",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_fill_pen_holder": {
+      "task": "fill_pen_holder",
+      "layout": 0,
+      "column": "solo",
+      "asset": "fill_pen_holder_0.json",
+      "sha256": "96ef568435aa0222ddf9be8e4080295fd17e5ffd0698779208114d3bfd76fbd4",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_fold_clothes": {
+      "task": "fold_clothes",
+      "layout": 0,
+      "column": "solo",
+      "asset": "fold_clothes_0.json",
+      "sha256": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_general_pickup": {
+      "task": "general_pickup",
+      "layout": 0,
+      "column": "solo",
+      "asset": "general_pickup_0.json",
+      "sha256": "7d8ff4adb75e08ac7c7bdb0f8a0429cd7fedd6c9138a074d9f143c0fb8761ddd",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_hang_mugs": {
+      "task": "hang_mugs",
+      "layout": 0,
+      "column": "solo",
+      "asset": "hang_mugs_0.json",
+      "sha256": "9953486b414f9961dc9475a7fd2455c42235ef779ae76ff17be22c826c87dbe4",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_imitate_sorting_sequence": {
+      "task": "imitate_sorting_sequence",
+      "layout": 0,
+      "column": "solo",
+      "asset": "imitate_sorting_sequence_0.json",
+      "sha256": "d52356fc8d6b900391f89a9ba715b7ab98ea1762f59220a3aaef7cf51e2d3d95",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_insert_key": {
+      "task": "insert_key",
+      "layout": 0,
+      "column": "solo",
+      "asset": "insert_key_0.json",
+      "sha256": "6a17216ed121fa99c0bb5a966cc2e907ce5a25cf91ecaba9f357842c2435bb31",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_insert_tubes": {
+      "task": "insert_tubes",
+      "layout": 0,
+      "column": "solo",
+      "asset": "insert_tubes_0.json",
+      "sha256": "6711eb66d26b61e8b7e2942f9005a02c338e2737646f40ec04a66d7e4447b42f",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_make_kong": {
+      "task": "make_kong",
+      "layout": 0,
+      "column": "solo",
+      "asset": "make_kong_0.json",
+      "sha256": "cf3fbb99426fbd4e326466218b11c1815a4376d1e1c5371a9ddd07bf5b9e432c",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_make_toast": {
+      "task": "make_toast",
+      "layout": 0,
+      "column": "solo",
+      "asset": "make_toast_0.json",
+      "sha256": "5978585800bb3d75abc8dc335d3a79f4a091893bce45b5d2ef11fa6adb4c6008",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_match_and_pick_from_conveyor": {
+      "task": "match_and_pick_from_conveyor",
+      "layout": 0,
+      "column": "solo",
+      "asset": "match_and_pick_from_conveyor_0.json",
+      "sha256": "685e0a018812ee7f7ae6b47ede8e339d50332c33ea95e9f0e6ebed24cf3ad25c",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_organize_table": {
+      "task": "organize_table",
+      "layout": 0,
+      "column": "solo",
+      "asset": "organize_table_0.json",
+      "sha256": "cd6d072a7445eb95c0b33df67f4b2e99ff14f051e0186c4200c9fb0b75de41e6",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_pack_objects_into_box": {
+      "task": "pack_objects_into_box",
+      "layout": 0,
+      "column": "solo",
+      "asset": "pack_objects_into_box_0.json",
+      "sha256": "16a7d6146cd2425ae65235028e38e67b1b08cd6e7853e21988271a4b6967e588",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_pick_from_conveyor_by_image": {
+      "task": "pick_from_conveyor_by_image",
+      "layout": 0,
+      "column": "solo",
+      "asset": "pick_from_conveyor_by_image_0.json",
+      "sha256": "8061472eef5e37a0edf5a55166d3f12d232840fed71866241ed75fdf2547ae82",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_play_Xylophone": {
+      "task": "play_Xylophone",
+      "layout": 0,
+      "column": "solo",
+      "asset": "play_Xylophone_0.json",
+      "sha256": "eaa087f899946b5d821059085e308dfe4b94739d28d608448f50278785e6f5b0",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_play_stacking_toy": {
+      "task": "play_stacking_toy",
+      "layout": 0,
+      "column": "solo",
+      "asset": "play_stacking_toy_0.json",
+      "sha256": "73794a855a887788fe72af45ae70232402c49ba430146a2b7f595e6bee817c81",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_play_tic_tac_toe": {
+      "task": "play_tic_tac_toe",
+      "layout": 0,
+      "column": "solo",
+      "asset": "play_tic_tac_toe_0.json",
+      "sha256": "7c4d8d74482fd57bd5777ec7bb68095d7f3a6e49735c94a8d24134d59025079f",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_plug_in_charger": {
+      "task": "plug_in_charger",
+      "layout": 0,
+      "column": "solo",
+      "asset": "plug_in_charger_0.json",
+      "sha256": "eaea224697334d7e5908955bb940a5624627aed1978d1a95006c49e4bb32796c",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_pour_balls_into_vase": {
+      "task": "pour_balls_into_vase",
+      "layout": 0,
+      "column": "solo",
+      "asset": "pour_balls_into_vase_0.json",
+      "sha256": "0035b9d69bbf8b495f07737cc2e2c6df170f76900a84a04f12cbda22d594c2c0",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_pour_by_language": {
+      "task": "pour_by_language",
+      "layout": 0,
+      "column": "solo",
+      "asset": "pour_by_language_0.json",
+      "sha256": "0c09b1d6f354bce19311f066949f445d925913431589c359d267fe2a63f4ef5e",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_pour_liquid_into_cup": {
+      "task": "pour_liquid_into_cup",
+      "layout": 0,
+      "column": "solo",
+      "asset": "pour_liquid_into_cup_0.json",
+      "sha256": "7a264438d63b8918e96e93b75295489fb71fb7ac98811f0cb09ff3d37e6b0da1",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_press_by_number": {
+      "task": "press_by_number",
+      "layout": 0,
+      "column": "solo",
+      "asset": "press_by_number_0.json",
+      "sha256": "fd3005ea1dc2fa782d2b22af9a10b3b43bce9ab9b0ca2622557ba6ed42a22b2f",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_push_T": {
+      "task": "push_T",
+      "layout": 0,
+      "column": "solo",
+      "asset": "push_T_0.json",
+      "sha256": "9ea0e51324517f6a18bc8b0749faabf04ec136ed8e439d74dd6f23d94bdfbb1a",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_put_bottles_into_dustbin": {
+      "task": "put_bottles_into_dustbin",
+      "layout": 0,
+      "column": "solo",
+      "asset": "put_bottles_into_dustbin_0.json",
+      "sha256": "db2d18f2535c82bc40e3632eb8499e68fa0a0fce9ba1d9374c2a6839c4297a3f",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_solve_equation": {
+      "task": "solve_equation",
+      "layout": 0,
+      "column": "solo",
+      "asset": "solve_equation_0.json",
+      "sha256": "a75795c478544da72abe5d9fa2fdd8b05cddf1dcb8eb243a6cf15966c9a4cdeb",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_sort_nesting_dolls_by_size": {
+      "task": "sort_nesting_dolls_by_size",
+      "layout": 0,
+      "column": "solo",
+      "asset": "sort_nesting_dolls_by_size_0.json",
+      "sha256": "6d22fcc781513132109a96bcba3c97ab5ae11875e6d2afe68840932dbadba83d",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_stack_blocks": {
+      "task": "stack_blocks",
+      "layout": 0,
+      "column": "solo",
+      "asset": "stack_blocks_0.json",
+      "sha256": "6b58b81e4dd483ea4b30ff2fa92464fdbea76a50939c12520a11439e58de5798",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_stack_blocks_by_language": {
+      "task": "stack_blocks_by_language",
+      "layout": 0,
+      "column": "solo",
+      "asset": "stack_blocks_by_language_0.json",
+      "sha256": "085d035de191f8710d71f6a9f2e7fe9f31f40bceeffafa820ec19351264e2360",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_stack_bowls": {
+      "task": "stack_bowls",
+      "layout": 0,
+      "column": "solo",
+      "asset": "stack_bowls_0.json",
+      "sha256": "76e4a47c35711f79000fb86f1035230bacfd5b9ca966fd3d713e50166dc52612",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_store_laptop_and_headphones": {
+      "task": "store_laptop_and_headphones",
+      "layout": 0,
+      "column": "solo",
+      "asset": "store_laptop_and_headphones_0.json",
+      "sha256": "34b31b49070a071fa5eaa9af083a2e9419457f6c1f55f8fee0958587a9f305ea",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_store_tools_in_toolbox": {
+      "task": "store_tools_in_toolbox",
+      "layout": 0,
+      "column": "solo",
+      "asset": "store_tools_in_toolbox_0.json",
+      "sha256": "c0aea25a91597120d50f19c19e42e8af96967a08cabbc3b6b79b9e191027b851",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_swap_T": {
+      "task": "swap_T",
+      "layout": 0,
+      "column": "solo",
+      "asset": "swap_T_0.json",
+      "sha256": "dc6a5dd510bb4927cd38a2007ac1aaf8febb1c419ce695c83e075c62ab29655a",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_swap_blocks": {
+      "task": "swap_blocks",
+      "layout": 0,
+      "column": "solo",
+      "asset": "swap_blocks_0.json",
+      "sha256": "4706141852f2e7ca175584fc367bf65fac6281bb3cbb2cff99c7fac7cb865317",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "solo_l00_sweep_blocks": {
+      "task": "sweep_blocks",
+      "layout": 0,
+      "column": "solo",
+      "asset": "sweep_blocks_0.json",
+      "sha256": "81a7062431433999a659b0cd1c62d80cc397561e088b1eb48aef0211f7da0143",
+      "attempts": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "shards": [
+    [
+      "solo_l00_fasten_screws"
+    ],
+    [
+      "solo_l00_imitate_sorting_sequence"
+    ],
+    [
+      "solo_l00_make_toast"
+    ],
+    [
+      "solo_l00_pack_objects_into_box"
+    ],
+    [
+      "solo_l00_play_stacking_toy"
+    ],
+    [
+      "solo_l00_classify_objects"
+    ],
+    [
+      "solo_l00_classify_objects_by_language"
+    ],
+    [
+      "solo_l00_fill_pen_holder"
+    ],
+    [
+      "solo_l00_play_tic_tac_toe"
+    ],
+    [
+      "solo_l00_arrange_largest_number"
+    ],
+    [
+      "solo_l00_build_tower"
+    ],
+    [
+      "solo_l00_sort_nesting_dolls_by_size"
+    ],
+    [
+      "solo_l00_organize_table"
+    ],
+    [
+      "solo_l00_sweep_blocks"
+    ],
+    [
+      "solo_l00_store_tools_in_toolbox"
+    ],
+    [
+      "solo_l00_cover_blocks"
+    ],
+    [
+      "solo_l00_hang_mugs"
+    ],
+    [
+      "solo_l00_pour_by_language"
+    ],
+    [
+      "solo_l00_stack_bowls"
+    ],
+    [
+      "solo_l00_store_laptop_and_headphones"
+    ],
+    [
+      "solo_l00_fill_egg_holder"
+    ],
+    [
+      "solo_l00_match_and_pick_from_conveyor"
+    ],
+    [
+      "solo_l00_pick_from_conveyor_by_image"
+    ],
+    [
+      "solo_l00_press_by_number"
+    ],
+    [
+      "solo_l00_put_bottles_into_dustbin"
+    ],
+    [
+      "solo_l00_swap_blocks"
+    ],
+    [
+      "solo_l00_make_kong"
+    ],
+    [
+      "solo_l00_pour_balls_into_vase"
+    ],
+    [
+      "solo_l00_push_T"
+    ],
+    [
+      "solo_l00_stack_blocks"
+    ],
+    [
+      "solo_l00_fold_clothes"
+    ],
+    [
+      "solo_l00_insert_tubes"
+    ],
+    [
+      "solo_l00_play_Xylophone"
+    ],
+    [
+      "solo_l00_plug_in_charger"
+    ],
+    [
+      "solo_l00_pour_liquid_into_cup"
+    ],
+    [
+      "solo_l00_stack_blocks_by_language"
+    ],
+    [
+      "solo_l00_swap_T"
+    ],
+    [
+      "solo_l00_deposit_coin"
+    ],
+    [
+      "solo_l00_insert_key"
+    ],
+    [
+      "solo_l00_solve_equation"
+    ],
+    [
+      "solo_l00_align_blocks"
+    ],
+    [
+      "solo_l00_general_pickup"
+    ]
+  ],
+  "episodes": 126,
+  "formal": 42,
+  "noise": "42 + executed block index",
+  "denoise": 20,
+  "protocol": [
+    "empty card, WAM",
+    "V1 card, WAM",
+    "frozen V2 card, WAM"
+  ],
+  "access": "No demonstration, cross-task memory, direct keypose, simulator state or score access during execution.",
+  "rubric": "Live native descriptions and official native score. No added task notes.",
+  "controller": "ARX X5. Every action chunk from V3.7 at step 193340. Native EE controller.",
+  "agent": "gpt-6.1-terra",
+  "skills": "One new skill per task and same-layout practice pair. No formal update.",
+  "fallback": "Only if native environment rejects a layout as ungradable, before scoring, advance to the next numbered layout. Never reroll graded failures.",
+  "references": {},
+  "roster": "56e8b9953f58afd489ed9bcd27a2576abd5ae37521d478f10969dd07cadbe057",
+  "rules": "7692b2ffbc26fc0ff3ca0199527a3d3bb3e64c0f1d2af8cd9358e663528d0aaa",
+  "external_pose": "e9c8248bb4a6170557a2588be7202ba1afde440c45b0c539829c6ccaf17f3df1"
+}

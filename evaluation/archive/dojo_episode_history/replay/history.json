@@ -1,0 +1,713 @@
+{
+  "through": 320,
+  "visual_start": 64,
+  "executed_blocks": 10,
+  "records": [
+    {
+      "block": 0,
+      "decision": 0,
+      "route": "WAM",
+      "start": 0,
+      "intent": "With the left gripper open, press the left red button once fully, then lift clear to complete the releas…",
+      "end": 32,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          150,
+          30,
+          -70
+        ],
+        "z": [
+          922,
+          852,
+          924,
+          852
+        ],
+        "jaw": [
+          1.0,
+          0.15
+        ],
+        "movement": [
+          168,
+          168,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          1,
+          1,
+          1
+        ],
+        "z": [
+          922,
+          921,
+          924,
+          923
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "block": 1,
+      "decision": 1,
+      "route": "WAM",
+      "start": 32,
+      "intent": "Complete one press of the left red button and lift clear.",
+      "end": 64,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          0,
+          -1,
+          -38
+        ],
+        "z": [
+          852,
+          799,
+          852,
+          814
+        ],
+        "jaw": [
+          0.15,
+          0.41
+        ],
+        "movement": [
+          53,
+          53,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          -2,
+          0,
+          0
+        ],
+        "z": [
+          923,
+          922,
+          925,
+          923
+        ],
+        "jaw": [
+          1.0,
+          0.8
+        ],
+        "movement": [
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "block": 2,
+      "decision": 2,
+      "route": "WAM",
+      "start": 64,
+      "intent": "Lift the left hand straight up clear of the left red button and hold; do not press again.",
+      "end": 96,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          -151,
+          -31,
+          106
+        ],
+        "z": [
+          814,
+          814,
+          922,
+          920
+        ],
+        "jaw": [
+          0.41,
+          1.0
+        ],
+        "movement": [
+          187,
+          187,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          -150,
+          28,
+          -73
+        ],
+        "z": [
+          923,
+          849,
+          923,
+          850
+        ],
+        "jaw": [
+          0.8,
+          0.15
+        ],
+        "movement": [
+          170,
+          170,
+          1
+        ]
+      }
+    },
+    {
+      "block": 3,
+      "decision": 3,
+      "route": "WAM",
+      "start": 96,
+      "intent": "Press the blue button once to confirm the left count, then lift clear. Keep the left hand away.",
+      "end": 128,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          -2,
+          1,
+          1
+        ],
+        "z": [
+          920,
+          920,
+          924,
+          922
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          5,
+          4,
+          0
+        ]
+      },
+      "R": {
+        "dxyz": [
+          -1,
+          4,
+          -1
+        ],
+        "z": [
+          850,
+          799,
+          852,
+          849
+        ],
+        "jaw": [
+          0.15,
+          0.95
+        ],
+        "movement": [
+          54,
+          51,
+          1
+        ]
+      }
+    },
+    {
+      "block": 4,
+      "decision": 4,
+      "route": "WAM",
+      "start": 128,
+      "intent": "Press the middle red button once, then lift clear. This is the first of nine presses.",
+      "end": 160,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          1,
+          0,
+          0
+        ],
+        "z": [
+          922,
+          920,
+          924,
+          922
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          4,
+          4,
+          0
+        ]
+      },
+      "R": {
+        "dxyz": [
+          151,
+          -31,
+          73
+        ],
+        "z": [
+          849,
+          848,
+          924,
+          922
+        ],
+        "jaw": [
+          0.95,
+          1.0
+        ],
+        "movement": [
+          172,
+          172,
+          1
+        ]
+      }
+    },
+    {
+      "block": 5,
+      "decision": 5,
+      "route": "WAM",
+      "start": 160,
+      "intent": "Press the middle red button once, then release and lift clear; this is press one of nine.",
+      "end": 192,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          297,
+          32,
+          -80
+        ],
+        "z": [
+          922,
+          842,
+          960,
+          842
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          310,
+          309,
+          2
+        ]
+      },
+      "R": {
+        "dxyz": [
+          0,
+          0,
+          0
+        ],
+        "z": [
+          922,
+          920,
+          924,
+          922
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "block": 6,
+      "decision": 6,
+      "route": "WAM",
+      "start": 192,
+      "intent": "Complete one press and release of the middle red button, the first of nine.",
+      "end": 224,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          1,
+          -1,
+          -43
+        ],
+        "z": [
+          842,
+          799,
+          850,
+          799
+        ],
+        "jaw": [
+          1.0,
+          0.0
+        ],
+        "movement": [
+          45,
+          43,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          0,
+          -1,
+          2
+        ],
+        "z": [
+          922,
+          922,
+          925,
+          924
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "block": 7,
+      "decision": 7,
+      "route": "WAM",
+      "start": 224,
+      "intent": "Lift the left hand clear of the middle button and hold without pressing again.",
+      "end": 256,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          4,
+          1,
+          15
+        ],
+        "z": [
+          799,
+          799,
+          851,
+          814
+        ],
+        "jaw": [
+          0.0,
+          0.0
+        ],
+        "movement": [
+          53,
+          53,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          -1,
+          0,
+          1
+        ],
+        "z": [
+          924,
+          923,
+          925,
+          925
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          2,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "block": 8,
+      "decision": 8,
+      "route": "KEYPOSE",
+      "start": 256,
+      "intent": "Lift the left hand straight up and hold clear of the middle button.",
+      "end": 288,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          0,
+          0,
+          106
+        ],
+        "z": [
+          814,
+          814,
+          920,
+          920
+        ],
+        "jaw": [
+          0.0,
+          0.0
+        ],
+        "movement": [
+          106,
+          106,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          0,
+          0,
+          0
+        ],
+        "z": [
+          925,
+          925,
+          925,
+          925
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "block": 9,
+      "decision": 9,
+      "route": "WAM",
+      "start": 288,
+      "intent": "Hold both hands stationary and clear of all buttons while inspecting the middle count.",
+      "end": 320,
+      "issued": 32,
+      "observed": 32,
+      "L": {
+        "dxyz": [
+          4,
+          -1,
+          -117
+        ],
+        "z": [
+          920,
+          800,
+          920,
+          803
+        ],
+        "jaw": [
+          0.0,
+          0.0
+        ],
+        "movement": [
+          121,
+          120,
+          1
+        ]
+      },
+      "R": {
+        "dxyz": [
+          0,
+          -1,
+          1
+        ],
+        "z": [
+          925,
+          923,
+          926,
+          926
+        ],
+        "jaw": [
+          1.0,
+          1.0
+        ],
+        "movement": [
+          2,
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "t": 209,
+      "arm": "L",
+      "kind": "low",
+      "xyz_mm": [
+        -4,
+        -174,
+        801
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 224,
+      "arm": "L",
+      "kind": "low",
+      "xyz_mm": [
+        -3,
+        -172,
+        799
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 238,
+      "arm": "L",
+      "kind": "low",
+      "xyz_mm": [
+        -2,
+        -173,
+        800
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 253,
+      "arm": "L",
+      "kind": "low",
+      "xyz_mm": [
+        0,
+        -172,
+        799
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 281,
+      "arm": "L",
+      "kind": "high",
+      "xyz_mm": [
+        1,
+        -171,
+        920
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 303,
+      "arm": "L",
+      "kind": "low",
+      "xyz_mm": [
+        2,
+        -174,
+        810
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 310,
+      "arm": "L",
+      "kind": "high",
+      "xyz_mm": [
+        1,
+        -174,
+        856
+      ],
+      "jaw": 0.0
+    },
+    {
+      "t": 320,
+      "arm": "L",
+      "kind": "end",
+      "xyz_mm": [
+        5,
+        -172,
+        803
+      ],
+      "jaw": 0.0
+    }
+  ],
+  "recent_z_turns": [
+    [
+      112,
+      "R",
+      "low",
+      799
+    ],
+    [
+      173,
+      "L",
+      "high",
+      960
+    ],
+    [
+      209,
+      "L",
+      "low",
+      801
+    ],
+    [
+      216,
+      "L",
+      "high",
+      850
+    ],
+    [
+      224,
+      "L",
+      "low",
+      799
+    ],
+    [
+      230,
+      "L",
+      "high",
+      851
+    ],
+    [
+      238,
+      "L",
+      "low",
+      800
+    ],
+    [
+      246,
+      "L",
+      "high",
+      851
+    ],
+    [
+      253,
+      "L",
+      "low",
+      799
+    ],
+    [
+      281,
+      "L",
+      "high",
+      920
+    ],
+    [
+      303,
+      "L",
+      "low",
+      810
+    ],
+    [
+      310,
+      "L",
+      "high",
+      856
+    ]
+  ],
+  "jpeg_sha256": "730aa6085275a4251d301da0601d9841d24abc98db6fb885724fe2344accd117",
+  "text_sha256": "727d4dc7770e707949f6d01fcf71a7cbe2eb20764da7dff6ae12c147f2a9e5f9"
+}

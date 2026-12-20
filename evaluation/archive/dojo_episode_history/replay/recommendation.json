@@ -1,0 +1,113 @@
+{
+  "task": "press_by_number",
+  "attempt": 2,
+  "layout": 0,
+  "cutoff": 320,
+  "model": "gpt-6.1-terra",
+  "calls": 1,
+  "effort": "medium",
+  "fresh_thread": true,
+  "previous_card": 1,
+  "images": [
+    [
+      "execution_history",
+      "730aa6085275a4251d301da0601d9841d24abc98db6fb885724fe2344accd117"
+    ],
+    [
+      "vlm_tshape",
+      "0ca21c584d9de56cb9cff41eff7623c78eb04d7dc4648467547ba63fa3c5d3cf"
+    ]
+  ],
+  "tcp_roundtrip_delta_mm": 2.268719026885572e-05,
+  "executed": false,
+  "seconds": 11.901,
+  "guidance": {
+    "mode": "guide",
+    "subtask": "Lift the left hand straight clear of the middle button and hold; preserve both cards and the first confirmation.",
+    "bbox_count": 0,
+    "target_labels": [],
+    "target_bboxes": [],
+    "coarse_trajectories": {
+      "left": [
+        [
+          0.5039,
+          0.3668
+        ],
+        [
+          0.5039,
+          0.35
+        ],
+        [
+          0.5039,
+          0.33
+        ],
+        [
+          0.5039,
+          0.31
+        ]
+      ],
+      "right": [
+        [
+          0.81,
+          0.3445
+        ],
+        [
+          0.81,
+          0.3445
+        ],
+        [
+          0.81,
+          0.3445
+        ],
+        [
+          0.81,
+          0.3445
+        ]
+      ]
+    },
+    "reason": "Repeated descents make the middle count uncertain; withdraw before assessing it.",
+    "check": {
+      "effect": "uncertain",
+      "fault": "wrong_order",
+      "condition": "B6–B9 show repeated middle-button descents; the completed count is unknown.",
+      "mode": "repair",
+      "expect": "Left hand lifts clear without another descent; preserve the first confirmation.",
+      "lesson": "S1"
+    },
+    "review_use": "use",
+    "review_cue": "After withdrawal, assess whether the exact middle count is observable; do not guess.",
+    "route": "KEYPOSE",
+    "route_reason": "WAM descended twice during a hold at B9 after repeated low turns; direct withdrawal avoids another commanded press.",
+    "program": [
+      {
+        "ticks": 20,
+        "left": {
+          "frame": "world_m",
+          "xyz": [
+            0.0049,
+            -0.1723,
+            0.9203
+          ],
+          "pry_deg": null,
+          "open": 0.0
+        },
+        "right": null
+      }
+    ],
+    "next_demo": 0,
+    "left_update": "issue",
+    "left_object": -1,
+    "left_approach": null,
+    "left_object_path": null,
+    "left_withdraw": null,
+    "right_update": "issue",
+    "right_object": -1,
+    "right_approach": null,
+    "right_object_path": null,
+    "right_withdraw": null,
+    "coordinate_frame": "vlm_tshape",
+    "model": "gpt-6.1-terra",
+    "model_calls": 1,
+    "latency_ms": 10731.283636763692
+  }
+}

@@ -2,7 +2,7 @@
 
 ## RoboPilot V3.7 训练与评测
 
-[RoboTwin Terra 接管与 WAM 评测代码](evaluation/robotwin/README.md) · [评测结果总览](results/v37/README.md) · [RoboTwin 逐局记录](results/v37/robotwin/frozen/episodes.csv) · [RoboDojo 42 项逐局记录](results/v37/robodojo/hybrid_42/episodes.csv)
+[评测代码](evaluation/README.md) · [RoboTwin Terra 接管与 WAM 评测代码](evaluation/robotwin/README.md) · [评测结果总览](results/v37/README.md) · [RoboTwin 逐局记录](results/v37/robotwin/frozen/episodes.csv) · [RoboDojo 42 项逐局记录](results/v37/robodojo/hybrid_42/episodes.csv)
 
 [训练入口和复现步骤](training/README.md) · [RoboTwin 10 轮](training/robotwin/rt37_cos10/train.py) · [RoboDojo 原版与 CF 续训](training/robodojo/cf37_recovery/train.py) · [模型文件校验](training/records/weights.json)
 

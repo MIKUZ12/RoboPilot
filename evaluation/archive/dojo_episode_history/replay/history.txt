@@ -1,0 +1,29 @@
+Execution evidence for THIS attempt only. The next panel is HISTORY.
+B numbers are returned blocks. t counts actual control steps. A shared endpoint
+is one observation. A re-ask at the same t is no motion. Intent describes a
+request, including words such as 'first' or 'hold'. Check it against motion,
+both wrists and object state. Never use an intent as evidence it succeeded.
+The curves use measured grasp-centre z (mm, same 150.1 mm tool offset as LIVE)
+and jaw opening (0..1). Native TCP summaries use a 145 mm offset. Low and
+high turns are kinematic candidates, NOT contacts, clicks, counts or rewards.
+Some images are omitted. A missing turn does not imply no motion. Distinguish
+confirmed effects, possible repeats and unknown outcomes. For sequence/count
+tasks reconcile the whole visible sequence before acting. Never reset the count
+just because a new block starts. If uncertain, mention the relevant t or block
+in check.condition, protect established progress, and choose a verifiable next
+step. Do not repeat an irreversible motion just to test it. If WAM moved against
+a hold instruction, consider a safe direct correction only when already allowed.
+ONLY the final LIVE T-shape can provide output coordinates. Do not copy pixels
+from these historical views or treat them as current. No extra output fields.
+Δ=measured change XYZ mm. Z=start/min/max/end mm. jaw=start/end. move=requested max/observed max/mean tracking error mm.
+B0 WAM t0-32 wanted: With the left gripper open, press the left red button once fully, then lift clear to complete the releas… | L Δ[150, 30, -70] Z[922, 852, 924, 852] jaw[1.0, 0.15] move[168, 168, 1] | R quiet
+B1 WAM t32-64 wanted: Complete one press of the left red button and lift clear. | L Δ[0, -1, -38] Z[852, 799, 852, 814] jaw[0.15, 0.41] move[53, 53, 1] | R Δ[-2, 0, 0] Z[923, 922, 925, 923] jaw[1.0, 0.8] move[3, 3, 0]
+B2 WAM t64-96 wanted: Lift the left hand straight up clear of the left red button and hold; do not press again. | L Δ[-151, -31, 106] Z[814, 814, 922, 920] jaw[0.41, 1.0] move[187, 187, 1] | R Δ[-150, 28, -73] Z[923, 849, 923, 850] jaw[0.8, 0.15] move[170, 170, 1]
+B3 WAM t96-128 wanted: Press the blue button once to confirm the left count, then lift clear. Keep the left hand away. | L quiet | R Δ[-1, 4, -1] Z[850, 799, 852, 849] jaw[0.15, 0.95] move[54, 51, 1]
+B4 WAM t128-160 wanted: Press the middle red button once, then lift clear. This is the first of nine presses. | L quiet | R Δ[151, -31, 73] Z[849, 848, 924, 922] jaw[0.95, 1.0] move[172, 172, 1]
+B5 WAM t160-192 wanted: Press the middle red button once, then release and lift clear; this is press one of nine. | L Δ[297, 32, -80] Z[922, 842, 960, 842] jaw[1.0, 1.0] move[310, 309, 2] | R quiet
+B6 WAM t192-224 wanted: Complete one press and release of the middle red button, the first of nine. | L Δ[1, -1, -43] Z[842, 799, 850, 799] jaw[1.0, 0.0] move[45, 43, 1] | R quiet
+B7 WAM t224-256 wanted: Lift the left hand clear of the middle button and hold without pressing again. | L Δ[4, 1, 15] Z[799, 799, 851, 814] jaw[0.0, 0.0] move[53, 53, 1] | R quiet
+B8 KEYPOSE t256-288 wanted: Lift the left hand straight up and hold clear of the middle button. | L Δ[0, 0, 106] Z[814, 814, 920, 920] jaw[0.0, 0.0] move[106, 106, 1] | R quiet
+B9 WAM t288-320 wanted: Hold both hands stationary and clear of all buttons while inspecting the middle count. | L Δ[4, -1, -117] Z[920, 800, 920, 803] jaw[0.0, 0.0] move[121, 120, 1] | R quiet
+Visible z reversals [t,arm,low/high,mm], most recent 24 at most: [[112,"R","low",799],[173,"L","high",960],[209,"L","low",801],[216,"L","high",850],[224,"L","low",799],[230,"L","high",851],[238,"L","low",800],[246,"L","high",851],[253,"L","low",799],[281,"L","high",920],[303,"L","low",810],[310,"L","high",856]]

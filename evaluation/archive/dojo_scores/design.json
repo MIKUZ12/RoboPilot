@@ -1,0 +1,160 @@
+{
+  "tasks": [
+    "arrange_largest_number",
+    "build_tower",
+    "classify_objects",
+    "classify_objects_by_language",
+    "fold_clothes",
+    "imitate_sorting_sequence",
+    "make_kong",
+    "organize_table",
+    "pack_objects_into_box",
+    "put_bottles_into_dustbin"
+  ],
+  "from_training": {
+    "arrange_largest_number": true,
+    "build_tower": true,
+    "classify_objects": true,
+    "classify_objects_by_language": false,
+    "fold_clothes": true,
+    "imitate_sorting_sequence": true,
+    "make_kong": true,
+    "organize_table": true,
+    "pack_objects_into_box": true,
+    "put_bottles_into_dustbin": true
+  },
+  "checkpoint": 193340,
+  "run": "dojo_v37_frozen",
+  "steps": 20,
+  "seed": 0,
+  "noise": "42+block",
+  "recipe": "official Steer-S1 visual instructions plus RoboPilot static EEF / OBJECT / EEF fields",
+  "shards": [
+    [
+      "classify_objects",
+      "make_kong"
+    ],
+    [
+      "classify_objects_by_language",
+      "build_tower"
+    ],
+    [
+      "organize_table",
+      "arrange_largest_number"
+    ],
+    [
+      "imitate_sorting_sequence",
+      "fold_clothes"
+    ],
+    [
+      "pack_objects_into_box",
+      "put_bottles_into_dustbin"
+    ]
+  ],
+  "phases": [
+    {
+      "round": 1,
+      "layout": 0,
+      "allowed": [
+        0
+      ],
+      "update": true
+    },
+    {
+      "round": 2,
+      "layout": 1,
+      "allowed": [
+        1
+      ],
+      "update": true
+    },
+    {
+      "round": 3,
+      "layout": 2,
+      "allowed": [
+        2
+      ],
+      "update": false
+    }
+  ],
+  "layouts": {
+    "arrange_largest_number": {
+      "0": "af518ba3859ab6a9c62eb80a1743d4ff8693fc7ae61fec418e1104cbbc698f0f",
+      "1": "dbffcdca70c8368b42fe65bd76380dd3bd2efdc0db0e3f555cba13aa18c800be",
+      "2": "e3c6531b4d913c471da2b1160c0abdeaf104c04a6cb1f054c6c24e86404a36c9"
+    },
+    "build_tower": {
+      "0": "aa4e69e505448b0dfeeff497395936d2cae0a15e6a6ba4462e6722032ad52fa8",
+      "1": "5868d796918866bdff9bd4de5308a2afacf08ccfe73694171d27017c9742f115",
+      "2": "8b4d2e82be030d583215eb5071299415ceadf9386cc07181578a1bb0243c1365"
+    },
+    "classify_objects": {
+      "0": "e2808ede4b6d888d55fd003d61607c176b690f6f63d094e8ce13d5683e0b93f9",
+      "1": "55fd33a43087c36edfc6eaa791ca95c5ad67e8ee7c134be8d7ca8fcd93129207",
+      "2": "c8ad5fa6a29b68aefbd7b67d93919cc3b226e17bac6b9beb847ef0bc65bfd618"
+    },
+    "classify_objects_by_language": {
+      "0": "9432a6ddc78d77f9c2bfe55f5e50326f6e94890206ec7f6cfaca8b0cc509d5ab",
+      "1": "25a0fdf72e74345c61ae1d2cf2ea97cee7f85e14063bac40340d4348b8306a9e",
+      "2": "f6b81628e3f1ba593dacf7d39fed07a015aa3bd500802a6b74fdb27c07e0cbd5"
+    },
+    "fold_clothes": {
+      "0": "3c84b28265f0f212dce678fb07f48adcdba2497ed569e35cbcb22dc79ae8edaa",
+      "1": "9ea8ff4eb70d7c96ddcc5cb31cfacba3ac48efc57a6f6507cc8efadced0b8c63",
+      "2": "6c7fbc22be481e3e3625befffd3bc574a8ad250a6619dd3ba478e78c3e06ef9c"
+    },
+    "imitate_sorting_sequence": {
+      "0": "d52356fc8d6b900391f89a9ba715b7ab98ea1762f59220a3aaef7cf51e2d3d95",
+      "1": "bf947edb5d0ea1a8bb5d9f1fa61c1041106dcc24d94af8e114019c31790e6994",
+      "2": "30939ffd1819a41a566a80eff5aa87b9c357a46e2d1663cf295b3ad2cd692343"
+    },
+    "make_kong": {
+      "0": "cf3fbb99426fbd4e326466218b11c1815a4376d1e1c5371a9ddd07bf5b9e432c",
+      "1": "213229d030338c28916f345d361bf29ab261bdd14d8cc0983b7aa1259ed78860",
+      "2": "7ca27ee52df2ef453bebe07aaf49bc2ce93d8de47efd42c5aa75d146fbd8f5ab"
+    },
+    "organize_table": {
+      "0": "cd6d072a7445eb95c0b33df67f4b2e99ff14f051e0186c4200c9fb0b75de41e6",
+      "1": "29f2301040b0d370c0f84dbe12c8b37bb718f4db6f601b849b202fa00636b933",
+      "2": "f39b4918d144887ec923c3b1259dcbd5a9aeb2e86bee2495654f4fded117a555"
+    },
+    "pack_objects_into_box": {
+      "0": "16a7d6146cd2425ae65235028e38e67b1b08cd6e7853e21988271a4b6967e588",
+      "1": "64aaf0425f92dd0ce5283ef1cb7e4ff4ca56f1b4c1d7e0b42b1a8cd219d44f9e",
+      "2": "5b8e0bbf6983836ce453af4065cb7ba7a173e25dcb93f69b7ee33f3d2021b3c1"
+    },
+    "put_bottles_into_dustbin": {
+      "0": "db2d18f2535c82bc40e3632eb8499e68fa0a0fce9ba1d9374c2a6839c4297a3f",
+      "1": "87e4df1808d93324df885558a64b917e2c90933dac212abba1b4da6c1ddeb81f",
+      "2": "11a8734b0f84f3e0d7dd2df260d0ec9c762afb3aa4ec4d94d49a6d0410635bcb"
+    }
+  },
+  "initialization": "Official native reset at t=0, no reference-state initialization. No physical state transfer.",
+  "seed_skill": "Read and review prior layout 0 episodes. The last native result is the score used in the first skill. Preserve prior advice as hypotheses only.",
+  "memory": "One task-specific skill. Every development episode updates the two sections whether successful or not. Public evidence and final native scoring only after episode close.",
+  "stopping": "Exactly two development episodes per task. Freeze all 10 skills before any test. One test episode per task with no review, retry or writeback.",
+  "scoring": "Native success and native 0 to 100 points. No interventions or reward queries during execution. Passive counters recorded for post-episode review only.",
+  "failures": "A valid failed episode counts. A native invalid layout or pre-execution system exception is reported separately. No success-based replacements.",
+  "task_source": {
+    "arrange_largest_number": "5cf6a76ae11d0fc2ed92c73de759298af838298d16ab0638a913c8ee46dadfb9",
+    "build_tower": "18308491f24108037a28be23ed64176975103eeac4cc85d91fa6926ad1a127b9",
+    "classify_objects": "9463ff54bfa58c84f1d220af6b874bd50c2e30736c045dd7a504066d434a5b51",
+    "classify_objects_by_language": "cf0ba4c33ab145927f6c786c6bcd2991fe1660b9d440f6bf8bd6471bf9d8daf3",
+    "fold_clothes": "35a1875bd1f9ef71ed63b755923e10be207542c1725313dc4b0eb4b6b04ffb57",
+    "imitate_sorting_sequence": "869fdcce57debf3cd9e71a671d09fe616bcc75be2c11dd562ee0c2c4128c6e54",
+    "make_kong": "249b0a6685efc93ff9b511113b10e4597835acd71d6973ba37880535bb4418c2",
+    "organize_table": "0b1b4ff6da0842f959362b808be8297e3a9815bb5a372356e7d4f1228a01eca5",
+    "pack_objects_into_box": "cc295f07a345282817f4eabcfa748bd086fb4b11b512b198900e37ec0b6f521c",
+    "put_bottles_into_dustbin": "71bb3009d1e63df5512d526cd8f8e1b67520a3bc1b7f7cd6aa38fc69d24a04be"
+  },
+  "controller": {
+    "model": "gpt-6.1-terra",
+    "reasoning": "medium",
+    "live_image_window": 16,
+    "max_calls": 80,
+    "chunk": 32,
+    "video_steps": 20,
+    "no_parameter_updates": true
+  },
+  "native_rewards": "ab7376b905bef9f9a9b556b22f9081827a7480d8eb21ad4597a358912007f6ba"
+}
