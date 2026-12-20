@@ -1,0 +1,13 @@
+label,category,historical,ref,learned,n,tasks,latest_cited,after,repeat
+目标难以辨认,target_visibility,6,3,20,12,8,0,0,5
+接触未建立,missed_contact,12,13,12,9,7,0,5,0
+对位偏差,poor_alignment,9,9,11,7,5,0,0,2
+阶段切换过早,premature_transition,7,7,8,5,5,0,3,1
+模型请求位移较小,weak_command,1,5,12,4,3,0,0,3
+跟踪偏差或受阻,tracking_or_obstruction,5,2,6,4,3,0,0,1
+接触丢失,lost_contact,0,1,4,2,2,0,1,0
+旧引导失效,stale_plan,4,1,6,1,1,0,0,0
+释放或撤离过晚,late_release,1,0,1,1,1,0,1,0
+规划输出无效,planner_invalid,1,0,0,0,0,0,0,0
+证据不足,unclear,1,0,0,0,0,0,0,0
+方向偏离,wrong_direction,0,0,0,0,0,0,0,0

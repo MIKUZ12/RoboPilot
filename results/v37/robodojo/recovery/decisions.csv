@@ -1,0 +1,556 @@
+task,round,layout,block,control_start,control_end_exclusive,subtask,seed,decision,left_update,left_cmd_mm,left_motion_mm,left_tracking_mm,right_update,right_cmd_mm,right_motion_mm,right_tracking_mm,effect
+arrange_largest_number,3,3,0,0,32,Place the 8 upright on the leftmost pad.,42,0,issue,163.4,163.1,0.9,issue,3.4,3.3,0.2,
+arrange_largest_number,3,3,1,32,64,Continue grasping and placing the 8 on the leftmost pad.,43,1,keep,58.3,56.4,0.9,issue,3.6,3.5,0.2,
+arrange_largest_number,3,3,2,64,96,Continue placing the 8 on the leftmost pad.,44,2,keep,65.2,64.9,0.7,issue,4.2,4.0,0.2,
+arrange_largest_number,3,3,3,96,128,Place the 7 on the second pad; recheck the 8's orientation afterward.,45,3,issue,223.5,223.4,1.0,issue,122.6,122.5,0.6,
+arrange_largest_number,3,3,4,128,160,Redirect the left gripper to the 7 and clear the right gripper from the 4.,46,4,issue,2.9,2.8,0.2,issue,157.2,153.4,1.9,
+arrange_largest_number,3,3,5,160,192,Place the held 4 upright on the third pad.,47,5,issue,3.0,2.8,0.1,issue,125.6,125.5,1.0,
+arrange_largest_number,3,3,6,192,224,Place the 7 on the second pad while the right gripper clears the row.,48,6,issue,147.7,147.6,0.8,issue,301.4,301.3,1.6,
+arrange_largest_number,3,3,7,224,256,Continue grasping and placing the 7 on the second pad.,49,7,keep,62.8,60.5,1.4,issue,3.8,3.5,0.1,
+arrange_largest_number,3,3,8,256,288,Continue transporting the 7 to the second pad.,50,8,keep,204.7,204.3,1.4,issue,2.2,2.1,0.2,
+arrange_largest_number,3,3,9,288,320,Recenter and straighten the 7 on the second pad.,51,9,issue,279.2,279.2,1.3,issue,257.0,257.0,1.2,
+arrange_largest_number,3,3,10,320,352,Place the 0 on the rightmost pad.,52,10,issue,4.2,4.0,0.2,issue,68.4,66.5,2.2,
+arrange_largest_number,3,3,11,352,384,Continue placing the 0 on the rightmost pad.,53,11,issue,3.9,3.8,0.2,keep,82.0,81.1,1.0,
+arrange_largest_number,3,3,12,384,416,Recenter and straighten the 7 on the second pad.,54,12,issue,4.3,4.3,0.2,issue,53.5,46.4,2.8,
+arrange_largest_number,3,3,13,416,448,Recenter and straighten the 7 on the second pad with the right gripper.,55,13,issue,3.1,2.9,0.2,issue,145.8,145.6,1.6,
+arrange_largest_number,3,3,14,448,480,Return the displaced 0 to the rightmost pad.,56,14,issue,4.5,4.1,0.2,issue,186.0,185.7,1.4,
+arrange_largest_number,3,3,15,480,512,Pick up the displaced 0 and place it on the rightmost pad.,57,15,issue,2.7,2.6,0.2,issue,20.8,17.3,1.6,
+arrange_largest_number,3,3,16,512,544,Approach the displaced 0 with the right gripper.,58,16,issue,2.6,2.4,0.1,issue,170.7,170.7,1.2,
+arrange_largest_number,3,3,17,544,576,Pick up the shifted 0 and place it on the rightmost pad.,59,17,issue,3.4,3.4,0.2,issue,295.8,295.4,1.7,
+arrange_largest_number,3,3,18,576,608,Reapproach the 0 at the front of the second pad.,60,18,issue,4.4,4.1,0.2,issue,36.5,36.1,1.4,
+arrange_largest_number,3,3,19,608,640,Straighten and center the 4 on the third pad; revisit the 0 afterward.,61,19,issue,3.9,3.8,0.2,issue,250.4,250.6,1.4,
+arrange_largest_number,3,3,20,640,672,Recover the shifted 4 and center it on the third pad.,62,20,issue,4.3,4.3,0.2,issue,237.9,237.5,1.5,
+arrange_largest_number,3,3,21,672,704,Reapproach the 4 on the rightmost pad.,63,21,issue,2.2,2.1,0.2,issue,189.0,188.5,1.1,
+arrange_largest_number,3,3,22,704,736,Continue the approach to grasp the 4.,64,22,issue,3.4,3.4,0.2,keep,201.3,197.1,5.5,
+arrange_largest_number,3,3,23,736,768,Move the 0 to clear center table for a right-arm transfer.,65,23,issue,2.9,2.9,0.2,issue,168.5,169.0,2.5,
+arrange_largest_number,3,3,24,768,800,Continue grasping the 4 and place it on the third pad.,66,24,issue,3.7,3.4,0.2,issue,92.4,92.2,1.1,
+arrange_largest_number,3,3,25,800,832,Pick up the 0 and place it on the rightmost pad after clearing the 4.,67,25,issue,3.4,3.2,0.2,issue,337.5,336.1,1.9,
+arrange_largest_number,3,3,26,832,864,Move the 0 onto clear table in front of the pads.,68,26,issue,2.4,2.3,0.2,issue,42.9,42.3,0.6,
+arrange_largest_number,3,3,27,864,896,Reapproach the 0 at the front of the second pad.,69,27,issue,2.4,2.4,0.2,issue,403.9,404.0,2.2,
+arrange_largest_number,3,3,28,896,928,Continue the approach to the 0.,70,28,issue,4.2,3.9,0.2,keep,286.7,284.8,1.7,
+arrange_largest_number,3,3,29,928,960,Recover the 4 from the back edge of the rightmost pad.,71,29,issue,4.2,4.0,0.2,issue,174.4,173.7,1.9,
+arrange_largest_number,3,3,30,960,992,Continue grasping and placing the 4 on the third pad.,72,30,issue,3.2,3.1,0.1,keep,77.1,76.9,0.6,
+arrange_largest_number,3,3,31,992,1024,Pick up the 0 and move it to clear table in front of the pads.,73,31,issue,3.6,3.5,0.2,issue,128.9,131.0,2.9,
+arrange_largest_number,3,3,32,1024,1050,Continue moving the 0 to clear table in front of the pads.,74,32,issue,3.4,3.2,0.2,keep,110.5,110.1,1.1,
+arrange_largest_number,3,3,0,0,32,Place the 8 upright on the leftmost pad.,42,0,issue,163.4,163.2,0.9,issue,3.2,3.1,0.2,initial
+arrange_largest_number,3,3,1,32,64,Continue grasping and placing the 8 on the leftmost pad.,43,1,keep,62.6,60.7,0.9,issue,3.1,2.9,0.1,unknown
+arrange_largest_number,3,3,2,64,96,Continue placing the 8 on the leftmost pad.,44,2,keep,60.4,59.9,0.7,issue,4.9,4.7,0.2,active
+arrange_largest_number,3,3,3,96,128,Straighten the skewed 8 on the leftmost pad.,45,3,issue,217.6,217.5,1.0,issue,121.6,121.6,0.6,confirmed
+arrange_largest_number,3,3,4,128,160,Clear the right gripper from the 4 before correcting the 8.,46,4,issue,3.0,2.7,0.2,issue,155.1,151.4,1.7,miss
+arrange_largest_number,3,3,5,160,192,Place the displaced 4 on its correct third pad.,47,5,issue,2.7,2.6,0.2,issue,141.2,141.2,1.0,miss
+arrange_largest_number,3,3,6,192,224,Reacquire the 4 and place it on the third pad.,48,6,issue,4.4,4.1,0.2,issue,59.8,58.8,0.9,miss
+arrange_largest_number,3,3,7,224,256,Recover the displaced 4 onto the third pad.,49,7,issue,3.4,3.4,0.2,issue,98.3,98.0,0.9,active
+arrange_largest_number,3,3,8,256,288,Place the 7 on the second pad and clear the right gripper.,50,8,issue,3.9,3.6,0.2,issue,124.1,122.7,1.4,confirmed
+arrange_largest_number,3,3,9,288,320,Guide the right gripper and 0 toward the fourth pad.,51,9,issue,3.5,3.3,0.2,issue,163.0,162.5,1.2,miss
+arrange_largest_number,3,3,10,320,352,Place the held 0 on the fourth pad.,52,10,issue,106.9,105.3,0.6,issue,236.8,236.3,1.2,active
+arrange_largest_number,3,3,11,352,384,Recenter the 0 on the fourth pad.,53,11,issue,58.3,57.6,0.5,issue,42.3,42.2,0.3,miss
+arrange_largest_number,3,3,12,384,416,Guide the 7 toward the second pad and verify its grasp.,54,12,issue,242.4,241.5,1.6,issue,4.8,4.6,0.2,unknown
+arrange_largest_number,3,3,13,416,448,Place the held 7 on the second pad.,55,13,issue,275.7,275.3,1.4,issue,188.8,186.7,1.0,active
+arrange_largest_number,3,3,14,448,480,Restore and straighten the displaced 8 on the first pad.,56,14,issue,42.8,42.8,0.3,issue,105.4,99.9,1.9,miss
+arrange_largest_number,3,3,15,480,512,Reacquire the displaced 8 and clear the right gripper.,57,15,issue,3.0,2.8,0.2,issue,233.1,201.6,7.3,miss
+arrange_largest_number,3,3,16,512,544,Return the displaced 0 toward the fourth pad.,58,16,issue,4.9,4.8,0.2,issue,45.4,78.5,22.1,miss
+arrange_largest_number,3,3,17,544,576,Clear the right gripper from the displaced 0.,59,17,issue,3.5,3.4,0.2,issue,200.5,199.7,23.4,miss
+arrange_largest_number,3,3,18,576,608,Approach the displaced 8 from its exposed left side.,60,18,issue,5.4,5.3,0.2,issue,225.9,218.7,4.9,confirmed
+arrange_largest_number,3,3,19,608,640,Clear the right gripper and re-anchor the left approach to the 8.,61,19,issue,5.9,5.7,0.2,issue,87.8,88.8,11.1,miss
+arrange_largest_number,3,3,20,640,672,Re-anchor the left grasp on the displaced 8.,62,20,issue,185.7,185.7,0.9,issue,303.3,303.1,1.6,miss
+arrange_largest_number,3,3,21,672,704,Re-anchor the left approach to the displaced 8.,63,21,issue,30.8,30.6,0.5,issue,4.9,4.6,0.2,miss
+arrange_largest_number,3,3,22,704,736,Restore the displaced 4 to the third pad.,64,22,issue,152.4,151.9,1.1,issue,3.1,2.9,0.2,miss
+arrange_largest_number,3,3,23,736,768,Reacquire the displaced 8 with the closer left gripper.,65,23,issue,240.6,245.8,6.9,issue,2.8,2.4,0.2,miss
+arrange_largest_number,3,3,24,768,800,Reacquire the shifted 8 from its exposed left side.,66,24,issue,249.6,249.4,1.7,issue,242.0,241.0,1.4,active
+arrange_largest_number,3,3,25,800,832,Reacquire the displaced 4 at the right gripper.,67,25,issue,5.3,5.3,0.2,issue,42.6,38.0,2.2,miss
+arrange_largest_number,3,3,26,832,864,Continue restoring the 4 to the third pad.,68,26,issue,3.9,3.7,0.1,keep,167.8,167.6,1.2,unknown
+arrange_largest_number,3,3,27,864,896,Reacquire the 4 from its current position.,69,27,issue,3.2,3.2,0.2,issue,300.6,299.4,1.7,miss
+arrange_largest_number,3,3,28,896,928,Re-anchor the right approach to the displaced 4.,70,28,issue,4.1,3.9,0.2,issue,155.5,155.4,0.8,miss
+arrange_largest_number,3,3,29,928,960,Continue the attempted grasp of the displaced 4.,71,29,issue,4.3,4.0,0.2,keep,170.5,170.4,1.1,active
+arrange_largest_number,3,3,30,960,992,Clear the right gripper before restoring the displaced 8.,72,30,issue,2.6,2.4,0.2,issue,348.9,348.5,1.9,miss
+arrange_largest_number,3,3,31,992,1024,Stage the 7 away from the first pad to make room for the 8.,73,31,issue,2.3,2.1,0.2,issue,33.4,32.9,0.8,confirmed
+arrange_largest_number,3,3,32,1024,1050,Re-anchor the left approach to the 7.,74,32,issue,2.7,2.5,0.1,issue,410.3,410.2,2.5,miss
+build_tower,3,3,0,0,32,"Place the innermost left white support upright beyond the long board, under its future left end.",42,0,issue,217.9,217.5,1.1,issue,3.1,2.8,0.2,
+build_tower,3,3,1,32,64,Correct the approach to the innermost left support and place it upright beyond the long board.,43,1,issue,111.5,110.9,1.0,issue,3.2,3.0,0.2,
+build_tower,3,3,2,64,96,Continue positioning the left inner support beyond the long board.,44,2,keep,203.0,202.1,1.0,issue,104.8,103.9,0.5,
+build_tower,3,3,3,96,128,"Place the innermost right support upright beyond the long board, opposite the placed left support.",45,3,issue,23.0,22.8,0.2,issue,55.6,54.9,0.7,
+build_tower,3,3,4,128,160,Continue placing the right support opposite the left support.,46,4,issue,3.1,2.8,0.2,keep,129.3,129.1,0.9,
+build_tower,3,3,5,160,192,Finish releasing and clearing the right support.,47,5,issue,119.8,119.2,0.7,keep,126.5,126.3,1.1,
+build_tower,3,3,6,192,224,Lift the long board by both ends and place it level across the two upright supports.,48,6,issue,88.2,87.7,1.2,issue,86.8,86.8,0.9,
+build_tower,3,3,7,224,256,"Continue lowering the long board level onto the two supports, then release and clear it.",49,7,keep,57.9,57.8,0.7,keep,74.4,74.0,0.7,
+build_tower,3,3,8,256,288,"Place the remaining left support upright on the long board, left of center.",50,8,issue,146.2,146.3,0.8,issue,167.8,167.7,0.8,
+build_tower,3,3,9,288,320,Continue picking up the remaining left support and placing it on the long board.,51,9,keep,201.0,199.8,1.4,issue,2.7,2.6,0.2,
+build_tower,3,3,10,320,352,Continue placing the left support on the long board.,52,10,keep,110.1,108.0,0.8,issue,36.8,35.6,0.3,
+build_tower,3,3,11,352,384,"Place the remaining right support upright on the long board, opposite the left support.",53,11,issue,120.5,120.4,0.5,issue,144.6,144.5,0.8,
+build_tower,3,3,12,384,416,Continue carrying the right support onto the long board.,54,12,issue,3.0,2.9,0.1,keep,271.8,271.5,1.5,
+build_tower,3,3,13,416,448,Continue lowering and releasing the right support on the long board.,55,13,issue,117.2,114.0,0.6,keep,64.4,62.6,0.7,
+build_tower,3,3,14,448,480,Lift the short board by both ends and place it level across the upper supports.,56,14,issue,167.6,165.9,1.6,issue,131.1,130.7,1.2,
+build_tower,3,3,15,480,512,Continue lifting and centering the short board across the upper supports.,57,15,keep,244.6,244.6,1.7,keep,245.8,245.3,1.8,
+build_tower,3,3,16,512,544,"Lower the short board level onto the upper supports, then release and clear it.",58,16,keep,124.4,122.5,0.8,keep,240.9,236.1,1.3,
+build_tower,3,3,17,544,576,Place the tan block flat and lengthwise at the center of the short board.,59,17,issue,128.8,128.8,0.6,issue,147.3,144.6,2.6,
+build_tower,3,3,18,576,608,Continue lifting and placing the tan block at the short board's center.,60,18,issue,6.0,5.7,0.2,keep,447.4,445.5,2.7,
+build_tower,3,3,19,608,640,Lower and release the tan block at the center of the short board.,61,19,issue,32.3,31.4,0.2,keep,121.8,118.9,0.8,
+build_tower,3,3,20,640,672,Place the green triangular roof ridge up at the center of the tan block.,62,20,issue,209.0,208.8,1.2,issue,220.8,220.6,1.0,
+build_tower,3,3,21,672,704,Continue lifting the green roof and placing it on the tan block.,63,21,keep,430.8,430.5,2.7,issue,3.5,3.3,0.2,
+build_tower,3,3,22,704,736,Lower and release the green roof at the center of the tan block.,64,22,keep,193.3,191.1,1.0,issue,4.2,4.2,0.2,
+build_tower,3,3,23,736,742,Return both open grippers to their initial poses.,65,23,issue,116.1,99.9,2.5,issue,3.5,3.3,0.2,
+build_tower,3,3,0,0,32,Place the innermost left support beyond the long board under its left end.,42,0,issue,219.8,219.4,1.1,issue,2.9,2.8,0.2,initial
+build_tower,3,3,1,32,64,Clear the farther support and reapproach the inner left support.,43,1,issue,112.2,111.3,1.0,issue,3.0,2.9,0.2,miss
+build_tower,3,3,2,64,96,Clear the left supports enough to inspect them.,44,2,issue,203.9,202.9,1.0,issue,103.6,102.7,0.5,unknown
+build_tower,3,3,3,96,128,Place the inner right support beyond the long board opposite the left support.,45,3,issue,21.6,21.6,0.2,issue,55.6,54.9,0.7,confirmed
+build_tower,3,3,4,128,160,Continue placing the right support.,46,4,issue,3.2,3.0,0.2,keep,131.2,130.7,0.9,unknown
+build_tower,3,3,5,160,192,Finish withdrawing from the right support.,47,5,issue,119.3,118.7,0.7,keep,126.9,126.9,1.1,unknown
+build_tower,3,3,6,192,224,Lift the long board by both ends and center it across the supports.,48,6,issue,88.8,88.2,1.2,issue,88.0,87.7,0.9,confirmed
+build_tower,3,3,7,224,256,Continue lowering the long board onto the supports.,49,7,keep,59.4,59.3,0.7,keep,74.9,74.5,0.7,active
+build_tower,3,3,8,256,288,Place the remaining left support on the long board.,50,8,issue,146.7,146.7,0.8,issue,168.5,168.3,0.8,confirmed
+build_tower,3,3,9,288,320,Continue the left support placement.,51,9,keep,199.9,198.7,1.5,issue,3.0,2.8,0.2,unknown
+build_tower,3,3,10,320,352,Continue placing the left support on the long board.,52,10,keep,98.8,96.7,0.8,issue,29.4,28.3,0.3,active
+build_tower,3,3,11,352,384,Place the remaining right support on the long board.,53,11,issue,132.2,132.0,0.6,issue,153.3,153.0,0.9,confirmed
+build_tower,3,3,12,384,416,Continue placing the right support.,54,12,issue,2.7,2.7,0.2,keep,271.5,271.3,1.5,unknown
+build_tower,3,3,13,416,448,Finish placing the right support on the long board.,55,13,issue,114.4,111.2,0.6,keep,61.3,59.6,0.7,active
+build_tower,3,3,14,448,480,Lift the short board by both ends and center it on the upper supports.,56,14,issue,170.7,169.0,1.6,issue,134.6,134.5,1.2,confirmed
+build_tower,3,3,15,480,512,Continue lifting the short board.,57,15,keep,243.3,243.3,1.7,keep,247.0,246.2,1.7,unknown
+build_tower,3,3,16,512,544,Continue placing the short board across the upper supports.,58,16,keep,110.5,108.7,0.7,keep,205.1,200.1,1.2,active
+build_tower,3,3,17,544,576,Place the tan block flat at the center of the short board.,59,17,issue,140.9,140.9,0.6,issue,186.1,184.5,2.4,confirmed
+build_tower,3,3,18,576,608,Continue lifting and placing the tan block.,60,18,issue,5.9,5.6,0.2,keep,452.1,450.2,2.8,unknown
+build_tower,3,3,19,608,640,Finish placing the tan block at the short board's center.,61,19,issue,24.6,23.9,0.2,keep,111.8,108.7,0.9,active
+build_tower,3,3,20,640,672,Place the green triangular roof on the tan block.,62,20,issue,208.4,208.3,1.2,issue,240.3,239.9,1.1,confirmed
+build_tower,3,3,21,672,704,Continue lifting and placing the green roof.,63,21,keep,423.4,423.2,2.7,issue,3.2,3.0,0.2,unknown
+build_tower,3,3,22,704,736,Finish placing the green roof at the center of the tan block.,64,22,keep,191.0,188.9,1.0,issue,4.2,4.2,0.2,active
+build_tower,3,3,23,736,742,Return the open left arm to its initial pose.,65,23,issue,115.2,99.0,2.5,issue,3.2,3.1,0.2,confirmed
+classify_objects,3,3,0,0,32,Place the yellow toy vehicle into the left basket.,42,0,issue,161.4,160.8,0.9,issue,2.9,2.9,0.2,
+classify_objects,3,3,1,32,64,Continue picking the yellow object for the left basket.,43,1,keep,61.2,60.8,0.8,issue,3.3,3.2,0.2,
+classify_objects,3,3,2,64,96,Continue carrying the yellow toy vehicle into the left basket.,44,2,keep,237.1,237.1,1.7,issue,2.9,2.8,0.2,
+classify_objects,3,3,3,96,128,"Stage the white toy vehicle near the center for the left arm, while clearing the left gripper from the basket.",45,3,issue,186.3,186.1,0.9,issue,227.7,227.7,1.2,
+classify_objects,3,3,4,128,160,Continue staging the white toy vehicle for the left arm.,46,4,issue,4.2,4.1,0.2,keep,110.6,110.5,1.0,
+classify_objects,3,3,5,160,192,Continue staging the white toy vehicle for the left arm.,47,5,issue,4.4,4.1,0.2,keep,111.3,111.0,1.0,
+classify_objects,3,3,6,192,224,Clear the right gripper from the staged white vehicle for the left-arm pickup.,48,6,issue,136.4,135.4,0.7,issue,109.4,107.5,1.5,
+classify_objects,3,3,7,224,256,Restage the white vehicle; it followed the right gripper during withdrawal.,49,7,issue,120.3,120.2,0.7,issue,140.2,140.1,0.7,
+classify_objects,3,3,8,256,288,Continue setting down the white vehicle and clear the left gripper from the pen.,50,8,keep,191.6,190.8,1.0,keep,293.8,292.6,1.5,
+classify_objects,3,3,9,288,320,Place the pen held by the left gripper into the middle basket.,51,9,issue,314.9,314.2,1.9,issue,48.8,48.3,0.3,
+classify_objects,3,3,10,320,352,Continue placing the pen into the middle basket.,52,10,keep,387.6,387.3,2.2,issue,58.3,57.8,0.5,
+classify_objects,3,3,11,352,384,Correct the pen so it lies fully inside the middle basket.,53,11,issue,26.4,26.3,0.2,issue,133.2,131.1,1.2,
+classify_objects,3,3,12,384,416,Place the camera held by the right gripper into the right basket.,54,12,issue,3.8,3.4,0.2,issue,148.3,148.2,1.8,
+classify_objects,3,3,13,416,448,Pick up the staged white vehicle and place it in the left basket.,55,13,issue,4.5,4.5,0.2,issue,199.3,198.7,1.3,
+classify_objects,3,3,14,448,480,Reposition the right gripper clear of the white vehicle and renew the left approach.,56,14,issue,6.3,5.7,0.2,issue,363.7,362.4,2.0,
+classify_objects,3,3,15,480,512,Redirect the white vehicle away from the camera basket and stage it for the left arm.,57,15,issue,2.8,2.6,0.2,issue,209.6,208.6,1.6,
+classify_objects,3,3,16,512,544,Continue staging the white vehicle near the center.,58,16,issue,4.3,4.2,0.2,keep,107.9,107.1,0.7,
+classify_objects,3,3,17,544,576,Stage the red vehicle near the center for left-arm placement.,59,17,issue,4.0,4.0,0.2,issue,205.7,205.5,1.2,
+classify_objects,3,3,18,576,608,Finish staging the red vehicle for the left arm.,60,18,issue,6.1,5.8,0.2,keep,377.9,376.0,2.3,
+classify_objects,3,3,19,608,640,Redirect the red vehicle from the right basket to center staging.,61,19,issue,4.4,4.2,0.2,issue,280.4,277.9,2.1,
+classify_objects,3,3,20,640,672,Continue lowering the red vehicle at center staging.,62,20,issue,4.6,4.5,0.2,keep,115.9,115.2,1.3,
+classify_objects,3,3,21,672,704,Clear the right gripper from the staged red vehicle.,63,21,issue,238.9,237.3,1.1,issue,278.6,278.3,1.2,
+classify_objects,3,3,22,704,736,Place the staged red vehicle in the left basket.,64,22,issue,157.4,156.8,0.8,issue,12.1,11.8,0.2,
+classify_objects,3,3,23,736,768,Continue placing the red vehicle in the left basket.,65,23,keep,345.4,344.8,2.0,issue,3.0,2.7,0.2,
+classify_objects,3,3,24,768,800,Finish releasing the red vehicle into the left basket.,66,24,keep,274.4,274.0,1.7,issue,4.4,4.1,0.2,
+classify_objects,3,3,25,800,832,Retrieve the white vehicle from the right basket for center staging.,67,25,issue,145.7,145.4,0.7,issue,2.7,2.5,0.2,
+classify_objects,3,3,26,832,864,Stage the camera held by the left gripper for the right arm.,68,26,issue,311.8,311.6,1.6,issue,3.4,3.2,0.2,
+classify_objects,3,3,27,864,896,Continue staging the camera for the right arm.,69,27,keep,151.4,151.3,1.2,issue,2.8,2.7,0.1,
+classify_objects,3,3,28,896,928,Retrieve the white vehicle from the right basket for staging.,70,28,issue,132.6,132.3,1.0,issue,3.3,3.0,0.2,
+classify_objects,3,3,29,928,960,Restage the camera on the right side of center.,71,29,issue,109.0,108.4,1.1,issue,9.7,9.2,0.2,
+classify_objects,3,3,30,960,992,Clear the left gripper from the staged camera.,72,30,issue,91.2,88.5,1.3,issue,11.2,11.0,0.2,
+classify_objects,3,3,31,992,1024,Set the camera down again on the right side of center.,73,31,issue,191.0,190.7,1.2,issue,4.3,4.1,0.2,
+classify_objects,3,3,32,1024,1056,Clear the left gripper from the staged camera.,74,32,issue,308.1,306.3,1.7,issue,149.7,149.2,0.7,
+classify_objects,3,3,33,1056,1088,Restage the camera for the right arm.,75,33,issue,270.5,270.3,1.3,issue,152.0,151.6,0.8,
+classify_objects,3,3,34,1088,1100,Transfer the staged camera to the right arm and place it in the right basket.,76,34,issue,30.0,29.3,0.9,issue,3.7,3.6,0.2,
+classify_objects,3,3,0,0,32,"Place the yellow toy car in the left basket, assigned to toy vehicles.",42,0,issue,161.5,160.9,0.9,issue,2.9,2.9,0.2,initial
+classify_objects,3,3,1,32,64,Continue the left arm's approach to the yellow object.,43,1,keep,60.7,60.6,0.8,issue,3.3,3.2,0.2,active
+classify_objects,3,3,2,64,96,Continue carrying the yellow vehicle into the left basket.,44,2,keep,236.7,236.4,1.7,issue,3.1,2.9,0.2,active
+classify_objects,3,3,3,96,128,Stage the cream vehicle near the center for transfer to the left arm.,45,3,issue,190.2,190.0,0.9,issue,223.1,223.0,1.2,confirmed
+classify_objects,3,3,4,128,160,Continue approaching the cream vehicle for center staging.,46,4,issue,3.3,3.2,0.2,keep,126.1,124.0,1.5,active
+classify_objects,3,3,5,160,192,Continue staging the cream vehicle for transfer.,47,5,issue,3.7,3.6,0.2,keep,97.4,97.2,0.9,active
+classify_objects,3,3,6,192,224,Clear the right gripper from the staged cream vehicle.,48,6,issue,4.2,3.9,0.2,issue,106.3,104.6,1.8,confirmed
+classify_objects,3,3,7,224,256,Restage the cream vehicle; it moved with the right gripper during withdrawal.,49,7,issue,3.6,3.5,0.2,issue,155.8,155.8,1.1,miss
+classify_objects,3,3,8,256,288,Finish the right gripper's withdrawal from the staged vehicle.,50,8,issue,4.5,4.2,0.2,keep,89.2,87.9,1.4,active
+classify_objects,3,3,9,288,320,Move the regrasped cream vehicle farther left for transfer.,51,9,issue,2.6,2.6,0.2,issue,127.7,127.7,0.8,miss
+classify_objects,3,3,10,320,352,Transfer the staged cream vehicle to the left arm.,52,10,issue,4.5,4.3,0.2,issue,239.5,237.9,1.6,active
+classify_objects,3,3,11,352,384,Restage the cream vehicle; the right gripper carried it away again.,53,11,issue,4.2,3.8,0.2,issue,281.3,281.2,1.4,miss
+classify_objects,3,3,12,384,416,Finish setting down the cream vehicle left of center.,54,12,issue,103.0,102.3,0.7,keep,359.3,358.2,1.9,active
+classify_objects,3,3,13,416,448,Place the staged cream vehicle in the left basket.,55,13,issue,133.6,133.3,0.8,issue,63.6,63.4,0.4,confirmed
+classify_objects,3,3,14,448,480,Continue the left arm's pickup of the cream vehicle.,56,14,keep,184.1,181.7,1.3,issue,4.0,3.8,0.2,active
+classify_objects,3,3,15,480,512,Continue placing the cream vehicle in the left basket.,57,15,keep,174.2,174.2,1.1,issue,3.5,3.3,0.2,active
+classify_objects,3,3,16,512,544,Stage the red toy car for transfer to the left basket.,58,16,issue,239.5,239.5,1.2,issue,170.1,170.0,1.0,confirmed
+classify_objects,3,3,17,544,576,Continue the right arm's pickup and staging of the red car.,59,17,issue,3.8,3.5,0.2,keep,99.3,97.2,2.3,active
+classify_objects,3,3,18,576,608,Continue staging the red car near the center.,60,18,issue,3.1,2.9,0.2,keep,94.3,94.1,1.1,active
+classify_objects,3,3,19,608,640,Clear the right gripper from the staged red car.,61,19,issue,270.0,269.0,1.3,issue,308.3,308.1,1.4,active
+classify_objects,3,3,20,640,672,Pick up the staged red car and place it in the left basket.,62,20,issue,69.0,66.9,0.8,issue,4.8,4.6,0.2,confirmed
+classify_objects,3,3,21,672,704,Continue carrying the red car into the left basket.,63,21,keep,298.8,298.6,1.9,issue,3.8,3.5,0.2,active
+classify_objects,3,3,22,704,736,Finish placing the red car in the left basket.,64,22,keep,174.4,174.0,1.6,issue,4.7,4.4,0.2,active
+classify_objects,3,3,23,736,768,Place the black and yellow pen in the middle basket.,65,23,issue,75.0,72.8,1.0,issue,3.1,2.7,0.2,confirmed
+classify_objects,3,3,24,768,800,Continue carrying the pen to the middle basket.,66,24,keep,218.8,218.7,1.6,issue,4.2,4.1,0.2,active
+classify_objects,3,3,25,800,832,Place the white pen in the middle basket.,67,25,issue,422.7,422.7,2.0,issue,4.2,3.9,0.2,confirmed
+classify_objects,3,3,26,832,864,Continue the left arm's approach to the white pen.,68,26,keep,80.0,79.9,0.7,issue,4.0,4.0,0.2,active
+classify_objects,3,3,27,864,896,Stage the displaced black object for transfer to its category basket.,69,27,issue,271.0,270.9,1.4,issue,3.5,3.3,0.2,miss
+classify_objects,3,3,28,896,928,Finish setting down the black object and clear the left gripper.,70,28,keep,261.5,261.0,1.5,issue,3.3,3.1,0.2,active
+classify_objects,3,3,29,928,960,Restage the black object away from the baskets.,71,29,issue,228.6,227.6,1.7,issue,3.8,3.5,0.2,miss
+classify_objects,3,3,30,960,992,Remove the black object from the middle basket and stage it near center.,72,30,issue,142.3,142.0,0.9,issue,3.8,3.6,0.2,miss
+classify_objects,3,3,31,992,1024,Continue approaching the black object in the middle basket.,73,31,keep,55.0,54.6,0.7,issue,14.0,13.5,0.2,active
+classify_objects,3,3,32,1024,1056,Reapproach the misplaced black object from its left side.,74,32,issue,301.0,301.0,1.2,issue,121.0,120.8,0.7,miss
+classify_objects,3,3,33,1056,1088,Place the held black object in the right basket.,75,33,issue,4.9,4.6,0.2,issue,214.9,215.0,1.5,miss
+classify_objects,3,3,34,1088,1100,Recover the black object that fell outside the right basket.,76,34,issue,3.5,3.4,0.2,issue,159.8,155.1,1.9,miss
+classify_objects_by_language,3,3,0,0,32,Place the center green car in the middle basket.,42,0,issue,231.9,230.9,1.1,issue,3.1,3.0,0.2,
+classify_objects_by_language,3,3,1,32,64,Continue grasping the center car and place it in the middle basket.,43,1,keep,146.7,146.4,4.7,issue,3.4,3.3,0.2,
+classify_objects_by_language,3,3,2,64,96,Correct the missed grasp and pick up the center car for the middle basket.,44,2,issue,152.3,151.8,1.1,issue,2.5,2.2,0.2,
+classify_objects_by_language,3,3,3,96,128,Continue the corrected grasp of the center car and place it in the middle basket.,45,3,keep,151.9,152.0,4.1,issue,3.2,2.8,0.2,
+classify_objects_by_language,3,3,4,128,160,Defer the center car after two missed grasps and place the left car in the middle basket.,46,4,issue,340.2,339.6,1.4,issue,2.8,2.5,0.2,
+classify_objects_by_language,3,3,5,160,192,Continue grasping the left car for the middle basket.,47,5,keep,97.4,93.2,2.1,issue,2.7,2.6,0.2,
+classify_objects_by_language,3,3,6,192,224,Continue lifting and placing the left car in the middle basket.,48,6,keep,54.0,53.2,1.0,issue,5.9,5.5,0.2,
+classify_objects_by_language,3,3,7,224,256,Carry the lifted left car to the middle basket.,49,7,keep,369.9,369.4,2.0,issue,2.2,2.1,0.2,
+classify_objects_by_language,3,3,8,256,288,Finish placing the held car inside the middle basket and withdraw.,50,8,keep,190.0,189.9,1.3,issue,3.3,3.1,0.2,
+classify_objects_by_language,3,3,9,288,320,Pick up the remaining center car and place it in the middle basket.,51,9,issue,74.6,69.6,1.7,issue,2.3,2.1,0.1,
+classify_objects_by_language,3,3,10,320,352,Correct the missed grasp of the center car.,52,10,issue,119.6,119.6,0.8,issue,2.6,2.5,0.2,
+classify_objects_by_language,3,3,11,352,384,Continue the corrected grasp of the center car.,53,11,keep,117.4,116.5,4.1,issue,2.7,2.5,0.1,
+classify_objects_by_language,3,3,12,384,416,Defer the center car after two missed grasps and place the white wooden toy in the left basket.,54,12,issue,175.1,174.9,1.2,issue,3.7,3.5,0.2,
+classify_objects_by_language,3,3,13,416,448,Continue grasping the white wooden toy for the left basket.,55,13,keep,306.7,305.2,2.2,issue,3.4,3.2,0.2,
+classify_objects_by_language,3,3,14,448,480,Finish placing the wooden toy inside the left basket.,56,14,keep,171.6,171.5,1.3,issue,4.3,4.1,0.2,
+classify_objects_by_language,3,3,15,480,512,Place the right-side watch in the right basket while clearing the left gripper.,57,15,issue,185.6,185.4,0.9,issue,177.5,176.6,0.9,
+classify_objects_by_language,3,3,16,512,544,Continue grasping the right watch and place it in the right basket.,58,16,issue,3.2,3.1,0.2,keep,71.0,69.6,1.2,
+classify_objects_by_language,3,3,17,544,576,Carry the lifted watch into the right basket.,59,17,issue,4.5,4.5,0.1,keep,146.3,146.3,1.2,
+classify_objects_by_language,3,3,18,576,608,Place the left-side watch in the right basket while clearing the right gripper.,60,18,issue,3.4,3.3,0.2,issue,185.2,184.7,1.0,
+classify_objects_by_language,3,3,19,608,640,Renew the left watch approach and clear the right gripper from the wooden toy.,61,19,issue,4.6,4.1,0.2,issue,252.4,251.2,1.4,
+classify_objects_by_language,3,3,20,640,672,Carry the wooden toy held by the right gripper to the left basket.,62,20,issue,3.8,3.7,0.2,issue,168.9,168.9,1.3,
+classify_objects_by_language,3,3,21,672,704,Move the misplaced wooden toy from the middle basket into the left basket.,63,21,issue,5.0,4.7,0.2,issue,211.5,211.3,1.5,
+classify_objects_by_language,3,3,22,704,736,Correct the right gripper's approach to the toy in the middle basket.,64,22,issue,5.5,5.3,0.2,issue,132.1,130.9,1.1,
+classify_objects_by_language,3,3,23,736,768,Lift the right gripper clear to inspect the obscured watch.,65,23,issue,3.5,3.5,0.2,issue,137.4,133.9,2.4,
+classify_objects_by_language,3,3,24,768,800,Guide the car under the right gripper into the middle basket.,66,24,issue,167.0,166.0,0.9,issue,397.0,396.6,2.1,
+classify_objects_by_language,3,3,25,800,832,Move the misplaced wooden toy from the middle basket to the left basket.,67,25,issue,111.7,110.1,0.8,issue,11.6,11.5,0.2,
+classify_objects_by_language,3,3,26,832,864,Carry the car under the left gripper to the middle basket.,68,26,issue,234.2,234.2,1.8,issue,3.6,3.2,0.2,
+classify_objects_by_language,3,3,27,864,896,Finish placing the car in the middle basket.,69,27,keep,316.3,315.5,1.7,issue,3.0,2.9,0.2,
+classify_objects_by_language,3,3,28,896,928,Move the misplaced wooden toy from the middle basket to the left basket.,70,28,issue,126.8,126.5,0.6,issue,3.0,2.7,0.2,
+classify_objects_by_language,3,3,29,928,960,Guide the watch at the left gripper toward the right basket.,71,29,issue,374.6,343.6,6.5,issue,4.7,4.4,0.2,
+classify_objects_by_language,3,3,30,960,992,Continue placing the held watch in the right basket.,72,30,keep,94.0,147.1,26.0,issue,3.3,3.0,0.3,
+classify_objects_by_language,3,3,31,992,1024,Clear the left gripper to locate the watch outside the right basket.,73,31,issue,498.3,498.3,2.7,issue,166.1,165.3,0.8,
+classify_objects_by_language,3,3,32,1024,1056,Place the table watch in the right basket and clear the right gripper.,74,32,issue,7.1,7.1,0.2,issue,91.2,89.2,2.6,
+classify_objects_by_language,3,3,33,1056,1088,Carry the wooden toy held by the right gripper to the left basket.,75,33,issue,4.4,4.3,0.2,issue,326.8,326.4,1.6,
+classify_objects_by_language,3,3,34,1088,1100,Move the wooden toy from the middle basket to the left basket.,76,34,issue,5.7,5.5,0.2,issue,159.2,149.0,2.1,
+classify_objects_by_language,3,3,0,0,32,Place the left green car in the middle basket.,42,0,issue,149.3,148.5,0.7,issue,3.8,3.5,0.2,initial
+classify_objects_by_language,3,3,1,32,64,Continue approaching the left green car for placement in the middle basket.,43,1,keep,82.5,82.4,1.0,issue,3.5,3.4,0.2,active
+classify_objects_by_language,3,3,2,64,96,Continue carrying the green car to the middle basket.,44,2,keep,375.4,374.6,2.1,issue,4.2,3.9,0.2,active
+classify_objects_by_language,3,3,3,96,128,Finish placing the held car in the middle basket.,45,3,keep,85.5,83.5,2.3,issue,3.5,3.5,0.2,active
+classify_objects_by_language,3,3,4,128,160,Place the remaining green car in the middle basket.,46,4,issue,139.9,138.3,1.1,issue,3.5,3.2,0.2,confirmed
+classify_objects_by_language,3,3,5,160,192,Continue lifting the second green car toward the middle basket.,47,5,keep,194.9,195.6,1.9,issue,3.4,3.2,0.2,active
+classify_objects_by_language,3,3,6,192,224,Finish placing the second car in the middle basket.,48,6,keep,283.8,283.7,2.2,issue,4.1,3.8,0.2,active
+classify_objects_by_language,3,3,7,224,256,Place the right-side watch in the right basket and clear the left gripper.,49,7,issue,124.5,124.2,0.7,issue,3.6,3.2,0.2,confirmed
+classify_objects_by_language,3,3,8,256,288,Stage the watch held by the left gripper for transfer to the right arm.,50,8,issue,169.1,168.6,1.3,issue,3.1,3.0,0.2,miss
+classify_objects_by_language,3,3,9,288,320,Finish staging the watch for transfer.,51,9,keep,389.5,389.3,1.8,issue,4.6,4.3,0.2,active
+classify_objects_by_language,3,3,10,320,352,Redirect the held watch away from the left basket to central staging.,52,10,issue,99.6,99.3,1.1,issue,15.5,15.0,0.2,miss
+classify_objects_by_language,3,3,11,352,384,Clear the left basket to locate the misplaced watch.,53,11,issue,119.9,119.9,0.5,issue,117.6,117.1,0.6,miss
+classify_objects_by_language,3,3,12,384,416,Remove the watch from the left basket and stage it centrally.,54,12,issue,3.0,2.9,0.2,issue,327.4,325.9,1.5,confirmed
+classify_objects_by_language,3,3,13,416,448,Direct the right-held wooden toy to its assigned left basket.,55,13,issue,4.2,4.2,0.2,issue,268.4,268.1,1.8,miss
+classify_objects_by_language,3,3,14,448,480,Clear the right gripper and inspect the misplaced watch in the left basket.,56,14,issue,5.8,5.2,0.2,issue,257.7,257.0,1.4,active
+classify_objects_by_language,3,3,15,480,512,Remove the misplaced watch from the left basket and stage it centrally.,57,15,issue,3.7,3.6,0.2,issue,102.2,100.5,1.2,confirmed
+classify_objects_by_language,3,3,16,512,544,Place the wooden toy held by the right gripper in the left basket.,58,16,issue,3.3,3.2,0.2,issue,245.0,244.1,2.3,miss
+classify_objects_by_language,3,3,17,544,576,Place the held toy inside the left basket before removing the misplaced watch.,59,17,issue,4.9,4.4,0.2,issue,105.6,105.4,13.6,active
+classify_objects_by_language,3,3,18,576,608,Clear the right gripper to recover the watch from the left basket.,60,18,issue,5.0,4.8,0.2,issue,252.2,831.4,123.6,miss
+classify_objects_by_language,3,3,19,608,640,Reapproach the misplaced watch from the left side.,61,19,issue,11.4,10.1,0.3,issue,676.3,785.3,84.2,confirmed
+classify_objects_by_language,3,3,20,640,672,Use the right arm to recover the misplaced watch.,62,20,issue,4.6,4.3,0.2,issue,110.5,132.9,59.4,miss
+classify_objects_by_language,3,3,21,672,704,Re-anchor the right approach to the watch in the left basket.,63,21,issue,3.7,3.6,0.2,issue,330.8,366.4,65.6,miss
+classify_objects_by_language,3,3,22,704,736,Re-anchor the right gripper and approach the misplaced watch.,64,22,issue,3.3,3.1,0.2,issue,122.5,118.5,2.0,miss
+classify_objects_by_language,3,3,23,736,768,Place the watch at the right gripper in the right basket.,65,23,issue,1.9,1.7,0.1,issue,215.1,215.2,1.5,miss
+classify_objects_by_language,3,3,24,768,800,"Finish placing the held watch, then recover the watch in the left basket.",66,24,issue,2.7,2.6,0.2,keep,150.5,150.4,1.1,active
+classify_objects_by_language,3,3,25,800,832,Recover the misplaced watch from the left basket.,67,25,issue,2.9,2.8,0.2,issue,99.2,97.3,1.6,unknown
+classify_objects_by_language,3,3,26,832,864,Direct the held wooden toy to the left basket.,68,26,issue,6.3,6.1,0.2,issue,383.1,383.0,2.4,miss
+classify_objects_by_language,3,3,27,864,896,"Finish placing the held wooden toy, then remove the misplaced watch.",69,27,issue,4.9,4.8,0.2,keep,134.3,134.1,1.3,active
+classify_objects_by_language,3,3,28,896,928,Approach the misplaced watch from the right side of the left basket.,70,28,issue,6.4,6.3,0.2,issue,119.9,104.8,5.3,miss
+classify_objects_by_language,3,3,29,928,960,Reapproach the misplaced watch above the left basket.,71,29,issue,6.3,5.7,0.2,issue,127.7,127.5,3.2,miss
+classify_objects_by_language,3,3,30,960,992,Clear the right gripper to inspect the misplaced watch.,72,30,issue,6.4,6.3,0.2,issue,324.2,323.5,2.4,miss
+classify_objects_by_language,3,3,31,992,1024,Recover the watch from the left basket using an overhead approach.,73,31,issue,157.3,156.7,0.9,issue,280.3,546.0,295.6,confirmed
+classify_objects_by_language,3,3,32,1024,1056,Clear the left gripper and inspect the misplaced watch.,74,32,issue,146.4,146.3,0.7,issue,568.7,568.6,53.0,miss
+classify_objects_by_language,3,3,33,1056,1088,Recover the watch with the left gripper and stage it centrally.,75,33,issue,140.8,139.7,0.7,issue,4.9,4.8,0.2,confirmed
+classify_objects_by_language,3,3,34,1088,1100,"Re-anchor the left approach above the basket, clear of the toys.",76,34,issue,55.0,49.4,1.5,issue,2.6,2.4,0.2,miss
+fold_clothes,3,3,0,0,32,Grasp the left cuff for the first sleeve fold.,42,0,issue,111.1,109.9,0.6,issue,3.2,3.0,0.2,
+fold_clothes,3,3,1,32,64,Continue grasping the left cuff.,43,1,keep,241.1,236.8,1.4,issue,3.4,3.1,0.2,
+fold_clothes,3,3,2,64,96,Fold the gathered left cuff across to the opposite underarm and release.,44,2,issue,142.2,141.9,1.1,issue,3.2,3.2,0.2,
+fold_clothes,3,3,3,96,128,Clear the left gripper and grasp the right cuff.,45,3,issue,388.8,388.7,2.0,issue,110.2,110.2,0.6,
+fold_clothes,3,3,4,128,160,Continue grasping the right cuff.,46,4,issue,3.0,2.9,0.2,keep,82.8,79.8,0.9,
+fold_clothes,3,3,5,160,192,Fold the gathered right cuff across to the opposite underarm and release.,47,5,issue,4.3,4.1,0.2,issue,289.6,289.5,1.5,
+fold_clothes,3,3,6,192,224,Grasp both lower hem corners.,48,6,issue,250.7,250.4,1.3,issue,240.2,240.0,1.4,
+fold_clothes,3,3,7,224,256,Continue grasping both hem corners.,49,7,keep,182.7,181.8,1.4,keep,185.4,185.3,1.3,
+fold_clothes,3,3,8,256,288,Bring both lifted hem corners together to the shoulder line and release.,50,8,issue,144.9,142.7,0.7,issue,135.8,132.8,0.8,
+fold_clothes,3,3,9,288,320,Regrasp the loose lower hem corner for a correcting fold.,51,9,issue,246.0,245.7,1.2,issue,175.1,174.9,0.8,
+fold_clothes,3,3,10,320,352,Continue the lower hem grasp.,52,10,keep,232.9,232.8,1.3,issue,3.2,3.0,0.2,
+fold_clothes,3,3,11,352,384,Place the gathered hem toward the shoulder line and release.,53,11,issue,174.5,171.1,1.0,issue,45.7,44.5,0.3,
+fold_clothes,3,3,12,384,416,Return both open grippers to their initial poses.,54,12,issue,262.9,262.8,1.2,issue,46.8,46.7,0.3,
+fold_clothes,3,3,13,416,448,Grasp the loose right hem edge to square the fold.,55,13,issue,3.7,3.6,0.2,issue,221.9,221.7,1.0,
+fold_clothes,3,3,14,448,480,Continue grasping the loose right hem edge.,56,14,issue,3.5,3.2,0.2,keep,171.8,169.1,1.3,
+fold_clothes,3,3,15,480,500,Reapproach the right hem corner after the missed grasp.,57,15,issue,3.0,2.8,0.2,issue,24.6,24.6,0.4,
+fold_clothes,3,3,0,0,32,Approach and grasp the left cuff.,42,0,issue,111.6,110.3,0.7,issue,3.3,3.0,0.2,initial
+fold_clothes,3,3,1,32,64,Continue grasping the left cuff.,43,1,keep,245.1,240.9,1.4,issue,3.1,2.9,0.2,active
+fold_clothes,3,3,2,64,96,Fold the gathered left cuff across the torso.,44,2,issue,135.2,135.0,1.0,issue,3.0,2.8,0.2,confirmed
+fold_clothes,3,3,3,96,128,Clear the left arm and grasp the right cuff.,45,3,issue,386.6,386.5,2.0,issue,110.1,110.0,0.6,confirmed
+fold_clothes,3,3,4,128,160,Continue grasping the right cuff.,46,4,issue,3.9,3.8,0.2,keep,84.0,81.0,0.9,active
+fold_clothes,3,3,5,160,192,Fold the gathered right cuff across the torso.,47,5,issue,4.3,4.0,0.2,issue,289.9,289.8,1.5,confirmed
+fold_clothes,3,3,6,192,224,Grasp both lower hem corners together.,48,6,issue,248.6,248.4,1.3,issue,239.9,239.5,1.3,confirmed
+fold_clothes,3,3,7,224,256,Continue grasping both hem corners.,49,7,keep,182.9,182.2,1.4,keep,185.4,185.1,1.3,active
+fold_clothes,3,3,8,256,288,Fold the lifted hem toward the shoulders with both arms.,50,8,issue,140.0,137.9,0.7,issue,136.8,133.7,0.8,confirmed
+fold_clothes,3,3,9,288,320,"Reacquire the loose, skewed hem edges.",51,9,issue,239.9,239.6,1.2,issue,176.1,175.7,0.8,miss
+fold_clothes,3,3,10,320,352,Re-anchor the right approach to the exposed hem edge.,52,10,keep,207.5,207.5,1.2,issue,3.2,3.0,0.2,active
+fold_clothes,3,3,11,352,384,Clear the left arm and re-anchor the stalled right approach.,53,11,issue,151.4,151.3,0.6,issue,3.6,3.6,0.2,miss
+fold_clothes,3,3,12,384,416,Regrasp the loose lower edge with the responsive left arm.,54,12,issue,197.3,197.2,0.9,issue,291.7,291.3,1.3,miss
+fold_clothes,3,3,13,416,448,Re-anchor the right fingers to the loose lower edge.,55,13,issue,7.6,7.3,0.2,issue,85.3,84.0,1.3,miss
+fold_clothes,3,3,14,448,480,Reapproach the loose edge from above and farther inward.,56,14,issue,3.5,3.4,0.2,issue,210.4,210.4,1.1,miss
+fold_clothes,3,3,15,480,500,Continue the revised right-hand grasp approach.,57,15,issue,29.2,19.6,0.3,keep,107.5,86.5,0.9,active
+imitate_sorting_sequence,3,3,0,0,32,Remain still and observe the demonstration.,42,0,issue,2.8,2.6,0.2,issue,3.8,3.6,0.2,
+imitate_sorting_sequence,3,3,1,32,64,Remain still and observe the demonstration.,43,1,issue,3.3,3.2,0.2,issue,2.6,2.3,0.2,
+imitate_sorting_sequence,3,3,2,64,96,Remain still and observe the demonstration.,44,2,issue,3.5,3.2,0.2,issue,2.5,2.4,0.2,
+imitate_sorting_sequence,3,3,3,96,128,Remain still and observe the demonstration.,45,3,issue,4.0,3.7,0.2,issue,2.6,2.2,0.2,
+imitate_sorting_sequence,3,3,4,128,160,Remain still and observe the demonstration.,46,4,issue,2.3,2.1,0.2,issue,2.4,2.1,0.2,
+imitate_sorting_sequence,3,3,5,160,192,Remain still and observe the demonstration.,47,5,issue,3.4,3.1,0.1,issue,2.3,2.2,0.2,
+imitate_sorting_sequence,3,3,6,192,224,Remain still and observe the demonstration.,48,6,issue,2.4,2.3,0.2,issue,2.6,2.3,0.2,
+imitate_sorting_sequence,3,3,7,224,256,Remain still and observe the demonstration.,49,7,issue,2.1,1.9,0.2,issue,2.8,2.4,0.2,
+imitate_sorting_sequence,3,3,8,256,288,Remain still and observe the demonstration.,50,8,issue,3.7,3.4,0.2,issue,2.2,2.1,0.2,
+imitate_sorting_sequence,3,3,9,288,320,Remain still and observe the demonstration.,51,9,issue,2.7,2.5,0.2,issue,3.0,2.8,0.2,
+imitate_sorting_sequence,3,3,10,320,352,Remain still and observe the demonstration.,52,10,issue,3.4,3.1,0.2,issue,2.4,2.1,0.2,
+imitate_sorting_sequence,3,3,11,352,384,Remain still and observe the demonstration.,53,11,issue,3.3,3.0,0.2,issue,2.2,2.1,0.1,
+imitate_sorting_sequence,3,3,12,384,416,Remain still until the demonstrator finishes and returns.,54,12,issue,3.3,3.2,0.2,issue,2.3,2.2,0.1,
+imitate_sorting_sequence,3,3,13,416,448,Remain still until the demonstrator returns.,55,13,issue,3.5,3.4,0.2,issue,126.5,124.7,0.7,
+imitate_sorting_sequence,3,3,14,448,480,Pick up the yellow car with the left arm and place it in the policy basket; move the right gripper clear of the green object.,56,14,issue,4.0,3.9,0.2,issue,197.3,194.3,1.3,
+imitate_sorting_sequence,3,3,15,480,512,Reissue the left-arm approach to the yellow car; hold the right arm clear.,57,15,issue,6.5,6.5,0.2,issue,186.4,186.0,1.3,
+imitate_sorting_sequence,3,3,16,512,544,Reapproach the yellow car with the left arm and move the right gripper clear.,58,16,issue,166.2,163.4,1.4,issue,346.3,346.2,1.7,
+imitate_sorting_sequence,3,3,17,544,576,Continue the left-arm approach to the yellow car and move the right gripper clear of the green object.,59,17,keep,127.7,127.7,1.1,issue,6.1,5.8,0.2,
+imitate_sorting_sequence,3,3,18,576,608,Correct the missed grasp and reapproach the yellow car from above.,60,18,issue,74.5,74.3,0.8,issue,6.1,5.6,0.2,
+imitate_sorting_sequence,3,3,19,608,640,Continue the left-arm approach to the yellow car.,61,19,keep,277.9,277.6,1.6,issue,5.2,5.1,0.2,
+imitate_sorting_sequence,3,3,20,640,672,Release the doll outside the basket and lift the left gripper clear before reapproaching the yellow car.,62,20,issue,324.1,324.1,1.9,issue,3.0,2.8,0.2,
+imitate_sorting_sequence,3,3,21,672,681,Move the held doll out of the basket and release it on clear table.,63,21,issue,21.7,21.2,0.7,issue,2.3,2.0,0.2,
+imitate_sorting_sequence,3,3,0,0,32,Watch the demonstration without moving.,42,0,issue,3.1,2.9,0.2,issue,3.7,3.4,0.2,initial
+imitate_sorting_sequence,3,3,1,32,64,Watch the demonstrator and remain still.,43,1,issue,2.7,2.5,0.2,issue,2.6,2.4,0.2,active
+imitate_sorting_sequence,3,3,2,64,96,Watch the demonstrator and remain still.,44,2,issue,2.8,2.5,0.1,issue,2.1,1.9,0.1,confirmed
+imitate_sorting_sequence,3,3,3,96,128,Watch the demonstrator and remain still.,45,3,issue,4.4,4.1,0.2,issue,2.0,1.7,0.2,active
+imitate_sorting_sequence,3,3,4,128,160,Watch the demonstrator and remain still.,46,4,issue,3.0,2.8,0.2,issue,2.9,2.8,0.2,confirmed
+imitate_sorting_sequence,3,3,5,160,192,Watch the demonstrator and remain still.,47,5,issue,2.6,2.5,0.1,issue,2.5,2.5,0.2,confirmed
+imitate_sorting_sequence,3,3,6,192,224,Watch the demonstrator and remain still.,48,6,issue,2.7,2.5,0.2,issue,1.9,1.8,0.2,active
+imitate_sorting_sequence,3,3,7,224,256,Watch the demonstrator and remain still.,49,7,issue,2.1,2.0,0.1,issue,2.6,2.2,0.1,confirmed
+imitate_sorting_sequence,3,3,8,256,288,Watch the demonstrator and remain still.,50,8,issue,3.5,3.2,0.2,issue,2.8,2.7,0.2,confirmed
+imitate_sorting_sequence,3,3,9,288,320,Watch the demonstrator and remain still.,51,9,issue,2.7,2.5,0.2,issue,3.1,3.0,0.2,active
+imitate_sorting_sequence,3,3,10,320,352,Watch the demonstrator and remain still.,52,10,issue,3.2,2.9,0.2,issue,2.6,2.6,0.1,confirmed
+imitate_sorting_sequence,3,3,11,352,384,Watch the demonstrator and remain still.,53,11,issue,2.9,2.6,0.2,issue,2.1,1.9,0.1,confirmed
+imitate_sorting_sequence,3,3,12,384,416,Watch the demonstrator and remain still.,54,12,issue,3.0,3.0,0.2,issue,2.6,2.5,0.1,confirmed
+imitate_sorting_sequence,3,3,13,416,448,Wait for the demonstrator to return.,55,13,issue,3.8,3.7,0.2,issue,123.0,121.3,0.6,active
+imitate_sorting_sequence,3,3,14,448,480,Pick the yellow car for the first placement; clear the right gripper.,56,14,issue,3.6,3.5,0.2,issue,192.1,188.9,1.2,confirmed
+imitate_sorting_sequence,3,3,15,480,512,Restore the displaced green object before picking the yellow car.,57,15,issue,5.8,5.6,0.2,issue,175.6,175.1,1.3,miss
+imitate_sorting_sequence,3,3,16,512,544,Reacquire the green object and restore it to the right-side tabletop.,58,16,issue,20.1,18.8,0.2,issue,61.5,59.1,1.1,active
+imitate_sorting_sequence,3,3,17,544,576,Continue restoring the green object.,59,17,issue,69.7,69.4,0.7,keep,277.7,277.4,1.4,active
+imitate_sorting_sequence,3,3,18,576,608,Clear the right gripper to inspect the restored green object.,60,18,issue,5.8,5.6,0.2,issue,264.8,262.2,1.8,active
+imitate_sorting_sequence,3,3,19,608,640,Pick the yellow car and place it in the policy basket.,61,19,issue,6.7,6.6,0.2,issue,91.4,91.2,1.1,confirmed
+imitate_sorting_sequence,3,3,20,640,672,Restore the displaced black object before approaching the car.,62,20,issue,4.6,4.1,0.2,issue,106.8,96.3,16.2,miss
+imitate_sorting_sequence,3,3,21,672,704,Continue restoring the black object.,63,21,issue,72.8,71.2,0.4,keep,234.9,230.8,10.6,unknown
+imitate_sorting_sequence,3,3,22,704,736,Reacquire the black object from above and restore it.,64,22,issue,200.0,199.7,1.1,issue,238.4,238.2,1.1,miss
+imitate_sorting_sequence,3,3,23,736,768,Use the left gripper at the black object to restore it.,65,23,issue,294.3,293.2,1.4,issue,4.5,4.1,0.2,miss
+imitate_sorting_sequence,3,3,24,768,800,Return the held black object to its original tabletop position.,66,24,issue,329.2,328.9,1.9,issue,4.7,4.3,0.2,active
+imitate_sorting_sequence,3,3,25,800,832,Finish releasing the black object and clear the gripper.,67,25,keep,322.2,320.9,1.6,issue,3.2,2.9,0.2,active
+imitate_sorting_sequence,3,3,26,832,850,Reanchor the held black object toward the center tabletop.,68,26,issue,81.6,81.4,0.9,issue,3.1,2.6,0.2,miss
+make_kong,3,3,0,0,32,Wait for the opponent to discard and withdraw.,42,0,issue,2.8,2.6,0.2,issue,3.7,3.5,0.2,
+make_kong,3,3,1,32,64,Wait for the opponent to discard and return its arm.,43,1,issue,4.6,4.5,0.2,issue,204.2,202.3,0.9,
+make_kong,3,3,2,64,96,Push down the leftmost tile matching the discard.,44,2,issue,4.6,4.3,0.2,issue,58.1,57.3,11.7,
+make_kong,3,3,3,96,128,Continue pushing the leftmost matching tile down.,45,3,issue,2.9,2.7,0.2,keep,33.3,33.3,8.4,
+make_kong,3,3,4,128,160,Move the right gripper clear to reveal the tile.,46,4,issue,3.6,3.4,0.1,issue,84.2,83.8,1.2,
+make_kong,3,3,5,160,192,Continue moving the right gripper clear of the row.,47,5,issue,4.0,3.7,0.1,keep,45.8,45.5,0.6,
+make_kong,3,3,6,192,224,Set the first matching tile face-up just behind its position in the row.,48,6,issue,3.8,3.6,0.2,issue,52.7,52.6,0.8,
+make_kong,3,3,7,224,256,Continue setting the visible matching tile face-up.,49,7,issue,3.6,3.3,0.2,keep,49.2,49.1,6.0,
+make_kong,3,3,8,256,288,Correct the stalled placement of the matching tile.,50,8,issue,2.9,2.6,0.2,issue,62.2,62.0,0.7,
+make_kong,3,3,9,288,320,Push the remaining leftmost upright matching tile down.,51,9,issue,2.9,2.7,0.1,issue,44.6,44.6,0.5,
+make_kong,3,3,10,320,352,Continue pushing the leftmost upright matching tile down.,52,10,issue,2.7,2.6,0.2,keep,57.7,57.6,0.6,
+make_kong,3,3,11,352,384,Reposition and push the leftmost upright matching tile from its near side.,53,11,issue,3.7,3.5,0.1,issue,65.7,65.4,0.7,
+make_kong,3,3,12,384,416,Continue repositioning for the leftmost upright matching tile.,54,12,issue,2.3,2.1,0.2,keep,85.4,84.9,6.0,
+make_kong,3,3,13,416,448,Push down the rightmost matching tile.,55,13,issue,2.6,2.5,0.2,issue,70.2,70.0,0.7,
+make_kong,3,3,14,448,480,Draw the end tile from the wall with the left gripper and lift it toward the center for handoff.,56,14,issue,2.7,2.6,0.2,issue,63.8,63.6,0.6,
+make_kong,3,3,15,480,512,Continue clearing the right gripper and drawing the replacement with the left.,57,15,keep,167.4,166.9,0.8,keep,187.3,187.2,0.9,
+make_kong,3,3,16,512,544,Continue approaching the wall-end tile with the left gripper.,58,16,keep,95.6,92.1,1.3,issue,3.5,3.3,0.2,
+make_kong,3,3,17,544,576,Carry the drawn tile toward the center for a direct handoff.,59,17,issue,339.2,339.1,1.6,issue,118.0,115.9,0.5,
+make_kong,3,3,18,576,600,Hand the replacement directly to the right gripper and stand it at the row's right end.,60,18,issue,6.5,6.3,0.2,issue,192.2,192.0,1.2,
+make_kong,3,3,0,0,32,Wait for the opponent to discard and withdraw.,42,0,issue,2.8,2.6,0.2,issue,3.7,3.5,0.2,initial
+make_kong,3,3,1,32,64,Wait for the opponent to finish discarding and withdraw.,43,1,issue,4.4,4.3,0.2,issue,205.0,203.1,0.9,active
+make_kong,3,3,2,64,96,Clear the right gripper from the row to inspect the discard's matching tiles.,44,2,issue,4.4,4.1,0.1,issue,59.1,57.1,13.4,confirmed
+make_kong,3,3,3,96,128,Move the right gripper clear and inspect the row.,45,3,issue,3.7,3.5,0.2,issue,41.3,41.3,1.0,miss
+make_kong,3,3,4,128,160,Clear the right gripper to inspect the exposed tile and its neighbors.,46,4,issue,3.6,3.4,0.2,issue,76.9,76.5,1.1,miss
+make_kong,3,3,5,160,192,Clear the right gripper sideways to inspect the tilted tile.,47,5,issue,2.8,2.7,0.1,issue,71.1,70.9,3.5,active
+make_kong,3,3,6,192,224,Set the tilted second matching tile face-up while protecting its neighbors.,48,6,issue,3.6,3.3,0.2,issue,49.6,49.4,0.5,active
+make_kong,3,3,7,224,256,Push the tilted middle matching tile down from its near side.,49,7,issue,2.8,2.6,0.2,issue,50.5,50.6,0.9,miss
+make_kong,3,3,8,256,288,Reapproach the middle matching tile at its exposed upper edge.,50,8,issue,3.7,3.4,0.2,issue,50.3,50.2,0.6,miss
+make_kong,3,3,9,288,320,Approach the tilted middle tile from the open right side and press its upper edge.,51,9,issue,2.8,2.6,0.2,issue,20.8,20.5,0.3,miss
+make_kong,3,3,10,320,352,Lift the right gripper clear of the tilted tile before another approach.,52,10,issue,2.6,2.6,0.2,issue,56.1,55.8,0.7,miss
+make_kong,3,3,11,352,384,Press the exposed near edge of the tilted middle tile toward the table.,53,11,issue,3.4,3.1,0.2,issue,61.2,61.2,0.6,miss
+make_kong,3,3,12,384,416,Reacquire the tilted middle tile from overhead and lower it face-up.,54,12,issue,3.0,2.7,0.2,issue,56.1,55.9,0.6,miss
+make_kong,3,3,13,416,448,Approach the middle tile from its far side and press its exposed edge.,55,13,issue,3.4,2.9,0.2,issue,54.8,54.7,0.6,miss
+make_kong,3,3,14,448,480,Reanchor the right gripper and press the middle tile's visible top edge.,56,14,issue,3.1,3.0,0.1,issue,54.9,54.8,0.6,miss
+make_kong,3,3,15,480,512,Move the right gripper well clear to inspect the tile and its neighbors.,57,15,issue,2.5,2.3,0.2,issue,152.7,152.5,0.8,miss
+make_kong,3,3,16,512,544,Press the tilted middle matching tile from its exposed right edge.,58,16,issue,3.0,2.9,0.2,issue,142.3,142.5,1.1,confirmed
+make_kong,3,3,17,544,576,Reposition the right gripper below the middle tile and press its upper edge.,59,17,issue,3.3,3.3,0.2,issue,36.4,36.0,4.2,miss
+make_kong,3,3,18,576,600,Clear the right gripper from the tilted tile to reanchor the contact.,60,18,issue,3.2,3.0,0.2,issue,85.4,85.2,0.7,miss
+organize_table,3,3,0,0,32,Place the alarm clock upright on the cabinet.,42,0,issue,136.3,135.5,0.8,issue,3.5,3.4,0.2,
+organize_table,3,3,1,32,64,Continue approaching and placing the alarm clock on the cabinet.,43,1,keep,216.6,215.7,2.1,issue,2.3,2.2,0.2,
+organize_table,3,3,2,64,96,Finish placing the clock upright on the cabinet and withdraw.,44,2,keep,146.1,144.5,1.6,issue,3.6,3.3,0.2,
+organize_table,3,3,3,96,128,Place the figurine upright at the center of the gray stand.,45,3,issue,174.7,174.6,1.0,issue,3.0,2.8,0.2,
+organize_table,3,3,4,128,160,Continue placing the figurine on the gray stand.,46,4,keep,80.1,79.7,0.5,issue,3.7,3.7,0.2,
+organize_table,3,3,5,160,192,Continue lifting and placing the figurine on the stand.,47,5,keep,278.5,277.5,1.8,issue,3.7,3.5,0.2,
+organize_table,3,3,6,192,224,Continue lowering the figurine onto the gray stand.,48,6,keep,132.4,132.3,1.4,issue,3.5,3.2,0.2,
+organize_table,3,3,7,224,256,Place the mouse on the mouse pad while clearing the left gripper.,49,7,issue,295.8,295.8,1.5,issue,288.4,288.0,1.4,
+organize_table,3,3,8,256,288,Continue placing the mouse on the pad.,50,8,issue,4.9,4.8,0.2,keep,103.2,101.9,1.3,
+organize_table,3,3,9,288,320,Continue carrying the mouse to the pad.,51,9,issue,4.0,4.0,0.2,keep,275.4,274.8,1.8,
+organize_table,3,3,10,320,352,Finish releasing the mouse on the pad and withdraw.,52,10,issue,3.5,3.5,0.2,keep,257.8,257.4,1.8,
+organize_table,3,3,11,352,384,Push the keyboard forward and right into its marked frame with both grippers.,53,11,issue,198.1,197.6,0.9,issue,241.3,240.5,0.9,
+organize_table,3,3,12,384,416,Continue bringing both grippers to the keyboard's near edge for the push.,54,12,keep,44.6,44.3,0.6,keep,81.4,81.1,0.5,
+organize_table,3,3,13,416,448,Continue the coordinated push toward the keyboard frame.,55,13,keep,73.3,73.4,0.7,keep,27.3,27.1,0.3,
+organize_table,3,3,14,448,480,Continue pushing the keyboard toward the marked frame.,56,14,keep,47.2,47.5,0.4,keep,38.6,38.5,0.3,
+organize_table,3,3,15,480,512,Continue pushing the keyboard into the frame.,57,15,keep,45.0,44.7,0.6,keep,59.2,58.8,0.4,
+organize_table,3,3,16,512,544,Continue the coordinated push to center the keyboard over its frame.,58,16,keep,167.8,166.0,0.8,keep,133.9,131.7,0.9,
+organize_table,3,3,17,544,576,Withdraw both open grippers to their initial poses and inspect the placements.,59,17,issue,118.4,118.4,0.6,issue,115.2,114.9,0.6,
+organize_table,3,3,18,576,608,Placements and arm reset are complete.,60,18,issue,4.9,4.8,0.2,issue,161.0,160.8,0.7,
+organize_table,3,3,19,608,640,Open the right gripper and return it to its initial pose.,61,19,issue,3.6,3.3,0.2,issue,110.8,110.1,0.6,
+organize_table,3,3,20,640,672,Move the right gripper clear and return it open to its initial pose.,62,20,issue,2.9,2.7,0.2,issue,49.7,49.6,0.4,
+organize_table,3,3,21,672,704,Clear the right gripper from the keyboard and return it open to its initial pose.,63,21,issue,3.6,3.6,0.2,issue,190.7,190.5,0.9,
+organize_table,3,3,22,704,736,Placements and arm reset are complete.,64,22,issue,3.0,2.8,0.2,issue,4.9,4.7,0.2,
+organize_table,3,3,23,736,768,Placements and arm reset are complete.,65,23,issue,3.0,2.9,0.2,issue,4.4,4.0,0.2,
+organize_table,3,3,24,768,800,Placements and arm reset are complete.,66,24,issue,2.7,2.4,0.2,issue,3.6,3.3,0.2,
+organize_table,3,3,25,800,832,Placements and arm reset are complete.,67,25,issue,3.7,3.6,0.2,issue,189.4,189.4,0.9,
+organize_table,3,3,26,832,864,Open the right gripper and return it to its initial pose.,68,26,issue,2.8,2.8,0.2,issue,188.6,188.4,0.9,
+organize_table,3,3,27,864,896,Placements and arm reset are complete.,69,27,issue,2.6,2.5,0.2,issue,3.9,3.6,0.2,
+organize_table,3,3,28,896,928,Placements and arm reset are complete.,70,28,issue,2.8,2.6,0.2,issue,3.8,3.6,0.2,
+organize_table,3,3,29,928,960,Placements and arm reset are complete.,71,29,issue,3.4,3.4,0.2,issue,3.7,3.5,0.2,
+organize_table,3,3,30,960,992,Placements and arm reset are complete.,72,30,issue,4.5,4.2,0.2,issue,3.1,2.9,0.2,
+organize_table,3,3,31,992,1000,Placements and arm reset are complete.,73,31,issue,2.8,2.8,0.2,issue,38.1,28.7,0.6,
+organize_table,3,3,0,0,32,Place the alarm clock upright on the cabinet.,42,0,issue,149.7,149.2,0.8,issue,3.4,3.2,0.2,initial
+organize_table,3,3,1,32,64,Continue approaching the alarm clock for placement on the cabinet.,43,1,keep,221.5,220.9,2.1,issue,3.2,2.7,0.2,active
+organize_table,3,3,2,64,96,Continue placing the clock on the cabinet.,44,2,keep,143.3,143.1,1.2,issue,5.0,4.6,0.2,active
+organize_table,3,3,3,96,128,Place the figurine upright on the gray stand.,45,3,issue,184.6,184.2,1.1,issue,3.5,3.1,0.2,confirmed
+organize_table,3,3,4,128,160,Continue approaching the figurine.,46,4,keep,92.2,92.0,0.5,issue,3.1,2.8,0.2,active
+organize_table,3,3,5,160,192,Continue the figurine pickup.,47,5,keep,304.1,303.7,1.7,issue,3.5,3.3,0.2,active
+organize_table,3,3,6,192,224,Continue placing the figurine on the stand.,48,6,keep,106.9,106.9,0.6,issue,2.8,2.5,0.2,active
+organize_table,3,3,7,224,256,Finish lowering and releasing the figurine.,49,7,keep,72.3,71.9,3.6,issue,3.4,3.1,0.2,active
+organize_table,3,3,8,256,288,Set down the tilted figurine near its stand for an upright regrasp.,50,8,issue,202.3,200.2,1.2,issue,94.3,93.6,0.5,miss
+organize_table,3,3,9,288,320,Regrasp the fallen figurine by its torso and place it upright on the stand.,51,9,issue,194.6,193.9,1.1,issue,97.1,96.9,0.5,confirmed
+organize_table,3,3,10,320,352,Continue the torso regrasp of the fallen figurine.,52,10,keep,72.1,72.0,0.7,issue,4.2,4.0,0.2,active
+organize_table,3,3,11,352,384,Reposition the gripper over the figurine's upper torso.,53,11,issue,105.5,105.4,1.1,issue,6.4,6.1,0.2,miss
+organize_table,3,3,12,384,416,Clear the left gripper and place the mouse on its pad.,54,12,issue,67.3,66.8,0.9,issue,3.3,3.2,0.2,miss
+organize_table,3,3,13,416,448,Re-anchor the right arm and approach the mouse; clear the left gripper.,55,13,issue,325.1,325.1,1.6,issue,271.4,270.5,1.2,miss
+organize_table,3,3,14,448,480,Pick up the mouse and place it facing the screen on its pad.,56,14,issue,6.3,6.3,0.2,issue,109.0,107.6,0.7,confirmed
+organize_table,3,3,15,480,512,Continue the mouse pickup and placement.,57,15,issue,3.4,3.4,0.2,keep,298.0,297.7,1.9,active
+organize_table,3,3,16,512,544,Finish placing the mouse on its pad.,58,16,issue,3.7,3.4,0.2,keep,235.0,234.2,2.0,active
+organize_table,3,3,17,544,576,Push the keyboard toward its marked frame.,59,17,issue,4.1,3.9,0.2,issue,261.3,261.1,1.1,confirmed
+organize_table,3,3,18,576,608,Re-anchor the left arm toward the keyboard's near edge.,60,18,issue,129.3,127.8,0.7,issue,58.1,58.1,0.4,miss
+organize_table,3,3,19,608,640,Push the keyboard forward with both arms.,61,19,issue,89.5,88.4,1.2,issue,23.3,22.9,0.3,active
+organize_table,3,3,20,640,672,Continue the parallel keyboard push.,62,20,keep,70.4,69.9,0.4,keep,61.6,61.3,0.6,active
+organize_table,3,3,21,672,704,Straighten the keyboard while pushing it toward the frame.,63,21,issue,60.8,60.7,0.5,issue,53.9,53.6,0.9,active
+organize_table,3,3,22,704,736,Clear the keyboard and recover the displaced figurine.,64,22,issue,29.8,30.2,0.9,issue,76.3,77.2,1.4,miss
+organize_table,3,3,23,736,768,Move both grippers away from the keyboard before recovering the figurine.,65,23,issue,14.5,14.4,0.2,issue,90.6,90.5,0.8,miss
+organize_table,3,3,24,768,800,Approach the displaced figurine with the right arm.,66,24,issue,33.5,32.0,0.4,issue,48.9,48.9,0.6,miss
+organize_table,3,3,25,800,832,Re-anchor the right arm to recover the displaced figurine.,67,25,issue,253.6,253.5,1.1,issue,70.3,70.3,0.7,miss
+organize_table,3,3,26,832,864,Approach the figurine with the cleared left arm.,68,26,issue,2.5,2.4,0.2,issue,69.2,69.1,1.1,miss
+organize_table,3,3,27,864,896,Re-anchor a short left-arm approach to the figurine.,69,27,issue,245.5,244.9,1.2,issue,7.0,6.9,2.0,miss
+organize_table,3,3,28,896,928,Clear the keyboard and approach the figurine from the left.,70,28,issue,47.0,46.9,0.4,issue,28.6,27.9,0.8,miss
+organize_table,3,3,29,928,960,Withdraw both grippers to clear access to the figurine.,71,29,issue,36.0,35.7,0.6,issue,208.5,208.4,0.9,miss
+organize_table,3,3,30,960,992,Recover the figurine with the cleared right arm.,72,30,issue,178.3,176.5,0.7,issue,6.8,6.7,0.2,active
+organize_table,3,3,31,992,1000,Approach the fallen figurine with the left arm.,73,31,issue,69.5,55.1,1.0,issue,4.2,3.7,0.2,miss
+pack_objects_into_box,3,3,0,0,32,Move the hammer away from the table center to clear space for the box.,42,0,issue,311.8,311.3,1.4,issue,5.8,5.5,0.2,
+pack_objects_into_box,3,3,1,32,64,Continue approaching and moving the hammer away from the center.,43,1,keep,112.9,112.6,0.7,issue,3.6,3.4,0.2,
+pack_objects_into_box,3,3,2,64,96,Lift and move the hammer away from the table center.,44,2,keep,232.0,232.2,1.4,issue,3.7,3.6,0.2,
+pack_objects_into_box,3,3,3,96,128,Move the upright box to the cleared center and align its long edges left to right.,45,3,issue,263.7,263.4,1.3,issue,4.5,4.0,0.2,
+pack_objects_into_box,3,3,4,128,160,Retry moving the box toward the center while clearing the left gripper.,46,4,issue,205.3,205.1,1.1,issue,3.8,3.7,0.1,
+pack_objects_into_box,3,3,5,160,192,Use the left gripper to reposition the box after the right arm failed to approach.,47,5,issue,202.5,202.3,1.1,issue,3.3,3.1,0.2,
+pack_objects_into_box,3,3,6,192,224,Continue repositioning the box toward the center.,48,6,keep,176.3,176.2,0.9,issue,4.7,4.3,0.2,
+pack_objects_into_box,3,3,7,224,256,Retry grasping the box's left wall and pull it toward the center.,49,7,issue,144.8,144.5,1.1,issue,4.1,3.7,0.2,
+pack_objects_into_box,3,3,8,256,288,Continue the approach to the box's left wall.,50,8,keep,93.2,93.2,0.7,issue,3.2,2.9,0.2,
+pack_objects_into_box,3,3,9,288,320,Correct the missed box grasp by approaching its front wall.,51,9,issue,131.3,131.0,1.0,issue,3.4,3.0,0.2,
+pack_objects_into_box,3,3,10,320,352,Continue approaching the box's front wall.,52,10,keep,76.3,76.1,0.8,issue,3.1,2.9,0.2,
+pack_objects_into_box,3,3,11,352,384,Approach the box from its right side to push it toward the center.,53,11,issue,162.2,166.7,8.6,issue,4.3,4.0,0.2,
+pack_objects_into_box,3,3,12,384,416,Continue moving around the box to push it toward the center.,54,12,keep,109.3,109.2,0.6,issue,3.3,3.2,0.2,
+pack_objects_into_box,3,3,13,416,448,Correct the box's rightward shift by pushing its right side toward the center.,55,13,issue,264.9,264.8,1.2,issue,169.1,168.8,0.8,
+pack_objects_into_box,3,3,14,448,480,Continue the right-side push and clear the left gripper from the shoe.,56,14,issue,8.5,8.5,0.2,keep,154.7,154.0,0.8,
+pack_objects_into_box,3,3,15,480,512,Continue shifting the box toward the center and release it upright.,57,15,keep,2.5,2.4,0.2,keep,75.0,75.1,0.4,
+pack_objects_into_box,3,3,16,512,544,Pack the shoe lengthwise in the box with its toe pointing left.,58,16,issue,85.3,84.9,0.5,issue,120.5,119.8,1.1,
+pack_objects_into_box,3,3,17,544,576,Continue grasping and packing the shoe.,59,17,keep,100.4,97.3,1.2,issue,7.8,7.6,0.2,
+pack_objects_into_box,3,3,18,576,608,Carry the lifted shoe into the box and release it lengthwise.,60,18,keep,369.1,368.2,4.1,keep,3.1,2.9,0.2,
+pack_objects_into_box,3,3,19,608,640,Lower and release the shoe inside the box.,61,19,keep,145.4,145.3,0.9,keep,3.8,3.7,0.2,
+pack_objects_into_box,3,3,20,640,672,Finish releasing the shoe and withdraw the left gripper.,62,20,keep,333.8,332.8,1.8,keep,96.4,95.9,0.6,
+pack_objects_into_box,3,3,21,672,704,Pack the toy car beside the shoe with its front facing left.,63,21,issue,169.0,168.7,0.7,issue,159.3,149.6,5.7,
+pack_objects_into_box,3,3,22,704,736,Continue grasping and packing the toy car.,64,22,issue,3.0,2.8,0.2,keep,169.2,166.3,1.0,
+pack_objects_into_box,3,3,23,736,768,Retry the car grasp at its new position.,65,23,issue,3.0,2.9,0.2,issue,168.1,162.6,1.1,
+pack_objects_into_box,3,3,24,768,800,Continue the car pickup and transport into the box.,66,24,issue,2.8,2.6,0.2,keep,326.5,324.6,3.4,
+pack_objects_into_box,3,3,25,800,832,Carry the lifted car into the box and place it beside the shoe.,67,25,issue,2.4,2.1,0.2,keep,230.3,228.8,1.4,
+pack_objects_into_box,3,3,26,832,864,Finish lowering and releasing the car in the box.,68,26,issue,20.8,20.2,0.2,keep,232.0,231.5,1.7,
+pack_objects_into_box,3,3,27,864,896,"Correct the tilted car so it rests flat inside the box, facing left.",69,27,issue,18.1,18.0,0.2,issue,275.5,275.2,1.5,
+pack_objects_into_box,3,3,28,896,928,Continue correcting the tilted car inside the box.,70,28,issue,123.8,123.2,0.6,keep,322.0,321.8,2.1,
+pack_objects_into_box,3,3,29,928,960,Retry grasping the tilted car for a stable placement.,71,29,issue,186.7,186.7,1.0,issue,127.2,127.0,0.6,
+pack_objects_into_box,3,3,30,960,992,Continue correcting the car while clearing the left gripper from the toothbrush.,72,30,issue,473.8,473.1,2.6,keep,4.5,4.3,0.2,
+pack_objects_into_box,3,3,31,992,1024,Place the toothbrush in the box with its brush head toward the left.,73,31,issue,141.9,141.6,1.5,issue,3.1,2.8,0.2,
+pack_objects_into_box,3,3,32,1024,1056,Reorient the toothbrush in the box with its brush head to the left.,74,32,issue,274.0,273.9,1.2,issue,3.3,3.2,0.2,
+pack_objects_into_box,3,3,33,1056,1088,Retry grasping the toothbrush to turn its brush head left.,75,33,issue,2.8,2.6,0.2,issue,4.1,3.7,0.2,
+pack_objects_into_box,3,3,34,1088,1120,Approach the toothbrush from the right to correct its orientation.,76,34,issue,3.1,2.8,0.2,issue,3.7,3.5,0.2,
+pack_objects_into_box,3,3,35,1120,1152,Move the right gripper toward the toothbrush for a fresh correction.,77,35,issue,3.0,2.7,0.2,issue,2.7,2.6,0.1,
+pack_objects_into_box,3,3,36,1152,1184,Retry the toothbrush correction with a direct left-arm approach.,78,36,issue,2.6,2.3,0.2,issue,3.2,3.2,0.2,
+pack_objects_into_box,3,3,37,1184,1216,Correct the tilted toy car inside the box.,79,37,issue,2.2,2.0,0.2,issue,3.4,3.3,0.2,
+pack_objects_into_box,3,3,38,1216,1248,Approach the tilted car from the left for correction.,80,38,issue,3.3,3.1,0.2,issue,2.4,2.1,0.2,
+pack_objects_into_box,3,3,39,1248,1280,Reach for the partly obscured hammer beside the box.,81,39,issue,2.8,2.6,0.2,issue,2.6,2.2,0.2,
+pack_objects_into_box,3,3,40,1280,1300,Retry approaching the visible hammer head.,82,40,issue,95.6,88.9,0.8,issue,2.5,2.3,0.2,
+pack_objects_into_box,3,3,0,0,32,Move the hammer away from the center to clear space for the box.,42,0,issue,308.9,308.4,1.3,issue,4.6,4.1,0.2,initial
+pack_objects_into_box,3,3,1,32,64,Continue approaching the hammer to clear the center.,43,1,keep,109.1,109.0,0.7,issue,3.8,3.5,0.2,active
+pack_objects_into_box,3,3,2,64,96,Continue the hammer clearing motion.,44,2,keep,251.7,251.8,1.2,issue,2.8,2.6,0.2,active
+pack_objects_into_box,3,3,3,96,128,Finish staging the hammer away from the center.,45,3,keep,54.8,54.2,0.8,issue,4.7,4.4,0.2,active
+pack_objects_into_box,3,3,4,128,160,Move and align the upright box at the table center.,46,4,issue,153.4,153.0,1.0,issue,3.2,3.2,0.2,confirmed
+pack_objects_into_box,3,3,5,160,192,Re-anchor the right arm and approach the box side.,47,5,issue,150.0,149.8,0.9,issue,4.3,3.9,0.2,miss
+pack_objects_into_box,3,3,6,192,224,Use the left fingers at the box side to center the box.,48,6,issue,185.1,184.9,1.1,issue,4.0,3.6,0.2,miss
+pack_objects_into_box,3,3,7,224,256,Pack the shoe lengthwise with its toe pointing left.,49,7,issue,156.0,155.0,1.0,issue,3.6,3.4,0.2,confirmed
+pack_objects_into_box,3,3,8,256,288,Continue the shoe pickup and placement.,50,8,keep,203.5,199.4,1.1,issue,2.5,2.5,0.2,active
+pack_objects_into_box,3,3,9,288,320,Continue the shoe pickup and placement.,51,9,keep,416.0,415.7,2.1,issue,2.8,2.8,0.2,active
+pack_objects_into_box,3,3,10,320,352,Lower and release the shoe in the box.,52,10,keep,144.0,143.9,1.0,issue,2.1,2.0,0.2,active
+pack_objects_into_box,3,3,11,352,384,"Pack the toy car beside the shoe, front facing left.",53,11,issue,343.2,343.0,1.9,issue,149.5,148.8,0.8,confirmed
+pack_objects_into_box,3,3,12,384,416,Continue the toy car pickup and placement.,54,12,issue,14.3,14.3,0.2,keep,82.0,64.2,14.8,active
+pack_objects_into_box,3,3,13,416,448,Continue lifting the toy car.,55,13,issue,4.4,4.2,0.2,keep,377.4,375.7,4.3,active
+pack_objects_into_box,3,3,14,448,480,Reacquire the car after it remained on the table.,56,14,issue,4.4,4.3,0.2,issue,270.8,269.9,1.7,miss
+pack_objects_into_box,3,3,15,480,512,Clear the right fingers from the shoe and inspect its position.,57,15,issue,4.5,4.5,0.2,issue,312.6,311.8,1.9,miss
+pack_objects_into_box,3,3,16,512,544,Reapproach the car from above and pack it beside the shoe.,58,16,issue,3.4,3.2,0.2,issue,295.5,277.1,3.8,confirmed
+pack_objects_into_box,3,3,17,544,576,Continue the car pickup and placement.,59,17,issue,4.6,4.4,0.2,keep,278.9,276.3,11.9,active
+pack_objects_into_box,3,3,18,576,608,Pack the hammer head-left while deferring the car.,60,18,issue,3.6,3.4,0.2,issue,296.1,295.9,1.8,miss
+pack_objects_into_box,3,3,19,608,640,Clear the right fingers from the shoe before approaching the hammer.,61,19,issue,180.5,179.6,0.9,issue,292.8,291.9,1.8,miss
+pack_objects_into_box,3,3,20,640,672,Re-anchor the left approach to the hammer and clear the right gripper.,62,20,issue,102.2,96.7,2.9,issue,63.3,63.1,0.4,confirmed
+pack_objects_into_box,3,3,21,672,704,Set the inadvertently grasped toothbrush on clear tabletop.,63,21,issue,175.9,174.1,1.1,issue,5.8,5.4,0.2,miss
+pack_objects_into_box,3,3,22,704,736,Continue staging the toothbrush on clear tabletop.,64,22,keep,302.4,301.3,2.9,issue,4.2,4.1,0.2,active
+pack_objects_into_box,3,3,23,736,768,Move the held toothbrush away from the shoe and stage it.,65,23,issue,213.0,210.9,1.6,issue,71.1,70.5,0.4,miss
+pack_objects_into_box,3,3,24,768,800,Reacquire the toothbrush and move it to clear tabletop.,66,24,issue,251.8,251.7,1.1,issue,168.4,167.7,1.0,miss
+pack_objects_into_box,3,3,25,800,832,Clear the right fingers from the car and inspect both objects.,67,25,issue,3.1,2.8,0.2,issue,354.1,352.8,2.0,miss
+pack_objects_into_box,3,3,26,832,864,Place the held car in the box while protecting its contents.,68,26,issue,3.1,3.0,0.2,issue,270.4,270.2,1.5,active
+pack_objects_into_box,3,3,27,864,896,Continue lowering the car into the box.,69,27,issue,179.2,178.0,0.9,keep,313.6,312.9,2.0,active
+pack_objects_into_box,3,3,28,896,928,Correct the car's diagonal position in the box.,70,28,issue,103.2,98.6,2.4,issue,68.6,68.5,0.4,confirmed
+pack_objects_into_box,3,3,29,928,960,Stage the inadvertently grasped hammer away from the box.,71,29,issue,107.5,107.3,0.8,issue,3.4,3.2,0.2,miss
+pack_objects_into_box,3,3,30,960,992,Continue staging the hammer clear of the box.,72,30,keep,377.1,375.4,1.9,issue,4.8,4.6,0.2,active
+pack_objects_into_box,3,3,31,992,1024,Redirect the held hammer away from the packed objects.,73,31,issue,180.7,180.4,1.5,issue,3.4,3.1,0.2,miss
+pack_objects_into_box,3,3,32,1024,1056,Clear the left gripper to inspect the hammer and box contents.,74,32,issue,352.7,352.7,2.0,issue,2.4,2.3,0.1,miss
+pack_objects_into_box,3,3,33,1056,1088,Stage the toothbrush on clear tabletop.,75,33,issue,5.1,4.9,0.2,issue,2.6,2.4,0.2,confirmed
+pack_objects_into_box,3,3,34,1088,1120,Reapproach the toothbrush with the right arm.,76,34,issue,4.8,4.7,0.2,issue,296.9,295.9,1.4,miss
+pack_objects_into_box,3,3,35,1120,1152,Recover the toothbrush to clear tabletop.,77,35,issue,4.7,4.6,0.2,issue,293.1,293.0,1.5,active
+pack_objects_into_box,3,3,36,1152,1184,Reapproach the toothbrush from its exposed left end.,78,36,issue,3.6,3.5,0.2,issue,5.2,5.0,0.2,miss
+pack_objects_into_box,3,3,37,1184,1216,Reanchor the right arm to the toothbrush.,79,37,issue,3.2,3.0,0.2,issue,226.6,225.9,1.1,miss
+pack_objects_into_box,3,3,38,1216,1248,Continue recovering the toothbrush to the tabletop.,80,38,issue,3.6,3.3,0.2,keep,225.1,224.8,1.1,active
+pack_objects_into_box,3,3,39,1248,1280,Reanchor the right approach above the toothbrush.,81,39,issue,2.8,2.7,0.2,issue,4.4,4.2,0.2,miss
+pack_objects_into_box,3,3,40,1280,1300,Reanchor the right grasp toward the toothbrush's left section.,82,40,issue,4.3,4.3,0.2,issue,185.8,177.8,1.2,miss
+put_bottles_into_dustbin,3,3,0,0,32,Pick up the yellow bottle and place it fully inside the dustbin.,42,0,issue,227.1,227.0,1.2,issue,2.7,2.6,0.2,
+put_bottles_into_dustbin,3,3,1,32,64,Correct the approach and place the pink bottle in the dustbin.,43,1,issue,334.5,334.4,1.6,issue,3.7,3.4,0.2,
+put_bottles_into_dustbin,3,3,2,64,96,Regrasp the fallen pink bottle and place it inside the dustbin.,44,2,issue,298.4,298.1,1.6,issue,2.7,2.4,0.2,
+put_bottles_into_dustbin,3,3,3,96,128,Continue the pink bottle pickup and placement.,45,3,keep,355.4,355.2,1.7,issue,3.0,2.9,0.2,
+put_bottles_into_dustbin,3,3,4,128,160,Pick up the yellow bottle and place it inside the dustbin.,46,4,issue,397.7,397.4,2.0,issue,3.0,2.9,0.2,
+put_bottles_into_dustbin,3,3,5,160,192,Continue the yellow bottle pickup and placement.,47,5,keep,115.3,112.9,2.0,issue,4.5,4.5,0.2,
+put_bottles_into_dustbin,3,3,6,192,224,Continue carrying the yellow bottle into the dustbin.,48,6,keep,348.4,348.3,2.3,issue,3.8,3.4,0.2,
+put_bottles_into_dustbin,3,3,7,224,256,Pick up the pink bottle and place it inside the dustbin.,49,7,issue,265.8,265.1,1.5,issue,3.2,3.0,0.2,
+put_bottles_into_dustbin,3,3,8,256,288,Continue the pink bottle pickup and placement.,50,8,keep,345.0,345.1,1.7,issue,3.9,3.8,0.2,
+put_bottles_into_dustbin,3,3,9,288,320,Retry the pink bottle with a lower-body grasp.,51,9,issue,360.9,360.7,1.8,issue,2.9,2.7,0.2,
+put_bottles_into_dustbin,3,3,10,320,352,Continue the pink bottle pickup and placement.,52,10,keep,349.3,349.3,1.6,issue,2.3,2.0,0.2,
+put_bottles_into_dustbin,3,3,11,352,384,Stage the peach bottle near the left arm for transfer to the dustbin.,53,11,issue,256.1,255.8,1.2,issue,246.8,246.2,1.4,
+put_bottles_into_dustbin,3,3,12,384,416,Continue picking up the peach bottle for staging.,54,12,issue,5.0,5.0,0.2,keep,178.8,178.0,1.8,
+put_bottles_into_dustbin,3,3,13,416,448,Continue staging the peach bottle for the left arm.,55,13,issue,314.1,313.5,1.6,keep,39.9,39.6,0.5,
+put_bottles_into_dustbin,3,3,14,448,480,Clear the left gripper while the right arm stages the peach bottle.,56,14,issue,58.3,58.4,1.4,keep,48.0,47.9,0.8,
+put_bottles_into_dustbin,3,3,15,480,512,Carry the transferred peach bottle into the dustbin while the right arm withdraws.,57,15,issue,480.9,481.0,2.0,issue,301.9,301.6,1.4,
+put_bottles_into_dustbin,3,3,16,512,544,Stage the blue bottle for transfer to the left arm.,58,16,issue,199.5,199.2,0.9,issue,174.2,174.2,1.2,
+put_bottles_into_dustbin,3,3,17,544,576,Continue staging the blue bottle for transfer.,59,17,issue,196.6,194.2,0.9,keep,355.7,355.7,1.5,
+put_bottles_into_dustbin,3,3,18,576,608,Continue staging the blue bottle while clearing the left gripper.,60,18,issue,168.7,168.2,1.4,keep,11.6,10.9,0.5,
+put_bottles_into_dustbin,3,3,19,608,640,Transfer the blue bottle to the left arm and withdraw the right arm.,61,19,issue,549.4,549.0,2.1,issue,313.2,312.8,1.5,
+put_bottles_into_dustbin,3,3,20,640,672,Pick up the remaining pink bottle and place it inside the dustbin.,62,20,issue,339.2,339.0,1.7,issue,9.8,9.6,0.2,
+put_bottles_into_dustbin,3,3,21,672,700,Continue the pink bottle pickup and placement.,63,21,keep,168.5,145.0,1.2,issue,5.2,5.0,0.2,
+put_bottles_into_dustbin,3,3,0,0,32,Pick up the pink bottle and place it through the dustbin opening.,42,0,issue,242.0,242.0,1.4,issue,3.0,2.8,0.2,initial
+put_bottles_into_dustbin,3,3,1,32,64,Continue lifting and placing the pink bottle into the dustbin.,43,1,keep,301.1,301.1,1.6,issue,24.7,23.2,0.2,active
+put_bottles_into_dustbin,3,3,2,64,96,Pick up the yellow bottle and place it into the dustbin.,44,2,issue,352.0,351.4,1.9,issue,22.3,22.2,0.2,confirmed
+put_bottles_into_dustbin,3,3,3,96,128,Continue the approach and pickup of the yellow bottle.,45,3,keep,329.4,327.0,2.0,issue,3.2,3.1,0.2,unknown
+put_bottles_into_dustbin,3,3,4,128,160,Continue placing the yellow bottle into the dustbin.,46,4,keep,174.8,174.2,1.5,issue,98.3,97.5,0.6,active
+put_bottles_into_dustbin,3,3,5,160,192,Pick up the peach bottle and place it in the dustbin; clear the right gripper.,47,5,issue,30.6,30.4,0.3,issue,327.2,326.7,2.1,confirmed
+put_bottles_into_dustbin,3,3,6,192,224,Stage the blue bottle for a left-arm pickup.,48,6,issue,284.8,283.9,1.4,issue,72.8,72.8,0.5,miss
+put_bottles_into_dustbin,3,3,7,224,256,Continue staging the blue bottle and clear the left gripper.,49,7,issue,210.2,205.7,1.6,keep,71.0,68.7,0.7,active
+put_bottles_into_dustbin,3,3,8,256,288,Carry the transferred blue bottle into the dustbin.,50,8,issue,335.8,335.7,1.9,issue,284.1,284.0,1.5,active
+put_bottles_into_dustbin,3,3,9,288,320,Pick up the peach bottle and stage it for the left arm.,51,9,issue,120.9,120.7,0.6,issue,221.7,220.8,1.3,confirmed
+put_bottles_into_dustbin,3,3,10,320,352,Continue the peach bottle pickup.,52,10,issue,5.8,5.6,0.2,keep,219.9,218.4,1.7,unknown
+put_bottles_into_dustbin,3,3,11,352,384,Continue staging the peach bottle for the left arm.,53,11,issue,317.1,316.9,1.6,keep,7.7,7.3,0.3,active
+put_bottles_into_dustbin,3,3,12,384,416,Separate the grippers and check the peach bottle transfer.,54,12,issue,450.2,447.4,2.2,issue,181.1,178.6,1.1,unknown
+put_bottles_into_dustbin,3,3,13,416,433,Place the transferred peach bottle into the dustbin.,55,13,issue,92.5,92.4,0.9,issue,138.9,137.9,1.3,confirmed

@@ -1,0 +1,11 @@
+task,layout,prior,old_success,new_success,old,new,change,limit,old_steps,new_steps,instruction_match,max_state_diff,head_mae,worst_view_mae,repair_blocks,observed_guard_errors,reported_resolutions
+arrange_largest_number,3,30.0,False,False,15.0,5.0,-10.0,1050,1050,1050,True,0.0,1.5387,1.5387,24,2,1
+build_tower,3,100.0,True,True,100.0,100.0,0.0,1050,742,742,True,0.0,1.5566,1.5566,1,0,0
+classify_objects,3,40.0,False,False,0.0,15.0,15.0,1100,1100,1100,True,0.0,1.5187,1.5187,11,1,0
+classify_objects_by_language,3,0.0,False,False,0.0,10.0,10.0,1100,1100,1100,True,0.0,2.0484,2.0484,22,1,0
+fold_clothes,3,20.0,False,False,20.0,20.0,0.0,500,500,500,True,0.0,1.6384,1.6384,6,0,0
+imitate_sorting_sequence,3,5.0,False,False,0.0,0.0,0.0,1600,681,850,True,0.0,2.0533,2.0533,10,2,1
+make_kong,3,0.0,False,False,0.0,0.0,0.0,600,600,600,True,0.0,1.5486,1.5486,10,0,0
+organize_table,3,50.0,False,False,75.0,75.0,0.0,1000,1000,1000,True,0.0,2.0142,2.0142,17,1,0
+pack_objects_into_box,3,25.0,False,False,25.0,50.0,25.0,1300,1300,1300,True,0.0,1.5519,1.5519,24,1,0
+put_bottles_into_dustbin,3,100.0,False,True,40.0,100.0,60.0,700,700,433,True,0.0,1.5216,1.5261,3,1,1

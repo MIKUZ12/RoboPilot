@@ -1,0 +1,17 @@
+label,collector,platform_exit_code,source,executions
+jt4201-00,100,23,individual_commits_reverified,13
+jt4201-01,100,23,individual_commits_reverified,12
+jt4201-02,100,23,individual_commits_reverified,19
+jt4201-03,100,23,individual_commits_reverified,28
+jt4201-04,100,23,individual_commits_reverified,27
+jt4201-05,100,23,individual_commits_reverified,24
+jt4201-06,100,23,individual_commits_reverified,26
+jt4201-07,100,23,individual_commits_reverified,27
+jt4301-00,100,23,individual_commits_reverified,14
+jt4301-01,100,23,individual_commits_reverified,13
+jt4301-02,100,23,individual_commits_reverified,18
+jt4301-03,100,23,individual_commits_reverified,30
+jt4301-04,100,23,individual_commits_reverified,28
+jt4301-05,100,23,individual_commits_reverified,23
+jt4301-06,100,23,individual_commits_reverified,26
+jt4301-07,100,23,individual_commits_reverified,28

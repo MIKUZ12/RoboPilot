@@ -1,0 +1,11 @@
+task,historical,historical_retry,prior_success,round_1,round_2,round_3
+arrange_largest_number,15.0,100.0,False,30.0,30.0,40.0
+build_tower,100.0,,True,100.0,100.0,100.0
+classify_objects,0.0,15.0,False,15.0,40.0,40.0
+classify_objects_by_language,40.0,10.0,False,100.0,0.0,10.0
+fold_clothes,100.0,,True,100.0,20.0,20.0
+imitate_sorting_sequence,5.0,5.0,False,0.0,5.0,5.0
+make_kong,0.0,100.0,False,100.0,0.0,0.0
+organize_table,75.0,75.0,False,75.0,50.0,50.0
+pack_objects_into_box,25.0,25.0,False,10.0,25.0,25.0
+put_bottles_into_dustbin,40.0,40.0,False,40.0,100.0,100.0
