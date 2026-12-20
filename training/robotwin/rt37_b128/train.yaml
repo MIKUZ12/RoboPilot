@@ -1,0 +1,40 @@
+dataset: robotwin-v3.7
+preencoded: false
+foundation: ckpt/OpenWAM_alpha
+checkpointing: false
+model:
+  mode: joint
+  width: 256
+  heads: 8
+  split_sep_projections: true
+  lambda_sep: 1.0
+  lambda_video: 1.0
+  lambda_action: 1.0
+training:
+  epochs: 6
+  batch: 8
+  accumulate: 1
+  lr: 0.0001
+  injector_lr: 0.0005
+  sep_lr: 0.0002
+  save_every: 8590
+  workers: 2
+  seed: 350
+sampling:
+  core: 0.25
+  transition: 0.55
+  conflict: 0.1
+  no_guidance: 0.1
+  conflict_as_replay: true
+  interaction_phase_sampling:
+    enabled: true
+    mixture: 0.1
+    max_density_ratio: 3.0
+prefix_text: false
+color_jitter:
+  enabled: true
+  brightness: 0.2
+  contrast: 0.2
+  saturation: 0.2
+  hue: 0.0
+  probability: 1.0

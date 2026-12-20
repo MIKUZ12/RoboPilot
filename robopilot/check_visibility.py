@@ -18,7 +18,7 @@ def check():
 
     class Capture:
         mode = "joint"
-        lambda_video = lambda_action = lambda_gpm = 1.
+        lambda_video = lambda_action = lambda_sep = 1.
         condition = RoboPilot.condition
         native = SimpleNamespace(device='cpu', action_scheduler=scheduler, video_scheduler=scheduler,
                                  _compute_video_loss=mse, _compute_action_loss=mse)
@@ -35,10 +35,10 @@ def check():
     torch.manual_seed(350)
     second = RoboPilot.compute_loss(probe, inputs, dict(batch, future_gpm_valid=torch.zeros_like(batch['future_gpm_valid'])))
     assert all(torch.equal(a,b) for a,b in zip(before,probe.seen))
-    assert first['loss_gpm'] > 0 and second['loss_gpm'] == 0
+    assert first["loss_sep"] == first["loss_gpm"] > 0 and second['loss_gpm'] == 0
     for k in ('loss_action','loss_video'):
         assert torch.equal(first[k],second[k])
-    print("Visibility changed only GPM supervision. Identical world, action, timesteps and motion features.")
+    print("Visibility changed only SEP supervision. Identical world, action, timesteps and motion features.")
 
 
 if __name__ == "__main__":

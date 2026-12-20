@@ -80,6 +80,11 @@ def remaining(p,f):
 @lru_cache(maxsize=256)
 def mask_length(filename):
  with np.load(filename) as z:return len(z['offsets'])-1
+def intersects_head(x):
+ xy=np.asarray(x)+.5
+ if ((xy>=0)&(xy<[320,256])).all(axis=1).any():return True
+ q=np.floor(xy*16).astype('i').tolist()
+ return any(cv2.clipLine((0,0,5120,4096),u,v)[0] for u,v in zip(q,q[1:]))
 def spatial(row,sc=None,sequence_override=None):
  uid,t=row['episode_uid'],row['t'];sc=sc if sc is not None else side(uid,row.get('physical',False),row.get('reviewed',False))
  seq=[[path(sc,s,row[a+'_issue']) for s in arm] for a,arm in zip(arms,issued(row,sequence_override))]
@@ -114,6 +119,9 @@ def spatial(row,sc=None,sequence_override=None):
     s=p[0];x,u=remaining(p,f)
     if s['kind']=='OBJECT' and s['lo']<=f:obj=(s,x is not None and (s['source'] not in ATTACHED_SOURCES or f<=s['hi']))
     if x is not None and not retired:
+     # CF may carry true beyond-frame waypoints. A suffix entirely outside
+     # the image has no raster target. Its endpoints still condition the encoder.
+     if s.get('extended_projection',False) and not intersects_head(x):continue
      v[b,i,j,:32]=True;g[b,i,j,:32]=line(x,offset=u)
    if obj:
     if not obj[1]:continue
@@ -122,7 +130,7 @@ def spatial(row,sc=None,sequence_override=None):
     m=sc.segment_mask(item,f) if item['source']=='grasp_center' else sc.mask(item['reference'],f)
     if m is not None and m.any():
      v[b,i,-1,:32]=True;g[b,i,-1,:32]=cv2.resize(m.astype('f')/255,(40,32),interpolation=cv2.INTER_AREA)
-   elif sc.pv[a][f]:
+   elif getattr(sc,'visible',sc.pv)[a][f]:
     v[b,i,-1,:32]=True;g[b,i,-1,:32]=line([sc.xy[a][f]],sigma=config['active_sigma'])
  return dict(entity_plans=maps,entity_paths=pts,point_present=ok,entity_types=typ,entity_present=typ>0,
              plan_present=typ.any(1),reference_entities=refs,reference_present=labels>0,reference_ids=labels,

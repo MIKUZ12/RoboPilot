@@ -1,0 +1,33 @@
+# Opt in for a fresh run. Source robopilot_v3_7_data/env.sh before launching.
+dataset: v3.7
+preencoded: true
+foundation: ckpt/OpenWAM_alpha
+checkpointing: true
+model:
+  mode: joint  # native | motion | joint
+  width: 256
+  heads: 8
+  split_sep_projections: true
+  lambda_sep: 1.0
+  lambda_video: 1.0
+  lambda_action: 1.0
+training:
+  epochs: 10
+  batch: 4
+  accumulate: 1
+  lr: 0.0001
+  injector_lr: 0.0005
+  sep_lr: 0.0002
+  save_every: 5000
+  workers: 2
+  seed: 350
+sampling:
+  core: 0.25
+  transition: 0.55
+  conflict: 0.10
+  no_guidance: 0.10
+  conflict_as_replay: true
+  interaction_phase_sampling:
+    enabled: true
+    mixture: 0.10
+    max_density_ratio: 3.0

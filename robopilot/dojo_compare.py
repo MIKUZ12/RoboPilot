@@ -34,7 +34,7 @@ def compare(earlier, later):
         writer.writeheader()
         writer.writerows(rows)
 
-    out = later / 'fold_35k_40k.mp4'
+    out = later / f"fold_{rows[0]['step']//1000}k_{rows[-1]['step']//1000}k.mp4"
     tmp = out.with_suffix('.tmp.mp4')
     fps, = {v.get(cv2.CAP_PROP_FPS) for v in readers}
     length = max(int(r['views']) for r in rows)

@@ -14,16 +14,51 @@ def as_list(rows):
     return rows
 
 
+class SourceRows(torch.utils.data.Dataset):
+    """Expose source membership to logging only, outside the model sample."""
+    def __init__(self, dataset):
+        self.dataset = dataset
+
+    def __len__(self):
+        return len(self.dataset)
+
+    def __getitem__(self, index):
+        return index >= self.dataset.base_len, self.dataset[index]
+
+
+def make_optimizer(model, training):
+    base_lr = float(training["lr"])
+    injector_lr = float(training.get("injector_lr", base_lr))
+    sep_lr = float(training.get("sep_lr", base_lr))
+    params = [p for p in model.parameters() if p.requires_grad]
+    injector, sep = set(), set()
+    if injector_lr != base_lr and hasattr(model, "injector"):
+        injector = set(model.injector.parameters())
+    if sep_lr != base_lr and model.mode == "joint":
+        from .model import sep_parameters
+        sep = set(sep_parameters(model.native.video_backbone.dit))
+        if not sep:
+            raise ValueError("A distinct sep_lr requires model.split_sep_projections=true")
+    if not injector and not sep:
+        return torch.optim.AdamW(params, lr=base_lr)
+    groups = [{"params": [p for p in params if p not in injector and p not in sep], "lr": base_lr}]
+    for subset, lr in ((injector, injector_lr), (sep, sep_lr)):
+        if subset:
+            groups.append({"params": [p for p in params if p in subset], "lr": lr})
+    return torch.optim.AdamW(groups, lr=base_lr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.yaml"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--resume", help="DeepSpeed tag under output/checkpoints")
+    parser.add_argument("--resume-from", type=Path, help="Source DeepSpeed checkpoint directory")
+    parser.add_argument("--tos", action="store_true")
     args = parser.parse_args()
     local_rank = int(os.environ["LOCAL_RANK"])
     torch.cuda.set_device(local_rank)
     import deepspeed
-    from .sampling import TrainingRows, WindowSampler
     from .foundation import load_native
     from .model import RoboPilot
     from .startup import Startup, save_checkpoint, restore
@@ -34,6 +69,10 @@ def main():
     tr = cfg['training']
     out = args.output
     ckpt = out/'checkpoints'
+    if args.tos:
+        from .tos_checkpoint import uri, save_tos, publish
+        ckpt = out/'tos_transfer'/'checkpoints'
+        save_checkpoint = save_tos
     if world != 24 or tr['accumulate'] != 1:
         raise ValueError("This launch expects 24 GPUs and a single microbatch/update")
     if not rank:
@@ -47,9 +86,19 @@ def main():
             with (out/'metrics.jsonl').open('a') as f:
                 f.write(line+'\n')
 
-    ds = TrainingRows()
+    dataset_version = cfg.get("dataset", "v3.5")
+    mixed = dataset_version == "v3.7-cf"
+    if mixed:
+        from robopilot_cf37.data import TrainingRows, WindowSampler
+    elif dataset_version == "v3.7":
+        from dataset37 import TrainingRows, WindowSampler
+    elif dataset_version == "v3.5":
+        from .sampling import TrainingRows, WindowSampler
+    else:
+        raise ValueError(f"Unknown dataset {dataset_version}")
+    ds = TrainingRows(preencoded=cfg.get('preencoded', False)) if mixed or dataset_version == 'v3.7' else TrainingRows()
     sampler = WindowSampler(ds, cfg['sampling'], rank, world, tr['batch'], tr['seed'])
-    loader = DataLoader(ds, sampler=sampler, batch_size=tr['batch'], drop_last=True,
+    loader = DataLoader(SourceRows(ds) if mixed else ds, sampler=sampler, batch_size=tr['batch'], drop_last=True,
                         num_workers=tr['workers'], collate_fn=as_list, persistent_workers=tr['workers']>0,
                         multiprocessing_context='spawn' if tr['workers'] else None)
     torch.manual_seed(tr['seed'])
@@ -67,23 +116,46 @@ def main():
         "gradient_clipping": 1.0, "zero_allow_untested_optimizer": True,
         "steps_per_print": 100,
     }
-    optimizer = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=tr['lr'])
+    optimizer = make_optimizer(model, tr)
     engine, _, _, _ = deepspeed.initialize(model=model, optimizer=optimizer, config=engine_cfg)
-    if not rank and not args.resume:
+    if not rank and (not args.resume or not (out/"run.json").exists()):
         meta = dict(config=cfg, engine=engine_cfg, ranks=world, steps_per_epoch=sampler.steps)
+        if args.tos:
+            meta.update(checkpoints=uri(out)+"/checkpoints", resumed_from=str(args.resume_from), resume_tag=args.resume)
+            ckpt.mkdir(parents=True, exist_ok=True)
+
         (out/"run.json").write_text(json.dumps(meta, indent=2))
+        if args.tos:
+            publish(out/"run.json", ckpt.parent/"run.json")
     if args.resume:
-        restore(engine, ckpt, args.resume)
+        restore(engine, args.resume_from or ckpt, args.resume)
+        log(event="resume", source=str(args.resume_from or ckpt), step=engine.global_steps, destination=uri(out) if args.tos else str(ckpt))
     engine.train()
     start = engine.global_steps
     probe = Startup(model) if start < 3 else None
-    total = tr['epochs']*sampler.steps
-    log(event="ready", start=start, total=total)
-    for epoch in range(start//sampler.steps, tr["epochs"]):
+    total = tr.get('max_steps', tr['epochs']*sampler.steps)
+    origin = tr['mixed_start'] if mixed else 0
+    if not origin <= start < total:
+        raise ValueError((origin, start, total))
+    if mixed:
+        log(event='sources', original=ds.base_len, counterfactual=len(ds)-ds.base_len, mixed_start=origin)
+    log(event="ready", start=start, total=total, dataset=dataset_version, preencoded=cfg.get("preencoded", False),
+        learning_rates=[g["lr"] for g in optimizer.param_groups])
+    for epoch in range((start-origin)//sampler.steps, (total-origin+sampler.steps-1)//sampler.steps):
+        if hasattr(ds, "set_epoch"):
+            ds.set_epoch(epoch)
         sampler.epoch = epoch
-        sampler.offset = engine.global_steps % sampler.steps
+        sampler.offset = (engine.global_steps-origin) % sampler.steps
         for samples in loader:
             step = engine.global_steps + 1
+            if mixed:
+                is_cf, rows = zip(*samples)
+                samples = list(rows)
+                if step <= start + 3 or step % 1000 == 0:
+                    count = torch.tensor(sum(is_cf), device=local_rank)
+                    dist.all_reduce(count)
+                    log(event="batch_sources", update=step, counterfactual=count.item(),
+                        original=world*tr["batch"]-count.item())
             # Reproducible diffusion draws across an interruption, unique per GPU.
             torch.manual_seed(tr["seed"] + step*world + rank)
             result = engine(samples)
@@ -96,7 +168,7 @@ def main():
             norm = float(engine.get_global_grad_norm())
             if engine.global_steps != step or engine.skipped_steps or not 0 <= norm < float('inf'):
                 raise FloatingPointError(f"invalid update at {step}, norm={norm}")
-            if step <= 3 or step % 20 == 0:
+            if step <= 3 or step % 20 == 0 or (mixed and step <= start + 3):
                 metrics = dict(zip(result, (values/world).tolist()))
                 log(step=step, epoch=epoch, grad_norm=norm, **metrics,
                     **(probe.verify(step) if probe else {}))
@@ -114,15 +186,25 @@ def main():
                 log(event='startup_passed', step=step, total=total)
                 if not rank:
                     (out/"startup_passed").write_text("3\n")
-            if step % tr["save_every"] == 0 or step == total:
+            if step % tr["save_every"] == 0 or step == total or (args.tos and step == 3 and start == 2):
                 tag = save_checkpoint(engine, ckpt)
                 log(event="checkpoint", step=step, checkpoint=tag)
-                if rank == 0:
+                if rank == 0 and not args.tos:
                     after_save(out)
+                dist.barrier()
+            if step == total:
+                break
     if rank == 0:
         from safetensors.torch import save_file
         weights = {k: p.detach().cpu().contiguous() for k,p in model.named_parameters() if p.requires_grad}
-        save_file(weights, str(out/"robopilot.safetensors"))
+        if args.tos:
+            import tempfile
+            with tempfile.TemporaryDirectory(dir="/dev/shm") as temp:
+                export = Path(temp)/"robopilot.safetensors"
+                save_file(weights, str(export))
+                publish(export, ckpt.parent/export.name)
+        else:
+            save_file(weights, str(out/"robopilot.safetensors"))
     dist.barrier()
     dist.destroy_process_group()
 

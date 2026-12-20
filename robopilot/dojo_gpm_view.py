@@ -60,7 +60,7 @@ def draw_plan(src,arm):
     return img
 
 
-def compose(log, i, arm, n, pack, images, variant, plain=False):
+def compose(log, i, arm, n, pack, images, variant, plain=False, *, task='cover_blocks',step=40000,live=False):
     key=['left','right'][arm]
     plan=log['arms'][key]
     paths=plan['segments']
@@ -71,9 +71,9 @@ def compose(log, i, arm, n, pack, images, variant, plain=False):
     im=Image.new('RGB',(W,H),BG)
     g=ImageDraw.Draw(im)
     start=log['start']
-    label(g,24,29,'RoboPilot   /   40k   /   cover_blocks',22,FORE,'-Bold')
+    label(g,24,29,f'RoboPilot   /   {step//1000}k   /   {task}',22,FORE,'-Bold')
     label(g,516,29,'GPM',20,TEAL,'-Bold')
-    zh(g,578,29,'离线重算',19,TEAL)
+    zh(g,578,29,'在线记录' if live else '离线重算',19,TEAL)
     label(g,756,29, 'EEF + OBJECT' if variant=='object' else 'EEF',19,GOLD,'-Bold')
     label(g,990,29,f"{key.upper()}   {plan['state']}   {plan['plan']}",18,FORE,'Mono-Bold')
     label(g,1415,29,f'{i+1:02} / {n:02}',18,FAINT,'Mono','rm')
@@ -147,12 +147,19 @@ def encode(folder, cards):
     tmp.replace(target)
 
 
-def run(variant, suffix):
-    src=Path(os.environ['C']+suffix)
+def run(variant, suffix, live_run=None):
+    src=Path(os.environ['C']+suffix) if live_run is None else Path(live_run)
     dest=OUT/variant
     with open(src/'closed.csv') as f:
         row=next(csv.DictReader(f))
-    logs=json.loads((src/'guidance/cover_blocks/decisions.json').read_text())['decisions']
+    task=row['task']
+    step=int(src.name.split('step')[1].split('-')[0])
+    raw=dest if live_run is None else Path(row['sim'])/'terra/gpm'
+    dest.mkdir(parents=True,exist_ok=True)
+    logs=json.loads((src/'guidance'/task/'decisions.json').read_text())['decisions']
+    if live_run is not None:
+        assert len(list(raw.glob('gpm_*.npz')))==len(logs)
+        (dest/'source.txt').write_text(str(raw)+'\n')
     cap=cv2.VideoCapture(str(next(Path(row['result']).parent.glob('*_cam_head_*.mp4'))))
     images={}
     for t in range(int(row['views'])):
@@ -164,12 +171,14 @@ def run(variant, suffix):
     cards=[]
     stats=[]
     for i,r in enumerate(logs):
-        with np.load(dest/f'gpm_{i:04}.npz') as pack:
+        with np.load(raw/f'gpm_{i:04}.npz') as pack:
+            field=pack['prediction']
+            assert field.shape==(11,2,48,40) and np.isfinite(field).all() and not field[:,:,32:].any()
             for arm,key in enumerate(('left','right')):
                 a=r['arms'][key]
                 if not a['plan']:
                     continue
-                img=compose(r,i,arm,len(logs),pack,images,variant)
+                img=compose(r,i,arm,len(logs),pack,images,variant,task=task,step=step,live=live_run is not None)
                 path=dest/f"step_{r['start']:03}_{key}.png"
                 img.save(path,compress_level=2)
                 cards.append(path)
@@ -191,7 +200,7 @@ def run(variant, suffix):
     return cards
 
 
-def gallery(groups):
+def gallery(groups,live_step=None):
     records=[]
     for name,paths in groups.items():
         for p in paths:
@@ -225,6 +234,9 @@ el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
 el('play').onclick=()=>{if(timer){clearInterval(timer);timer=0;el('play').textContent='播放'}else{
 timer=setInterval(()=>show((+el('range').value+1)%list.length),2000);el('play').textContent='暂停'}};
 document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}};change()</script></html>"""
+    if live_step:
+        page=page.replace('40k',f'{live_step//1000}k').replace('基于存档 JPEG 和状态离线重算，未重跑仿真。','直接记录闭环推理时输出的 GPM。')
+        page=page.replace('>EEF + Object</option>', '>cover_blocks · EEF + Object</option>').replace('>EEF</option>', '>cover_blocks · EEF</option><option value="fold">fold_clothes · EEF</option>')
     (OUT/'index.html').write_text(page.replace('__DATA__',json.dumps(records)))
 
 

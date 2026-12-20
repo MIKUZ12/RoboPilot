@@ -7,7 +7,7 @@ import torch
 import yaml
 
 from .foundation import load_native
-from .model import RoboPilot, with_zero_prefix
+from .model import RoboPilot, with_zero_prefix, sep_parameters
 from .spatial import STATIC, RGB, PACKED
 
 
@@ -61,8 +61,9 @@ def run(cfg):
     assert all(torch.isfinite(v).all() for v in metrics.values())
     metrics["loss"].backward()
     dit = n.video_backbone.dit
-    checks = dict(world_in=dit.patch_embedding.weight.grad[:, RGB:],
-                  world_out=dit.head.head.weight.grad.unflatten(0, (4, -1))[:, RGB:],
+    sep = sep_parameters(dit)
+    checks = dict(world_in=sep[0].grad if sep else dit.patch_embedding.weight.grad[:, RGB:],
+                  world_out=sep[1].grad if sep else dit.head.head.weight.grad.unflatten(0, (4, -1))[:, RGB:],
                   action=next(p.grad for p in n.action_backbone.parameters() if p.grad is not None))
     for j, layer in enumerate(model.injector.projections):
         checks[f"injector_{j}"] = layer.weight.grad

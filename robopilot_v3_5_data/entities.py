@@ -3,7 +3,8 @@ from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
 V34=HERE.parent/'robopilot_v3_4_data'
-sys.path.insert(0,str(V34))
+if str(V34) not in sys.path:
+    sys.path.insert(0,str(V34))
 from unified import Plans,line,suffix,config
 from shared import A,arms,save,load,atomic_npz,cv2,np,pd,path,norm,runs,yaml
 from collections import Counter

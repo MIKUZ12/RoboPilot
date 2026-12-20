@@ -12,6 +12,36 @@ from entities import Sequence,arms
 from tracking import Segmenter
 from robopilot.spatial import STATIC
 
+FOLD_INSTRUCTIONS = """
+For fold_clothes choose ONE or TWO linked motion instructions at a time.
+Decide from the current head and wrist views, the previous execution receipt,
+and whether the cloth moved with the fingers. Gripper closure alone is weak
+evidence. Use one instruction when correcting a miss, a slip, a hidden cuff,
+uncertain geometry or poor following. Use two when the next motion is clear
+and continuous. Do not limit the plan to one chunk. The next observation will
+let you reassess either choice before continuing.
+Plan a sleeve from its cuff to the opposite underarm. When the cuff and its
+destination are clear, you can issue the reach and grasp as instruction one,
+then the inward folding arc, release and clearance as instruction two. Keep
+the other gripper clear. When a cuff is already held, plan from that grasp.
+Reobserve after release to confirm the sleeve stayed tucked. Check BOTH sleeves
+before the hem fold. For the hem coordinate both hands at their respective
+corners, lift toward the shoulder line together, then release and return home.
+Avoid crossing the arms. If execution stalls, correct only the affected arm.
+Use subtask for instruction one and coarse_trajectories for its per-arm paths.
+For a new two-part plan use next_subtask for instruction two and left_next_eef
+or right_next_eef for the participating arms. Each continuation is a separate
+ordered path of 4 to 10 head-panel TCP points normalized on the same T-shape.
+Start it exactly at that arm's first path endpoint. Both parts manipulate the
+same garment. Never invent a second motion. With one instruction set all three
+extra fields null. For waiting arms or update=keep always set that arm's
+_next_eef null. A keep retains ALL issued paths, including the second, unchanged.
+The current path you redraw on keep is only a diagnostic. Use issue to replace
+a failed plan with a corrected one from the observed gripper. For complete or
+give_up set the extra fields null. Keep instruction texts brief in English.
+"""
+
+
 class LivePlans(Sequence):
     def __init__(self):
         self.static,self.schedule,self.labels,self.refs,self.masks={},{},{},{},{}
@@ -56,6 +86,11 @@ class LivePlans(Sequence):
             pid=f'{arm}_{idx}'
             self.tcp_static[pid]=dict(arm=arm,segments=[dict(entity='EEF',path=path,reference=ref)])
             self.static[pid]=self.tcp_static[pid]
+            continuation=g.get(arm+'_next_eef')
+            if continuation:
+                self.static[pid]=dict(arm=arm,segments=[
+                    dict(entity='EEF',path=path,reference=ref),
+                    dict(entity='EEF',path=(np.asarray(continuation)*[320,384]-.5).tolist(),reference=ref)])
             motion=g.get(arm+'_object_path')
             if motion:
                 obj_start=np.array(motion[0])*[rgb.shape[1],rgb.shape[0]*1.5]
@@ -93,11 +128,29 @@ class LivePlans(Sequence):
                     seg['path']=xy.tolist()
         return {k:torch.from_numpy(v) for k,v in source.inputs([self.active[a] for a in arms]).items() if k in STATIC}
 
+def initial_home_targets(state):
+    """Project the first observed TCPs with the fixed arx_x5 cam_head calibration."""
+    from benchmarks.robodojo.gpt.camera import HeadCamera
+    # Intrinsics and GL camera-to-world transform from the synchronized arx_x5 release.
+    c, s = np.cos(np.pi/6), np.sin(np.pi/6)
+    camera = HeadCamera.from_matrices(
+        [[288.132541,0,320],[0,288.132541,240],[0,0,1]],
+        [[1,0,0,0],[0,c,-s,-.41],[0,s,c,1.308],[0,0,0,1]],height=480,width=640)
+    # Steer-S1 canonical TCPs use (Y,-X,Z). Their link6 offset is already included.
+    xyz = np.asarray(state).reshape(2,10)[:,[1,0,2]] * [-1,1,1]
+    tshape = camera.project(xyz) * [1,2/3]
+    if not np.isfinite(tshape).all():
+        raise ValueError('Initial TCP outside cam_head')
+    return dict(zip(arms,tshape.round(5).tolist()))
+
+
 class Terra(RoboDojoGPTVisualWAMPolicy):
     def __init__(self,task,folder,sam):
         self.folder=Path(folder)
         self.sam=sam
         self.live=LivePlans()
+        self.return_home = task == 'cover_blocks' and os.getenv('RP_RETURN_HOME','1') == '1'
+        self.home = None
         p=create_robodojo_visual_controller(task_name=task,model='gpt-6.1-terra',base_url=None,
                 reasoning_effort='medium',codex_bin=os.environ['CODEX_BIN'],gpt_backend='codex',
                 live_image_window=16,max_llm_calls=80,log_dir=self.folder,timeout_s=300,
@@ -108,7 +161,18 @@ class Terra(RoboDojoGPTVisualWAMPolicy):
                 field=arm+'_'+key
                 p.guidance_schema['properties'][field]=rule
                 p.guidance_schema['required'].append(field)
+        self.adaptive = task=='fold_clothes' and os.getenv('RP_FOLD_ADAPTIVE')=='1'
         self.use_object=os.environ.get('RP_OBJECT')=='1'
+        if self.adaptive:
+            if self.use_object:
+                raise ValueError('Adaptive fold uses EEF guidance')
+            schema=p.guidance_schema
+            path_rule=schema['properties']['coarse_trajectories']['properties']['left']
+            for key in ['next_subtask','left_next_eef','right_next_eef']:
+                schema['properties'][key]=({'anyOf':[{'type':'string'},{'type':'null'}]}
+                                            if key=='next_subtask' else copy.deepcopy(path_rule))
+                schema['required'].append(key)
+            (self.folder/'fold_instructions.txt').write_text(FOLD_INSTRUCTIONS)
         if self.use_object:
             path_rule=p.guidance_schema['properties']['coarse_trajectories']['properties']['left']
             for arm in arms:
@@ -132,6 +196,11 @@ A null or stationary path clears that arm's motion condition. Stationary arms st
 Set left_object and right_object to the zero-based index of the manipulated object in target_bboxes, or -1 when absent, waiting or uncertain. Never reference the destination. Shared objects use the same index.
 Use issue for arms without a live plan. No file or shell tools are needed. Live plan IDs: """+json.dumps(self.live.active)
 
+        if self.adaptive:
+            text+=FOLD_INSTRUCTIONS
+            text+="\nActive ordered segment counts by arm "+json.dumps({
+                arm:len(self.live.static[pid]['segments']) if pid else 0
+                for arm,pid in self.live.active.items()})
         if self.use_object:
             text+="""
 For this pilot ALSO propose ordered EEF -> OBJECT -> EEF plans. All coordinates
@@ -149,6 +218,24 @@ For a waiting arm, keep, or free-space reach set all three extras null. Keep
 the published sequence throughout that cup interaction. Issue a new sequence
 when changing cups, or to correct an observed failure. If no reliable cup
 path is possible, set extras null and use the TCP-only fallback.
+"""
+        if self.return_home:
+            text += """
+Final return rule for cover_blocks. Initial gripper centers, in the same
+normalized whole T-shape coordinates: """ + json.dumps(self.home) + """
+Returning a cup to the table and returning the arms home are separate goals.
+When you FIRST issue the final interaction (uncover blue), include release,
+clearance above the cup and the full return to the initial gripper center
+in that arm's coarse TCP path and, if using an object path, in _withdraw.
+Keep the object path ending at the cup's safe resting place on the table.
+The other arm should also return if displaced. Leave an arm already home idle.
+During the last manipulation keep the complete plan unless correction is needed.
+After release, if the cup is stationary and a gripper is still away from home,
+issue a fresh unobstructed EEF-only path from its CURRENT TCP to its own
+initial center. Use update=issue, object index -1, no object path and no
+approach/withdraw fields except null for that arm. Preserve the episode's
+bbox_count. Keep that return path while it is being executed. Do not declare
+complete until BOTH arms have returned with open grippers and initial orientations.
 """
         return text
 
@@ -170,10 +257,32 @@ path is possible, set extras null and use the TCP-only fallback.
                     if seq and any(not (0<=x<=1 and 0<=y<=2/3) for x,y in seq):
                         raise GuidanceValidationError(key+' must be in the head panel')
                     g[key]=seq if seq and any(x!=seq[0] for x in seq) else None
+        if self.adaptive:
+            from benchmarks.robodojo.gpt.visual.guidance import _trajectory
+            title=payload['next_subtask']
+            if title is not None and (not isinstance(title,str) or not title.strip()):
+                raise GuidanceValidationError('Provide a short next_subtask or null')
+            for arm in arms:
+                key=arm+'_next_eef'
+                seq=_trajectory(payload[key],key)
+                if seq:
+                    first=g['coarse_trajectories'][arm]
+                    if g['mode']!='guide' or g[arm+'_update']!='issue' or not first or all(p==first[0] for p in first):
+                        raise GuidanceValidationError(key+' requires a moving first path and update=issue. On keep set it null')
+                    if any(not (0<=x<=1 and 0<=y<=2/3) for x,y in seq) or all(p==seq[0] for p in seq):
+                        raise GuidanceValidationError(key+' must be a moving path in the head panel')
+                    if seq[0]!=first[-1]:
+                        raise GuidanceValidationError(key+' must start at the exact first path endpoint')
+                g[key]=seq
+            if bool(title)!=any(g[a+'_next_eef'] for a in arms):
+                raise GuidanceValidationError('next_subtask must be present exactly when issuing a second path')
+            g['next_subtask']=title
         return g
 
     def plan(self):
         encoded=self._batch[self._order[0]]
+        if self.return_home and self.home is None:
+            self.home = initial_home_targets(encoded['state'])
         p=self.planner
         p.set_episode_context(task=self._task_name,instruction=encoded['instruction'],
                               task_recipe=build_task_recipe(encoded['detailed_instruction'],self._task_name))
@@ -191,9 +300,11 @@ path is possible, set extras null and use the TCP-only fallback.
         for ref,mask in self.live.masks.items():
             if ref.startswith(f'{idx}_'):
                 if not cv2.imwrite(str(self.folder/f'ref_{ref}.png'),mask):raise IOError('mask write')
-        log=dict(frame=idx,fallbacks=self.live.fallbacks,object_enabled=self.use_object,
+        log=dict(frame=idx,home_targets=self.home,fallbacks=self.live.fallbacks,object_enabled=self.use_object,
                  alternative_tcp=[self.live.tcp_static.get(pid) for pid in self.live.active.values()],plans=self.live.active,mode=g['mode'],masks=static['reference_present'].tolist(),
                  segments=[self.live.static.get(pid) for pid in self.live.active.values()])
+        if self.adaptive:
+            log.update(adaptive=True,subtask=g['subtask'],next_subtask=g['next_subtask'])
         (self.folder/f'input_{idx:04d}.json').write_text(json.dumps(log))
         print('Terra',idx,g['mode'],g['subtask'],self.live.active,flush=True)
         return static

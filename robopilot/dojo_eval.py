@@ -40,10 +40,21 @@ def empty():
     # With no IDs this constructor-free call returns the dataset's null tensors.
     return {k:torch.from_numpy(v) for k,v in Sequence.__new__(Sequence).inputs([None,None]).items() if k in STATIC}
 
-def predict(m, obs, seed):
+def predict(m, obs, seed, *, record=None):
     with torch.no_grad():
         y = m.generate(obs, steps=10, seed=seed)
     assert all(torch.isfinite(y[k]).all() for k in ('action','future_gpm','rgb_latents'))
+    if record is not None:
+        from robopilot.spatial import Layout
+        slots = Layout.from_present(obs['entity_present'][None]).slots[0]
+        record.parent.mkdir(exist_ok=True)
+        tmp = record.with_suffix('.tmp.npz')
+        np.savez_compressed(tmp, prediction=y['future_gpm'][0].float().cpu().numpy(),
+                            input_plan=obs['entity_plans'].cpu().numpy(), slots=slots.cpu().numpy(),
+                            types=obs['entity_types'].cpu().numpy(), seed=seed,
+                            reference=obs['reference_entities'].cpu().numpy(),
+                            normalized_action=y['action'][0].float().cpu().numpy())
+        tmp.replace(record)
     return y['action'][0].cpu()
 
 def offline(m, tasks):
@@ -118,7 +129,10 @@ def serve(m):
                         y,mask=map_to_unify(state,ds._unify_dst_index,80)
                         x=dict(**static,first_frame_image=[im],prompt=obs['prompt'],
                                proprio=torch.from_numpy(y),proprio_mask=torch.from_numpy(mask)[None])
-                        a=predict(m,x,42+frame)
+                        record = None
+                        if agent_mode and os.getenv('RP_SAVE_GPM') == '1':
+                            record = agent.folder/'gpm'/f'gpm_{frame:04d}.npz'
+                        a=predict(m,x,42+frame,record=record)
                         native=ds.denormalize_action(a.numpy())
                         cmd=api._eef20_chunk_to_native(native)
                         if agent_mode and os.getenv('RP_PAIRED')=='1':

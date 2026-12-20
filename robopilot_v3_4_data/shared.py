@@ -1,7 +1,8 @@
 import sys
 from pathlib import Path
 OUT=Path(__file__).resolve().parent
-sys.path.insert(0,str(OUT.parent/'robopilot_v3_3_data'))
+if str(OUT.parent/'robopilot_v3_3_data') not in sys.path:
+    sys.path.insert(0,str(OUT.parent/'robopilot_v3_3_data'))
 from common import *
 import yaml,h5py,pandas as pd
 from motion import norm, runs, path,velocity,rules

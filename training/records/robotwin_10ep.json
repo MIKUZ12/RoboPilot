@@ -1,0 +1,102 @@
+{
+  "config": {
+    "dataset": "robotwin-v3.7",
+    "preencoded": false,
+    "foundation": "ckpt/OpenWAM_alpha",
+    "checkpointing": false,
+    "model": {
+      "mode": "joint",
+      "width": 256,
+      "heads": 8,
+      "split_sep_projections": true,
+      "lambda_sep": 1.0,
+      "lambda_video": 1.0,
+      "lambda_action": 1.0
+    },
+    "training": {
+      "epochs": 10,
+      "batch": 8,
+      "accumulate": 1,
+      "lr": 0.0001,
+      "injector_lr": 0.0005,
+      "sep_lr": 0.0002,
+      "save_every": 8590,
+      "lr_scheduler": "warmup_cosine",
+      "warmup_ratio": 0.05,
+      "lr_min_ratio": 0.01,
+      "workers": 2,
+      "seed": 350
+    },
+    "sampling": {
+      "core": 0.25,
+      "transition": 0.55,
+      "conflict": 0.1,
+      "no_guidance": 0.1,
+      "conflict_as_replay": true,
+      "interaction_phase_sampling": {
+        "enabled": true,
+        "mixture": 0.1,
+        "max_density_ratio": 3.0
+      }
+    },
+    "prefix_text": false,
+    "color_jitter": {
+      "enabled": true,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "hue": 0.0,
+      "probability": 1.0
+    }
+  },
+  "engine": {
+    "train_micro_batch_size_per_gpu": 8,
+    "gradient_accumulation_steps": 1,
+    "bf16": {
+      "enabled": true
+    },
+    "zero_optimization": {
+      "stage": 2,
+      "overlap_comm": true,
+      "reduce_bucket_size": 100000000,
+      "allgather_bucket_size": 100000000
+    },
+    "gradient_clipping": 1.0,
+    "zero_allow_untested_optimizer": true,
+    "steps_per_print": 100
+  },
+  "ranks": 16,
+  "steps_per_epoch": 4295,
+  "schedule": {
+    "name": "warmup_cosine",
+    "groups": [
+      "base_with_encoder",
+      "motion_injector",
+      "sep_projections"
+    ],
+    "total": 42950,
+    "warmup": 2147,
+    "floor": 0.01,
+    "peaks": [
+      0.0001,
+      0.0005,
+      0.0002
+    ],
+    "first": [
+      4.6576618537494185e-08,
+      2.328830926874709e-07,
+      9.315323707498837e-08
+    ],
+    "last": [
+      1.0000000000000002e-06,
+      5e-06,
+      2.0000000000000003e-06
+    ],
+    "convention": "1-based optimizer updates, warmup through peak, last update at individual floor"
+  },
+  "group_sizes": {
+    "base_with_encoder": 6021670352,
+    "motion_injector": 23592960,
+    "sep_projections": 1081520
+  }
+}

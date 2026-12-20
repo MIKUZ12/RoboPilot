@@ -92,8 +92,19 @@ def inputs(row,augmentation=None,epoch=0):
  out.update(entity_paths=pts,point_present=valid)
  return out
 
+@lru_cache(maxsize=36)
+def state_reader(task):
+  # Keep native state calibration, masks, language and tail handling unchanged.
+  from copy import copy
+  reader,lookup=task_reader(task)
+  if reader._color_jitter is not None:raise ValueError("RGB augmentation requires online VAE")
+  state=copy(reader)
+  state._video_at=lambda handle,index: None
+  return state,lookup
+
 class RefinedDataset(DynamicDataset):
- def __init__(self,split='train',augment=None):
+ def __init__(self,split='train',augment=None,preencoded=False):
+  self.preencoded=preencoded
   super().__init__(split,MAN/'windows.parquet')
   self.augmentation=dict(C['augmentation'])
   if augment is not None:self.augmentation['enabled']=augment
@@ -101,8 +112,13 @@ class RefinedDataset(DynamicDataset):
  def set_epoch(self,epoch):self.epoch.fill_(epoch)
  def __getitem__(self,index):
   row=self.table.slice(int(index),1).to_pylist()[0]
-  reader,lookup=task_reader(row['task_name'])
+  reader,lookup=(state_reader if self.preencoded else task_reader)(row['task_name'])
   raw=reader._build_sample(lookup[row['episode_uid'].split('__')[-1]],row['t'])
   features=inputs(row,self.augmentation,int(self.epoch))
-  return {**{k:raw[k] for k in NATIVE},**{k:torch.from_numpy(x) for k,x in features.items()}}
+  sample={k:raw[k] for k in NATIVE}
+  if self.preencoded:
+   from robopilot.vae_cache import read_latent
+   del sample['video'],sample['first_frame_image']
+   sample['vae_latent']=read_latent(row['episode_uid'],row['t'])
+  return {**sample,**{k:torch.from_numpy(x) for k,x in features.items()}}
 TrainingRows=RefinedDataset

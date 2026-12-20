@@ -1,0 +1,17 @@
+{
+  "robotwin_10ep": {
+    "size": 12092904896,
+    "sha256": "19d25288a1b5415f5f626d291677be519b7c9cddefc870dffa5840f58f57eef4",
+    "step": 42950
+  },
+  "robotwin_6ep": {
+    "size": 12092904896,
+    "sha256": "fbc8319057c6e12ee16ec5361361a8c84dd5f5c4fc3a5f29c584a25a739c53d9",
+    "step": 25770
+  },
+  "robodojo_mixed": {
+    "size": 12092904896,
+    "sha256": "1a1e5c20a68ce7b32c2932b25e52b0da7144a8d9c9a6e7c68dfa534fd14a7925",
+    "step": 193340
+  }
+}

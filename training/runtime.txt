@@ -1,0 +1,22 @@
+# Selected versions from the V3.7 training runtime, Python 3.11
+torch==2.8.0
+deepspeed==0.18.9
+transformers==5.10.4
+scipy==1.17.1
+numpy==2.2.6
+pyarrow==24.0.0
+h5py==3.16.0
+opencv-python==4.11.0.86
+av==17.1.0
+safetensors==0.8.0
+einops==0.8.2
+diffusers==0.43.0
+pandas==3.1.2
+Pillow==12.3.0
+triton==3.4.0
+torchvision==0.23.0
+timm==1.0.32
+omegaconf==2.3.1
+accelerate==1.16.0
+sentencepiece==0.2.3
+pyyaml==6.0.4

@@ -71,7 +71,12 @@ def decisions(root):
                 else:
                     assert pid == f'{arm}_{i}'
                     if not any(part['entity']=='OBJECT' for part in items):
-                        np.testing.assert_allclose(items[0]['path'], np.array(raw)*[320,384]-.5)
+                        requested = [raw]
+                        if d.get(arm+'_next_eef'):
+                            requested.append(d[arm+'_next_eef'])
+                        assert len(items) == len(requested)
+                        for item, pts in zip(items, requested):
+                            np.testing.assert_allclose(item['path'], np.array(pts)*[320,384]-.5)
                     else:
                         requested = [d[arm+'_'+k] for k in ('approach','object_path','withdraw')
                                      if d.get(arm+'_'+k) and len(set(map(tuple,d[arm+'_'+k])))>1]
@@ -86,9 +91,11 @@ def decisions(root):
             assert bool(ref) == any(inp['masks'][j])
             active[arm] = dict(id=pid, seg=seg)
             data[arm] = dict(state=state, plan=pid, reference=ref,
+                             continuation_xy=(np.asarray(d.get(arm+'_next_eef') or []).reshape(-1,2)*[640,720]-.5).tolist(),
                              proposed_xy=(np.asarray(raw).reshape(-1,2)*[640,720]-.5).tolist(),
                              effective_xy=path,segments=parts)
-        yield dict(decision=i, start=offset, object_enabled=inp.get('object_enabled',False), fallback=inp.get('fallbacks',{}), subtask=d['subtask'], reason=d['reason'],
+        yield dict(decision=i, start=offset, object_enabled=inp.get('object_enabled',False), fallback=inp.get('fallbacks',{}), subtask='  /  '.join(filter(None,[d['subtask'],d.get('next_subtask')])),
+                   adaptive=inp.get('adaptive',False),next_subtask=d.get('next_subtask'),reason=d['reason'],
                    boxes_xyxy=(np.asarray(d['target_bboxes']).reshape(-1,4)*[640,720,640,720]).tolist(),
                    arms=data, image=str(img), source=str(file), model_input=str(log))
         offset += chunk['returned_steps']
@@ -131,6 +138,8 @@ def layout(r, step, count):
     text(85,97,'夹爪路径建议和当前目标框',17,WHITE,'zh')
     text(688,97,'WAM',17,COLORS[0],'-Bold')
     text(748,97,'实际输入的完整路径',17,WHITE,'zh')
+    if r.get('adaptive'):
+        text(978,97,'浅黄为第二段路径',17,'#ffe785','zh')
     if r['object_enabled']:
         text(976,97,'绿色为杯子目标路径',17,'#82fa73','zh')
     with Image.open(r['image']) as src:
@@ -151,8 +160,12 @@ def layout(r, step, count):
         a = r['arms'][arm]
         color = COLORS[j]
         path_overlay(g,a['proposed_xy'],color,24)
-        for segment in a['segments']:
-            path_overlay(lg,segment['xy'],'#82fa73' if segment['entity']=='OBJECT' else color,688)
+        path_overlay(g,a.get('continuation_xy'), '#ffe785',24)
+        for k,segment in enumerate(a['segments']):
+            stroke = '#82fa73' if segment['entity']=='OBJECT' else color
+            if r.get('adaptive') and k==1:
+                stroke='#ffe785'
+            path_overlay(lg,segment['xy'],stroke,688)
         pattern=' / '.join(s['entity'] for s in a['segments'])
         if pattern:
             text(385,625+36*j,pattern,16,WHITE,'Mono')
@@ -161,7 +174,7 @@ def layout(r, step, count):
         text(84,y,arm.upper(),17,color,'-Bold')
         proposed = a['proposed_xy']
         moving = len(set(map(tuple,proposed)))>1
-        text(180,y, f'{len(proposed)} TCP points' if moving else ('Stationary' if proposed else 'No path'),18)
+        text(180,y, f"{len(proposed)}{('+'+str(len(a['continuation_xy']))) if a.get('continuation_xy') else ''} TCP points"  if moving else ('Stationary' if proposed else 'No path'),18)
         text(688,y,a['state'],18,color,'Mono-Bold')
         origin = int(a['plan'].split('_')[1])+1 if a['plan'] else None
         text(784,y,f'Plan {origin:02}' if origin else '—',18,WHITE,'Mono')

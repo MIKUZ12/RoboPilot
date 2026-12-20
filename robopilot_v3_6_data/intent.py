@@ -39,7 +39,8 @@ def schedule(arm,seq,track,n,pm,masks,belt,curve):
    # A newly observed object on an existing grasp is not a new contact.
    contact[l]|=s['source'] not in ('mallet_tip','verified_track')+ATTACHED_SOURCES
   else:x,ok=xy[l:h+1],pv[l:h+1].astype(bool)
-  valid=ok&np.isfinite(x).all(1)&(x>=0).all(1)&(x<[320,256]).all(1)
+  valid=ok&np.isfinite(x).all(1)
+  if not s.get('extended_projection',False):valid&=(x>=0).all(1)&(x<[320,256]).all(1)
   # A repair must not erase a previously recorded boundary in the sampling metadata.
   if 'original_contact' in s:contact[s['original_contact']]=True
   if not obj:valid[:-1]&=norm(np.diff(xyz[l:h+1],axis=0))<=cfg['jump_m']

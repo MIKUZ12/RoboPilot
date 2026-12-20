@@ -1,0 +1,28 @@
+dataset: /ML-vePFS/shared/data/robotwin2.0/dataset-unzip
+subset: aloha-agilex_clean_50
+action_mode: eef
+action_frame: openwam_alpha_legacy
+unify_action_map: ["0-9", "34-43"]
+normalize_mode: min-max
+frames: 33
+video_stride: 4
+window_stride: 1
+cameras: [head_camera, left_camera, right_camera]
+canvas_height_width: [384,320]
+tcp_offset_local_m: [0.12,0,0]
+pair_gap_frames: 32
+anchors: [16,32]
+vae: OpenWAM_alpha/checkpoint_step_154000.safetensors
+vae_record_shape: [48,3,24,20]
+vae_dtype: bfloat16
+vae_batch: 4
+sampling:
+  core: 0.25
+  transition: 0.55
+  conflict: 0.1
+  no_guidance: 0.1
+  conflict_as_replay: true
+  interaction_phase_sampling:
+    enabled: true
+    mixture: 0.1
+    max_density_ratio: 3.0

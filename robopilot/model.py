@@ -1,6 +1,7 @@
-"""RoboPilot joint MoT. The upstream installation and foundation stay untouched."""
+"""RoboPilot joint MoT with Spatial Execution Plan (SEP). The upstream installation and foundation stay untouched."""
 import torch
 from torch import nn
+from torch.nn.utils import parametrize
 
 from openwam.model.architectures.dual_system.mot_driver import DualSystemMoTDriver
 from openwam.deploy.denoise_schedule import schedule_sync
@@ -9,8 +10,33 @@ from .motion import MotionEncoder, MotionInjector
 from .spatial import Layout, STATIC, RGB, WORLD, PACKED, masked_flow_loss, unfold
 
 
+class WorldChannels(nn.Module):
+    """Give RGB and SEP independent optimizer state, keeping one fused operation."""
+
+    def __init__(self, output):
+        super().__init__()
+        self.output = output
+
+    def right_inverse(self, fused):
+        # Wan flattens (patch position, channel) for output weights and bias.
+        x = fused.unflatten(0, (4, WORLD)) if self.output else fused
+        return tuple(t.clone(memory_format=torch.contiguous_format)
+                     for t in x.split((RGB, PACKED), dim=1))
+
+    def forward(self, rgb, sep):
+        combined = torch.cat((rgb, sep), dim=1)
+        return combined.flatten(0, 1) if self.output else combined
+
+
+def sep_parameters(dit):
+    if not parametrize.is_parametrized(dit.patch_embedding, "weight"):
+        return ()
+    inp, out = dit.patch_embedding.parametrizations, dit.head.head.parametrizations
+    return (inp.weight.original1, out.weight.original1, out.bias.original1)
+
+
 @torch.no_grad()
-def expand_world(dit):
+def expand_world(dit, split_sep_projections=False):
     """Migrate the loaded Wan projection rows in (patch_position, channel) order."""
     conv, head = dit.patch_embedding, dit.head.head
     if conv.in_channels != RGB or conv.kernel_size != (1, 2, 2) or head.out_features != 4*RGB:
@@ -24,6 +50,10 @@ def expand_world(dit):
     for new, old in ((out.weight, head.weight), (out.bias, head.bias)):
         new.zero_()
         new.unflatten(0, (4, WORLD))[:, :RGB].copy_(old.unflatten(0, (4, RGB)))
+    if split_sep_projections:
+        parametrize.register_parametrization(inp, "weight", WorldChannels(False))
+        parametrize.register_parametrization(out, "weight", WorldChannels(True))
+        parametrize.register_parametrization(out, "bias", WorldChannels(True))
     dit.patch_embedding = inp
     dit.in_dim = WORLD
     dit.head.head = out
@@ -50,14 +80,18 @@ def draw(scheduler, like):
 
 class RoboPilot(nn.Module):
     """Wrap an owned, loaded OpenWAM instance. Modes correspond to ablations A/B/C."""
-    def __init__(self, native, mode="joint", width=256, heads=8, lambda_gpm=1.0,
-                 lambda_video=1.0, lambda_action=1.0):
+    def __init__(self, native, mode="joint", width=256, heads=8, lambda_gpm=None,
+                 lambda_video=1.0, lambda_action=1.0, *, lambda_sep=None, split_sep_projections=False):
         super().__init__()
         if mode not in ("native", "motion", "joint"):
             raise ValueError(mode)
         self.native = native
         self.mode = mode
-        self.lambda_gpm = lambda_gpm
+        if lambda_gpm is not None and lambda_sep is not None and lambda_gpm != lambda_sep:
+            raise ValueError("Conflicting SEP weights in legacy and new configuration")
+        if lambda_sep is None:
+            lambda_sep = 1.0 if lambda_gpm is None else lambda_gpm
+        self.lambda_sep = self.lambda_gpm = lambda_sep
         self.lambda_video = lambda_video
         self.lambda_action = lambda_action
         vb = native.video_backbone
@@ -65,7 +99,7 @@ class RoboPilot(nn.Module):
             self.encoder = MotionEncoder(width, heads).to(native.device, native.dtype)
             self.injector = MotionInjector(vb.num_layers, width, vb.dim).to(native.device, native.dtype)
         if mode == "joint":
-            expand_world(vb.dit)
+            expand_world(vb.dit, split_sep_projections)
         self.train(native.training)
 
     def train(self, mode=True):
@@ -105,13 +139,25 @@ class RoboPilot(nn.Module):
         """Keep native list-of-samples preprocessing; pad only the spatial fields."""
         from entity_dataset import collate
         # The upstream transform adds vace_video in place. Keep Loader rows reusable.
-        inputs = self.native.prepare_inputs([dict(s) for s in samples])
+        if 'vae_latent' in samples[0]:
+            from .vae_cache import CachedPreprocessor
+            inputs = CachedPreprocessor(self.native).prepare(samples)
+        else:
+            inputs = self.native.prepare_inputs([dict(s) for s in samples])
         if inputs["input_latents"].shape[1:] != (RGB, 3, 24, 20) or "first_frame_latents" not in inputs:
             raise ValueError("Expected TI2V clean prefix and three latent positions")
         if self.mode == "native":
             return inputs, {}
-        keys = STATIC + (("future_gpm_target", "future_gpm_valid") if self.mode == "joint" else ())
-        batch = collate([{k: sample[k] for k in keys} for sample in samples])
+        # Existing sidecars and the variable-length collator use the legacy field names.
+        rows = []
+        for sample in samples:
+            row = {k: sample[k] for k in STATIC}
+            if self.mode == "joint":
+                for suffix in ("target", "valid"):
+                    key, legacy = "future_sep_" + suffix, "future_gpm_" + suffix
+                    row[legacy] = sample[key] if key in sample else sample[legacy]
+            rows.append(row)
+        batch = collate(rows)
         return inputs, batch
 
     def forward(self, samples):
@@ -141,9 +187,10 @@ class RoboPilot(nn.Module):
         video = n._compute_video_loss(v[:, :RGB], nz-z, vi, inputs, z.device)
         target = n.action_scheduler.training_target(a, na)
         action = n._compute_action_loss(u, target, ai, n.action_scheduler, inputs, z.device)
-        gpm = masked_flow_loss(v[:, RGB:, 1:], ng-g, valid) if self.mode == "joint" else video.new_zeros(())
-        loss = self.lambda_video*video + self.lambda_action*action + self.lambda_gpm*gpm
-        return dict(loss=loss, loss_video=video.detach(), loss_action=action.detach(), loss_gpm=gpm.detach())
+        sep = masked_flow_loss(v[:, RGB:, 1:], ng-g, valid) if self.mode == "joint" else video.new_zeros(())
+        loss = self.lambda_video*video + self.lambda_action*action + self.lambda_sep*sep
+        return dict(loss=loss, loss_video=video.detach(), loss_action=action.detach(),
+                    loss_sep=sep.detach(), loss_gpm=sep.detach())
 
     @torch.no_grad()
     def generate(self, observation, *, steps=20, seed=42, decode=False):
@@ -195,8 +242,8 @@ class RoboPilot(nn.Module):
             sa, sa2 = ta/ac.num_train_timesteps, ta2/ac.num_train_timesteps
             a = torch.where(active, ac.flow_step(u, sa, sa2, a), noise*sa2)
         rgb = world[:, :RGB]
-        return dict(action=a.float(), rgb_latents=rgb,
-                    future_gpm=unfold(world[:, RGB:, 1:]) if self.mode == "joint" else None,
+        sep = unfold(world[:, RGB:, 1:]) if self.mode == "joint" else None
+        return dict(action=a.float(), rgb_latents=rgb, future_sep=sep, future_gpm=sep,
                     video=vb.decode_video(rgb, tiled=False) if decode else None)
 
 

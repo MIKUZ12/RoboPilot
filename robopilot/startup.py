@@ -27,10 +27,12 @@ class Startup:
         register('spatial_fusion', enc.attn.in_proj_weight)
         register('injector', model.injector.projections[0].weight)
         dit = model.native.video_backbone.dit
+        from .model import sep_parameters
+        self.sep = sep_parameters(dit)
         self.slices = {
             'injector': model.injector.projections[0].weight,
-            'in': dit.patch_embedding.weight,
-            'out': dit.head.head.weight,
+            'in': self.sep[0] if self.sep else dit.patch_embedding.weight,
+            'out': self.sep[1] if self.sep else dit.head.head.weight,
         }
         self.before = self.values()
         self.frozen = [p for m in (model.native.video_backbone.vae, model.native.video_backbone.text_encoder)
@@ -40,8 +42,8 @@ class Startup:
     def values(self):
         w = self.slices
         return dict(injector=w['injector'].detach().clone(),
-                    gpm_in=w['in'].detach()[:, 48:].clone(),
-                    gpm_out=w['out'].detach().unflatten(0, (4, 92))[:, 48:].clone())
+                    gpm_in=(w['in'] if self.sep else w['in'][:, 48:]).detach().clone(),
+                    gpm_out=(w['out'] if self.sep else w['out'].unflatten(0, (4, 92))[:, 48:]).detach().clone())
 
     def verify(self, step):
         if any(p.requires_grad or p.grad is not None or p._version != v

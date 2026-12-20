@@ -1,5 +1,9 @@
 # RoboPilot
 
+## RoboPilot V3.7 训练与评测
+
+[训练入口和复现步骤](training/README.md) · [RoboTwin 10 轮](training/robotwin/rt37_cos10/train.py) · [RoboDojo 原版与 CF 续训](training/robodojo/cf37_recovery/train.py) · [模型文件校验](training/records/weights.json)
+
 ## RoboPilot V3.7 · 逐臂短指令与抓持参考
 
 [标注标准、复现和 RefinedDataset](robopilot_v3_7_data/README.md) · [标注配置](robopilot_v3_7_data/configs/grasp.yaml) · [35 项任务覆盖](robopilot_v3_7_data/reports/coverage_by_task.csv) · [静止支撑](robopilot_v3_7_data/reports/hold_summary.json) · [抓持参考退出](robopilot_v3_7_data/reports/reference_summary.json)

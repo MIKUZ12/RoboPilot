@@ -18,7 +18,8 @@ def render(base):
             row,=[r for r in csv.DictReader(f) if r['task']=='cover_blocks']
         folder=Path(row['sim'])
         assert row['layout']=='0' and (folder/'exit').read_text().strip()=='0'
-        assert 'Loading step 40000' in (folder.parent/'worker-0.log').read_text()
+        step=int(root.name.split('step')[1].split('-')[0])
+        assert f'Loading step {step}' in (folder.parent/'worker-0.log').read_text()
         trace=[json.loads(s) for s in (folder/'scoring.jsonl').read_text().splitlines()]
         assert len(trace)+1==int(row['views'])
         plans=[]

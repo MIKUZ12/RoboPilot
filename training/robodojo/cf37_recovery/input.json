@@ -1,0 +1,102 @@
+{
+  "mp_rank_00_model_states.pt": {
+    "size": 37636009101,
+    "sha256": "e94077e3e3097369217cd1aff0b2fee621c047d54660091cc5d56e2612ae6fe3"
+  },
+  "bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": {
+    "size": 3023182471,
+    "sha256": "733771935a74d99b1524459da66f0bb3d7e0ad4d841bacb7ae59516ed869cfff"
+  },
+  "bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt": {
+    "size": 3023183879,
+    "sha256": "11cb436c830b0e7bbb767c72825ded5b8693229f26828a065ade04400fd5a767"
+  },
+  "bf16_zero_pp_rank_2_mp_rank_00_optim_states.pt": {
+    "size": 3023181959,
+    "sha256": "f1f316fda9a6f896593f6bddcc72763078d89c48d28e66e6ab17522d444f6f6a"
+  },
+  "bf16_zero_pp_rank_3_mp_rank_00_optim_states.pt": {
+    "size": 3023183623,
+    "sha256": "1766f0dba6e5ccb381371bf07e7f531adbc2286bc841c55ee9a6933e1e337046"
+  },
+  "bf16_zero_pp_rank_4_mp_rank_00_optim_states.pt": {
+    "size": 3023182343,
+    "sha256": "1da0877b8012f6f0ba83eb8f29f71c2d1146e71f4226b42b930482da3749f805"
+  },
+  "bf16_zero_pp_rank_5_mp_rank_00_optim_states.pt": {
+    "size": 3023183239,
+    "sha256": "ad1566f344d92fda620ab9e9369dca226b585bc9a3b5345348f8e61f8e7653df"
+  },
+  "bf16_zero_pp_rank_6_mp_rank_00_optim_states.pt": {
+    "size": 3023182535,
+    "sha256": "e0d0d18dffca3aae8363a7f802694cf08c78ab735c7788bb7b2b62631ed48894"
+  },
+  "bf16_zero_pp_rank_7_mp_rank_00_optim_states.pt": {
+    "size": 3023183111,
+    "sha256": "b9a9900d4d56d44a51475e36b6494dd6ad86444b734040448829443d87e20f9d"
+  },
+  "bf16_zero_pp_rank_8_mp_rank_00_optim_states.pt": {
+    "size": 3023182983,
+    "sha256": "759949f27b48be27ec433033722acd8eb82cf9430c8ceb2842cee596728ad7bb"
+  },
+  "bf16_zero_pp_rank_9_mp_rank_00_optim_states.pt": {
+    "size": 3023182855,
+    "sha256": "8668141a211a5077dfb2e134ad01da618815c23c07a9009367c6ed184b9c3302"
+  },
+  "bf16_zero_pp_rank_10_mp_rank_00_optim_states.pt": {
+    "size": 3023183001,
+    "sha256": "ca5bde8f6d3ec95974d0e50261bc7e22733093b16584b5985a71801af797cdde"
+  },
+  "bf16_zero_pp_rank_11_mp_rank_00_optim_states.pt": {
+    "size": 3023182809,
+    "sha256": "de771376147a2fffcbf83cf71a9e343d36b157e39f55659973916f65bd4bf9fa"
+  },
+  "bf16_zero_pp_rank_12_mp_rank_00_optim_states.pt": {
+    "size": 3023183193,
+    "sha256": "e278b928fcc0585aee0b8506b13e62c892cf1f72aca668f769a65cc0a3bb9950"
+  },
+  "bf16_zero_pp_rank_13_mp_rank_00_optim_states.pt": {
+    "size": 3023182489,
+    "sha256": "3e77fa46e6d4c13d5560f5ee453b89fc8e2142a2544601d97485535905ea7256"
+  },
+  "bf16_zero_pp_rank_14_mp_rank_00_optim_states.pt": {
+    "size": 3023183385,
+    "sha256": "13d3936ef8b113be63f81cbea4f6b664d922047fa8a2abc055d501c670cfe01b"
+  },
+  "bf16_zero_pp_rank_15_mp_rank_00_optim_states.pt": {
+    "size": 3023182297,
+    "sha256": "72fa89017203875f1345abd3c6600ebca3ca77113d340c4de013600aae9cdfbe"
+  },
+  "bf16_zero_pp_rank_16_mp_rank_00_optim_states.pt": {
+    "size": 3023183897,
+    "sha256": "f5e0a8433dccda6e265c4d8c3335df860b18b99a045e4fcf2426b8add2509669"
+  },
+  "bf16_zero_pp_rank_17_mp_rank_00_optim_states.pt": {
+    "size": 3023182041,
+    "sha256": "0d3a2234f48468a2bc37110ab7eac368ddd2c8f95d455996b89f49df85b19bab"
+  },
+  "bf16_zero_pp_rank_18_mp_rank_00_optim_states.pt": {
+    "size": 3023183641,
+    "sha256": "3b0ba1b091e19e644710d58d084f17a0dd60f8a0667054ebc9e9597e93d46dcb"
+  },
+  "bf16_zero_pp_rank_19_mp_rank_00_optim_states.pt": {
+    "size": 3023183705,
+    "sha256": "0a16836780c582fbc109a16363d9cc3c0a84ae1b14040f0d4217a7e959234137"
+  },
+  "bf16_zero_pp_rank_20_mp_rank_00_optim_states.pt": {
+    "size": 3023197209,
+    "sha256": "ca32a977030105840302e862ac1ca011ab8fb55e0f2080098ba940bd3d82f0bd"
+  },
+  "bf16_zero_pp_rank_21_mp_rank_00_optim_states.pt": {
+    "size": 3023197401,
+    "sha256": "01fe507a7f59020b1416bb76bc5c9b8b27305a74c034131b84ae59cae244e259"
+  },
+  "bf16_zero_pp_rank_22_mp_rank_00_optim_states.pt": {
+    "size": 3023197401,
+    "sha256": "67d607899daf84945504d1aeeb819fe3b3c30404045140610364cab81935e7dd"
+  },
+  "bf16_zero_pp_rank_23_mp_rank_00_optim_states.pt": {
+    "size": 3023199193,
+    "sha256": "5a8c69ebecb228ad88d0bc8e7951f8216b0bd64cba63306c04aed6947b580faa"
+  }
+}
