@@ -1,0 +1,48 @@
+# 压力测试用配置。首轮建议使用 all_visual.yaml。
+# V3.7 Clean 训练样本。替换旧的单次 ColorJitter。运行入口为 rt37_visual.dataset。
+# 各概率均以命中 window_probability 为条件。同一相机的 9 帧共享一次抽样。
+version: rt37-visual-1
+seed: 350
+training_only: true
+replace_color_jitter: true
+window_probability: 0.80
+frame_offsets: [0, 4, 8, 12, 16, 20, 24, 28, 32]
+photometric:
+  enabled: true
+  brightness: [0.6, 1.4]
+  contrast: [0.6, 1.4]
+  saturation: [0.6, 1.4]
+  gamma: [0.7, 1.4]
+  exposure_stops: [-0.5, 0.5]
+  hue_degrees: [-36, 36]
+  red_blue_gain: [0.85, 1.15]
+noise: {enabled: true, sigma: 0.03}
+blur: {enabled: true, probability: 0.30, kernel: 5, sigma: [0.1, 2.0]}
+adain:
+  enabled: true
+  probability: 0.50
+  target_mean: [0.20, 0.80]
+  target_std: [0.05, 0.30]
+  blend: [0.20, 0.50]
+fft: {enabled: true, probability: 0.50, amplitude: [0.50, 1.50], shared_rgb: false, fixed_dc: false}
+wrist:
+  enabled: true
+  crop_probability: 0.8
+  rotation_probability: 0.8
+  crop_linear_scale: [0.95, 1.0]
+  rotation_degrees: [-5.0, 5.0]
+# 强扰动压力对照。色相、白平衡、几何和风格都会显著变化。只显式切换后生效。
+head:
+  enabled: true
+  crop_probability: 0.8
+  rotation_probability: 0.8
+  crop_linear_scale: [0.95, 1.0]
+  rotation_degrees: [-5.0, 5.0]
+relight:
+  enabled: true
+  probability: 0.25
+  manifest: results/relight_index.json
+  cache: relit_v1
+  # 只对整条核验合格的示范替换全部视角。未入选示范仍读原图。已列入的文件缺失或损坏时报错。
+space_aug: {enabled: false}
+horizontal_flip: false

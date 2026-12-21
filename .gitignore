@@ -61,3 +61,11 @@
 **/*.log
 **/queue/
 **/stations/
+# Generated Clean render cache, simulator scratch and optional window schedule.
+/training/robotwin/rt37_visual/relit_v1/
+/training/robotwin/rt37_visual/results/
+/training/robotwin/rt37_visual/records/
+/training/robotwin/rt37_visual/metrics/
+/training/robotwin/rt37_visual/runtime/
+/training/robotwin/rt37_visual/plan.json
+/training/robotwin/rt37_visual/*.npz

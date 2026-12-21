@@ -1,5 +1,7 @@
 # RoboPilot V3.7 训练复现
 
+[可选的 RoboTwin Clean 训练增强与窗口检查](robotwin/rt37_visual/README.md) 包含七项增强、换灯缓存生成、训练前读取检查和独立的窗口采样对照。下文保留历史训练参数与记录。默认入口仍使用原始 ColorJitter。
+
 [OpenWAM-α 在 RoboTwin 上的 Clean2Random 和 Full 微调设置，以及与本轮训练的差异](robotwin/OpenWAM_RoboTwin.md)
 
 | | RoboTwin Clean | RoboDojo 原版 + CF |
@@ -36,7 +38,7 @@
 - 每个窗口以当前时刻为起点，最多监督未来 32 个动作。Core 有能覆盖当前操作的高置信度计划。Transition 仍至少有一臂能使用引导，但附近有阶段切换、边界不确定或缺失运动等。Conflict 有候选计划但没有一臂可以安全保留。NoGuidance 在该时刻没有活动计划。判别使用训练演示的标签，评测不读未来动作。
 - 后两类仍用真实视频和动作做监督。两臂均不输入轨迹、对象参考或有效未来路径标签。不存在用错误轨迹配正确动作作为反事实正例的处理。Core 和 Transition 内部按左右臂实体类型组合分层，在原始频率中混入 10% 的均匀分布，单组密度相对原始频率最多放大 3 倍。
 - 抽取比例按整轮控制，单个 batch 可波动。每层打乱抽完后才循环。本轮每个 epoch 用 549,760 个样本位置，覆盖 338,303 个不同的窗口。10 轮总抽取 5,497,600 次，其中 4,398,080 次带引导，覆盖 537,652 个不同的起点。每次抽取独立选择颜色扰动与文本。重复同一窗口会复用其监督动作。
-- [分类规则](../robopilot_v3_6_data/intent.py#L121-L159) · [引导筛选](../robopilot_v3_6_data/v36_dataset.py#L44-L57) · [分层权重](../robopilot_v3_6_data/v36_sampling.py) · [按层洗牌与分卡](../robopilot/sampling.py#L85-L101) · [实际训练入口](robotwin/rt37_cos10/train.py#L61-L81) · [采样重放结果](records/window_exposure.json)
+- [分类规则](../robopilot_v3_6_data/intent.py#L121-L159) · [引导筛选](../robopilot_v3_6_data/v36_dataset.py#L44-L57) · [分层权重](../robopilot_v3_6_data/v36_sampling.py) · [按层洗牌与分卡](../robopilot/sampling.py#L85-L101) · [实际训练入口](robotwin/rt37_cos10/train.py#L64-L91) · [采样重放结果](records/window_exposure.json)
 
 以上为按冻结的原始窗口清单、配置、训练种子 350 和 16 个 rank 重放采样器的结果。训练日志保存了分组规模和比例，没有逐条保存索引。在仓库根目录按以下命令复算。无需 GPU、仿真器或模型权重。
 
