@@ -2,6 +2,8 @@
 
 [可选的 RoboTwin Clean 训练增强与窗口检查](robotwin/rt37_visual/README.md) 包含七项增强、换灯缓存生成、训练前读取检查和独立的窗口采样对照。下文保留历史训练参数与记录。默认入口仍使用原始 ColorJitter。
 
+[RoboTwin 离线降桌重规划与逐条验证](robotwin/rt37_table_drop/README.md) 仅生成独立候选，默认不混入训练。
+
 [OpenWAM-α 在 RoboTwin 上的 Clean2Random 和 Full 微调设置，以及与本轮训练的差异](robotwin/OpenWAM_RoboTwin.md)
 
 | | RoboTwin Clean | RoboDojo 原版 + CF |
